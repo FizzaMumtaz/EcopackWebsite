@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+/coverage
+
+# env files (secrets) — keep .env.example only
+.env
+.env.*
+!.env.example
+
+# local reference material (contains another project's audit; never publish)
+/TW_Website_Audit/
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+.vercel
+.claude/settings.local.json
