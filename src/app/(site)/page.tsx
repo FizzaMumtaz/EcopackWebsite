@@ -1,40 +1,62 @@
+import type { Metadata } from 'next';
+import { BuyerPaths } from '@/components/home/BuyerPaths';
+import { Hero } from '@/components/home/Hero';
+import { IndustriesGrid } from '@/components/home/IndustriesGrid';
+import { ManufacturingProcess } from '@/components/home/ManufacturingProcess';
+import { ProductsShowcase } from '@/components/home/ProductsShowcase';
+import { QualitySection } from '@/components/home/QualitySection';
+import { StatsBar } from '@/components/home/StatsBar';
+import { SustainabilitySection } from '@/components/home/SustainabilitySection';
+import { TrustFootprint } from '@/components/home/TrustFootprint';
+import { FaqSection } from '@/components/sections/FaqSection';
+import { QuoteCta } from '@/components/sections/QuoteCta';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { ButtonLink } from '@/components/ui/Button';
-import { SITE } from '@/content/site';
-import { graph, organizationNode, websiteNode, webPageNode } from '@/lib/schema/shared';
+import { NavLink } from '@/components/ui/NavLink';
+import { FINAL_CTA, HOME_FAQS, HOME_META } from '@/content/home';
+import { ROUTES } from '@/content/routes';
+import { pageMetadata } from '@/lib/metadata';
+import { homepageJsonLd } from '@/lib/schema/home';
 
-// Setup placeholder. The real homepage replaces this once its content is provided.
+export const metadata: Metadata = pageMetadata({
+  title: HOME_META.title,
+  absoluteTitle: true,
+  description: HOME_META.description,
+  path: '/',
+});
+
+/**
+ * Journey: Discover (hero, stats) → Understand (products, industries, paths) →
+ * Evaluate (process, quality) → Trust (customers, footprint, sustainability, FAQ) → Enquire (CTA).
+ */
 export default function HomePage() {
   return (
     <>
-      <JsonLd
-        data={graph(
-          organizationNode(),
-          websiteNode(),
-          webPageNode({
-            path: '/',
-            title: SITE.name,
-            description: SITE.description,
-            datePublished: '2026-12-07',
-            dateModified: '2026-12-07',
-          }),
-        )}
+      <JsonLd data={homepageJsonLd()} />
+      <Hero />
+      <StatsBar />
+      <ProductsShowcase />
+      <IndustriesGrid />
+      <BuyerPaths />
+      <ManufacturingProcess />
+      <QualitySection />
+      <TrustFootprint />
+      <SustainabilitySection />
+      <FaqSection
+        id="faq-title"
+        eyebrow="FAQs"
+        title="PET bottles and preforms: common questions"
+        intro="Quick answers for buyers, procurement teams and engineers."
+        faqs={HOME_FAQS}
+        aside={
+          <NavLink
+            href={ROUTES.faqs}
+            className="mt-6 inline-flex font-semibold text-brand-700 hover:text-brand-600"
+          >
+            See all FAQs
+          </NavLink>
+        }
       />
-      <section className="section-y bg-surface">
-        <div className="container-page max-w-3xl text-center">
-          <p className="eyebrow">Setup complete</p>
-          <h1 className="text-h1 mt-3">{SITE.name}</h1>
-          <p className="mt-5 text-lg">
-            The new Next.js site is set up. Pages will be added here as they are recreated.
-          </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <ButtonLink href="/">Home</ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
-              Contact
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <QuoteCta {...FINAL_CTA} />
     </>
   );
 }

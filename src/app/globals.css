@@ -19,11 +19,15 @@
   --color-accent-400: #f4b740;
   --color-accent-500: #e59a12;
 
-  --color-ink: #0f1f17;       /* headings */
-  --color-body: #4a5a52;      /* body text */
-  --color-muted: #6b7a72;
-  --color-line: #e3e9e5;      /* borders */
-  --color-surface: #f6faf7;   /* tinted section background */
+  --color-navy-700: #1c3a52;
+  --color-navy-800: #12293d;
+  --color-navy-900: #0b1c2c;  /* dark industrial sections */
+
+  --color-ink: #0c1d2b;       /* headings */
+  --color-body: #44576a;      /* body text — 7:1 on white */
+  --color-muted: #5f7183;     /* secondary text — 4.9:1 on white */
+  --color-line: #e2e8ee;      /* borders */
+  --color-surface: #f3f8f5;   /* tinted section background (mint) */
   --color-cream: #fbf8f2;
 
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
@@ -88,8 +92,17 @@
   to { opacity: 1; transform: none; }
 }
 
+/* Gentle decorative float for hero illustrations. */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow { animation: float-y 6s ease-in-out infinite; }
+.float-slower { animation: float-y 8s ease-in-out infinite; animation-delay: -2s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .float-slow, .float-slower { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

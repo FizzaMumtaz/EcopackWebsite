@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { isBuilt } from '@/content/site';
 
-type Variant = 'primary' | 'accent' | 'outline' | 'white';
+type Variant = 'primary' | 'accent' | 'outline' | 'outline-light' | 'white';
 type Size = 'sm' | 'md' | 'lg';
 
 const base =
@@ -11,6 +11,7 @@ const variants: Record<Variant, string> = {
   primary: 'bg-brand-500 text-white hover:bg-brand-600',
   accent: 'bg-accent-400 text-ink hover:bg-accent-500',
   outline: 'border-2 border-brand-500 text-brand-700 hover:bg-brand-50',
+  'outline-light': 'border-2 border-white/50 text-white hover:bg-white/10',
   white: 'bg-white text-ink hover:bg-brand-50',
 };
 
@@ -31,7 +32,7 @@ export function ButtonLink({ href, variant, size, className, children }: ButtonL
   const classes = buttonClasses(variant, size, className);
   if (!isBuilt(href)) {
     return (
-      <span className={`${classes} cursor-default opacity-60`} aria-disabled="true">
+      <span className={`${classes} cursor-default`} aria-disabled="true">
         {children}
       </span>
     );

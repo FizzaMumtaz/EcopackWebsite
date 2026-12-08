@@ -1,9 +1,20 @@
 import Link from 'next/link';
 import { isBuilt } from '@/content/site';
 
-/** Internal link that degrades to plain text when the target route is not built yet. */
-export function NavLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
-  if (!isBuilt(href)) return <span className={className}>{children}</span>;
+type NavLinkProps = { href: string; className?: string; children: React.ReactNode };
+
+/**
+ * Internal link that degrades to plain text when the target route is not built yet.
+ * The fallback carries data-pending so styles can mute it (data-pending:opacity-60).
+ */
+export function NavLink({ href, className, children }: NavLinkProps) {
+  if (!isBuilt(href)) {
+    return (
+      <span className={className} data-pending="" title="Coming soon">
+        {children}
+      </span>
+    );
+  }
   return (
     <Link href={href} className={className}>
       {children}

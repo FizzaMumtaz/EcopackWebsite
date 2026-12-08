@@ -10,6 +10,8 @@ export const DEFAULT_OG_IMAGE = {
 
 type PageMetaInput = {
   title: string;
+  /** Use the title exactly as given, without the "| EcoPack" template (homepage). */
+  absoluteTitle?: boolean;
   description: string;
   /** Path relative to the site root, e.g. "/about". Resolved against metadataBase. */
   path: string;
@@ -19,10 +21,10 @@ type PageMetaInput = {
 };
 
 /** The single helper every page uses for title, description, canonical and social tags. */
-export function pageMetadata({ title, description, path, image, noindex, type = 'website' }: PageMetaInput): Metadata {
+export function pageMetadata({ title, absoluteTitle, description, path, image, noindex, type = 'website' }: PageMetaInput): Metadata {
   const images = [image ?? DEFAULT_OG_IMAGE];
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: { type, siteName: SITE.name, locale: SITE.locale, url: path, title, description, images },
