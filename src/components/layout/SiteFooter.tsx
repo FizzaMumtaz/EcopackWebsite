@@ -30,10 +30,9 @@ export function SiteFooter() {
 
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.1fr_2fr]">
         <div>
-          <Logo onDark />
-          <p className="mt-6 max-w-sm text-white/80">{SITE.tagline}.</p>
+          <Logo onDark id="logo-footer" />
           {plant ? (
-            <ul className="mt-6 space-y-3 text-sm">
+            <ul className="mt-8 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Icon name="pin" className="mt-0.5 size-4 shrink-0 text-lime-400" />
                 <span>

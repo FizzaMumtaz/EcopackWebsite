@@ -87,6 +87,20 @@ describe('site chrome', () => {
   });
 });
 
+describe('Logo', () => {
+  it('is a home link with an accessible name, and header/footer copies use unique SVG ids', () => {
+    const { container } = render(
+      <>
+        <SiteHeader />
+        <SiteFooter />
+      </>,
+    );
+    expect(screen.getAllByRole('link', { name: /Ecopack Limited .* home/i })).toHaveLength(2);
+    const ids = [...container.querySelectorAll('clipPath')].map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
 describe('ButtonLink', () => {
   it('renders unbuilt routes as non-links', () => {
     render(<ButtonLink href="/not-built-yet">Soon</ButtonLink>);
