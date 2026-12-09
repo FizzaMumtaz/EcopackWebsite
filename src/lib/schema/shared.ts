@@ -18,24 +18,27 @@ export function absoluteUrl(path: string): string {
 }
 
 export function organizationNode(): JsonLdNode {
-  const { phone, email } = SITE.contact;
   return {
     '@type': 'Organization',
     '@id': ids.organization,
     name: SITE.name,
     legalName: SITE.legalName,
     url: SITE_URL,
-    ...(phone || email
-      ? {
-          contactPoint: {
-            '@type': 'ContactPoint',
-            contactType: 'sales',
-            ...(phone ? { telephone: phone } : {}),
-            ...(email ? { email } : {}),
-          },
-        }
-      : {}),
-    ...(SITE.social.length ? { sameAs: SITE.social.map((s) => s.href) } : {}),
+    logo: absoluteUrl('/brand/ecopack-logo.png'),
+    email: SITE.contact.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '112-113, Phase V, Hattar Industrial Estate',
+      addressLocality: 'Hattar, Haripur',
+      addressRegion: 'Khyber Pakhtunkhwa',
+      addressCountry: 'PK',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: '+92-995-617720',
+      email: SITE.contact.email,
+    },
   };
 }
 

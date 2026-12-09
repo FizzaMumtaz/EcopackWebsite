@@ -4,14 +4,14 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { ButtonLink } from '@/components/ui/Button';
 import { NavLink } from '@/components/ui/NavLink';
-import type { NavItem } from '@/content/site';
+import { SITE, type NavItem } from '@/content/site';
 
-type MobileMenuProps = { items: NavItem[]; utility: NavItem[]; quote: { label: string; href: string } };
+type MobileMenuProps = { items: NavItem[]; utility: NavItem[]; cta: { label: string; href: string } };
 
-const itemClass = 'block rounded-md px-3 py-3 font-medium text-ink hover:bg-surface data-pending:hover:bg-transparent';
+const itemClass = 'block rounded-md px-3 py-3 font-medium text-ink hover:bg-surface data-pending:text-muted data-pending:hover:bg-transparent';
 
 /** Off-canvas navigation below the xl breakpoint. Escape closes and focus returns to the toggle. */
-export function MobileMenu({ items, utility, quote }: MobileMenuProps) {
+export function MobileMenu({ items, utility, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -51,7 +51,7 @@ export function MobileMenu({ items, utility, quote }: MobileMenuProps) {
         id={panelId}
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-18 z-50 overflow-y-auto border-t border-line bg-white md:top-28"
+        className="fixed inset-x-0 bottom-0 top-20 z-50 overflow-y-auto border-t border-line bg-white md:top-30"
         onClick={(e) => {
           if ((e.target as HTMLElement).closest('a')) setOpen(false);
         }}
@@ -59,35 +59,47 @@ export function MobileMenu({ items, utility, quote }: MobileMenuProps) {
         <nav aria-label="Mobile" className="container-page py-6">
           <ul className="space-y-1">
             {items.map((item) => (
-              <li key={item.href}>
-                <NavLink href={item.href} className={itemClass}>
-                  {item.label}
-                </NavLink>
+              <li key={item.label}>
                 {item.children ? (
-                  <ul className="ml-3 border-l border-line pl-3">
-                    {item.children.map((child) => (
-                      <li key={child.href}>
-                        <NavLink href={child.href} className={`${itemClass} py-2 text-body`}>
-                          {child.label}
-                        </NavLink>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                  <details className="group">
+                    <summary className={`${itemClass} flex cursor-pointer list-none items-center justify-between`}>
+                      {item.label}
+                      <Icon name="chevron-down" className="size-5 text-muted transition group-open:rotate-180" />
+                    </summary>
+                    <ul className="mb-2 ml-3 border-l-2 border-brand-100 pl-3">
+                      {item.children.map((child) => (
+                        <li key={child.label}>
+                          <NavLink href={child.href} className={`${itemClass} py-2.5 text-body`}>
+                            {child.label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : (
+                  <NavLink href={item.href} className={itemClass}>
+                    {item.label}
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>
           <ul className="mt-4 space-y-1 border-t border-line pt-4">
             {utility.map((item) => (
-              <li key={item.href}>
+              <li key={item.label}>
                 <NavLink href={item.href} className={itemClass}>
                   {item.label}
                 </NavLink>
               </li>
             ))}
+            <li>
+              <a href={`tel:${SITE.contact.phoneHref}`} className={`${itemClass} inline-flex items-center gap-2`}>
+                <Icon name="phone" className="size-5 text-brand-600" /> {SITE.contact.phone}
+              </a>
+            </li>
           </ul>
-          <ButtonLink href={quote.href} className="mt-6 w-full">
-            {quote.label}
+          <ButtonLink href={cta.href} className="mt-6 w-full">
+            {cta.label}
           </ButtonLink>
         </nav>
       </div>

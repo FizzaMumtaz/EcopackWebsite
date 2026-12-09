@@ -9,6 +9,7 @@ export type Lead = {
   subject: string;
   /** Ordered label/value pairs; rendered as the plain-text email body. */
   fields: [label: string, value: string][];
+  /** Empty when the sender chose to stay anonymous. */
   replyTo: string;
   attachments?: LeadAttachment[];
 };
@@ -61,7 +62,7 @@ export async function sendLead(lead: Lead): Promise<void> {
   await transporter.sendMail({
     from: config.from,
     to: config.to,
-    replyTo: lead.replyTo,
+    replyTo: lead.replyTo || undefined,
     subject: lead.subject,
     text: leadText(lead),
     attachments: lead.attachments,

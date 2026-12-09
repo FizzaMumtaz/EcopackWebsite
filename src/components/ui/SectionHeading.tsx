@@ -13,7 +13,7 @@ export function SectionHeading({ id, eyebrow, title, intro, align = 'left', tone
   const dark = tone === 'dark';
   return (
     <div className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
-      {eyebrow ? <p className={dark ? 'eyebrow text-brand-300' : 'eyebrow'}>{eyebrow}</p> : null}
+      {eyebrow ? <p className={dark ? 'eyebrow text-lime-400' : 'eyebrow'}>{eyebrow}</p> : null}
       <h2 id={id} className={`text-h2 mt-3 ${dark ? 'text-white' : ''}`}>
         {title}
       </h2>

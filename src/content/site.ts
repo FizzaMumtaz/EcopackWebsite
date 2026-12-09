@@ -1,9 +1,6 @@
 /**
- * Site-wide facts. All copy and contact details live in src/content — never hard-coded in components.
- * Values marked TODO are placeholders until the owner supplies or verifies real details.
+ * Site-wide facts and navigation. Menu labels and order follow the original ecopack.com.pk menu.
  */
-import { CATALOGUE, productPath } from './catalogue';
-import { INDUSTRIES } from './industries';
 import { ROUTES } from './routes';
 
 function resolveSiteUrl(): string {
@@ -21,71 +18,141 @@ export const SITE_URL = resolveSiteUrl();
 
 export const SITE = {
   name: 'EcoPack',
-  legalName: 'Ecopack Limited', // TODO verify registered name
-  tagline: 'PET Bottle & Preform Manufacturer in Pakistan',
+  legalName: 'Ecopack Limited',
+  tagline: 'Manufacturers of Quality PET Bottles and Preforms',
   description:
-    'EcoPack manufactures PET bottles and PET preforms for beverage, water, juice, edible oil and pharmaceutical brands in Pakistan and international markets.',
+    'EcoPack Limited is one of the leading manufacturers of high quality PET bottles and preforms in Pakistan, serving multinational and national beverage and edible oil brands since 1993.',
   locale: 'en',
   country: 'PK',
   contact: {
-    phone: '' as string, // TODO
-    whatsapp: '' as string, // TODO: digits only, e.g. 923001234567
-    email: '' as string, // TODO
+    /** Header phone number, as shown on the original site. */
+    phone: '(051) 5974098 & 99',
+    phoneHref: '+92515974098',
+    email: 'inquiry@ecopack.com.pk',
   },
-  social: [] as { label: string; href: string }[], // TODO
   listing: 'Listed on the Pakistan Stock Exchange',
+  registrationNumber: '0041694',
+  ntn: '1794804-5',
 } as const;
 
-export type NavItem = { label: string; href: string; description?: string; children?: NavItem[] };
+export type NavItem = { label: string; href: string; children?: NavItem[] };
 
-/** Primary navigation (Discover → Understand → Evaluate → Trust → Enquire). */
+/** Main menu — same sections and order as the original site. */
 export const NAVIGATION: NavItem[] = [
+  { label: 'Home', href: ROUTES.home },
   {
-    label: 'Products',
-    href: ROUTES.products,
+    label: 'Corporate Information',
+    href: ROUTES.aboutSection,
     children: [
-      { label: 'PET Bottles', href: ROUTES.petBottles, description: 'Finished bottles from 240 ml to 12 L' },
-      { label: 'PET Preforms', href: ROUTES.petPreforms, description: 'Preforms by weight, neck finish and application' },
+      { label: 'Vision & Mission Statement', href: ROUTES.visionMission },
+      { label: 'Company Profile', href: ROUTES.companyProfile },
+      { label: 'Corporate Governance', href: ROUTES.governance },
+      { label: 'Company Information', href: ROUTES.companyInformation },
+      { label: 'Directors’ Profiles', href: ROUTES.directors },
+      { label: 'Corporate Social Responsibility', href: ROUTES.csrSection },
+      { label: 'Investor Relations and Information', href: ROUTES.investorRelations },
     ],
   },
-  { label: 'Industries', href: ROUTES.industries },
-  { label: 'Capabilities', href: ROUTES.capabilities },
-  { label: 'Quality & Safety', href: ROUTES.quality },
-  { label: 'Sustainability', href: ROUTES.sustainability },
-  { label: 'About Us', href: ROUTES.about },
-  { label: 'Resources', href: ROUTES.resources },
+  {
+    label: 'Our Products',
+    href: ROUTES.productsSection,
+    children: [
+      { label: 'PET Bottles', href: ROUTES.petBottles },
+      { label: 'PET Preforms', href: ROUTES.petPreforms },
+    ],
+  },
+  {
+    label: 'Our Team',
+    href: ROUTES.teamSection,
+    children: [
+      { label: 'Management Executives', href: ROUTES.teamSection },
+      { label: 'Key Customers and Vendors', href: ROUTES.clientsSection },
+    ],
+  },
+  {
+    label: 'Financials',
+    href: ROUTES.financialReports,
+    children: [
+      { label: 'Financial Reports', href: ROUTES.financialReports },
+      { label: 'Six Years at a Glance', href: ROUTES.sixYearsAtAGlance },
+      { label: 'Awards and Recognition', href: ROUTES.awards },
+      { label: 'Quality Assurance', href: ROUTES.qualityAssurance },
+      { label: 'Credit Rating', href: ROUTES.creditRating },
+      { label: 'Memberships', href: ROUTES.memberships },
+    ],
+  },
+  {
+    label: 'Contact',
+    href: ROUTES.contactSection,
+    children: [
+      { label: 'Contact', href: ROUTES.contactSection },
+      { label: 'Careers', href: ROUTES.careersSection },
+      { label: 'Queries & Grievances Form', href: ROUTES.inquirySection },
+      { label: 'Whistle Blowing', href: ROUTES.whistleSection },
+    ],
+  },
 ];
 
-/** Secondary links shown in the top utility bar. */
+/** Top bar links, as on the original site. */
 export const UTILITY_NAV: NavItem[] = [
-  { label: 'Investors', href: ROUTES.investors },
-  { label: 'Careers', href: ROUTES.careers },
-  { label: 'Contact', href: ROUTES.contact },
+  { label: 'Corporate Social Responsibility', href: ROUTES.csrSection },
+  { label: 'Careers', href: ROUTES.careersSection },
 ];
 
-export const LOCATIONS = [
-  { name: 'Hattar Manufacturing Plant', role: 'PET preform and bottle production', city: 'Hattar' },
-  { name: 'Head Office', role: 'Management and corporate affairs', city: 'Islamabad' },
-  { name: 'Corporate Office', role: 'Corporate and commercial', city: 'Karachi' },
-  { name: 'Sales Office', role: 'Sales and customer service', city: 'Lahore' },
-] as const;
+/** Footer columns, as on the original site. */
+export const FOOTER_NAV: NavItem[] = [
+  {
+    label: 'Corporate Information',
+    href: ROUTES.aboutSection,
+    children: [
+      { label: 'Vision & Mission Statement', href: ROUTES.visionMission },
+      { label: 'Board of Directors', href: ROUTES.directors },
+      { label: 'Corporate Governance', href: ROUTES.governance },
+      { label: 'Company Information', href: ROUTES.companyInformation },
+      { label: 'Corporate Social Responsibility', href: ROUTES.csrSection },
+      { label: 'Investor Relations', href: ROUTES.investorRelations },
+    ],
+  },
+  {
+    label: 'Our Products',
+    href: ROUTES.productsSection,
+    children: [
+      { label: 'PET Bottles', href: ROUTES.petBottles },
+      { label: 'PET Preforms', href: ROUTES.petPreforms },
+    ],
+  },
+  {
+    label: 'Our Team',
+    href: ROUTES.teamSection,
+    children: [
+      { label: 'Management Executives', href: ROUTES.teamSection },
+      { label: 'Key Customers and Vendors', href: ROUTES.clientsSection },
+    ],
+  },
+  {
+    label: 'Financials',
+    href: ROUTES.financialReports,
+    children: [
+      { label: 'Annual Reports', href: ROUTES.financialReports },
+      { label: 'EcoPack at a Glance', href: ROUTES.sixYearsAtAGlance },
+    ],
+  },
+  {
+    label: 'Contact',
+    href: ROUTES.contactSection,
+    children: [
+      { label: 'Contact', href: ROUTES.contactSection },
+      { label: 'Careers', href: ROUTES.careersSection },
+      { label: 'Queries & Grievances Form', href: ROUTES.inquirySection },
+    ],
+  },
+];
 
 /**
  * Every route that exists in the app. Add a route here in the same change that creates it.
  * Links to anything not listed are rendered as non-links, so a 404 link can never ship.
  */
-export const BUILT_ROUTES = new Set<string>([
-  ROUTES.home,
-  ROUTES.products,
-  ROUTES.petBottles,
-  ROUTES.petPreforms,
-  ...CATALOGUE.map(productPath),
-  ROUTES.industries,
-  ...INDUSTRIES.map((i) => ROUTES.industry(i.slug)),
-  ROUTES.about,
-  ROUTES.quote,
-  ROUTES.thankYou,
-]);
+export const BUILT_ROUTES = new Set<string>([ROUTES.home]);
 
 export function isBuilt(href: string): boolean {
   if (/^(https?:|mailto:|tel:)/.test(href)) return true;

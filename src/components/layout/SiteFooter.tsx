@@ -1,85 +1,67 @@
+import Image from 'next/image';
+import bureauVeritas from '@/assets/ecopack/bureau-veritas.png';
+import jamaPunji from '@/assets/ecopack/jamapungi.png';
+import secpDesk from '@/assets/ecopack/secp-service-desk.jpg';
 import { Icon } from '@/components/Icon';
 import { NavLink } from '@/components/ui/NavLink';
-import { INDUSTRIES } from '@/content/home';
+import { CONTACT_PERSON, OFFICES, REGULATORY } from '@/content/ecopack';
 import { ROUTES } from '@/content/routes';
-import { LOCATIONS, SITE } from '@/content/site';
+import { FOOTER_NAV, SITE } from '@/content/site';
 import { Logo } from './Logo';
 
-const COLUMNS = [
-  {
-    title: 'Products',
-    links: [
-      { label: 'PET Bottles', href: ROUTES.petBottles },
-      { label: 'PET Preforms', href: ROUTES.petPreforms },
-      { label: 'Custom Packaging', href: ROUTES.customPackaging },
-      { label: 'Technical Documents', href: ROUTES.technicalDocuments },
-    ],
-  },
-  {
-    title: 'Industries',
-    links: INDUSTRIES.map((i) => ({ label: i.name, href: ROUTES.industry(i.slug) })),
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About Us', href: ROUTES.about },
-      { label: 'Capabilities', href: ROUTES.capabilities },
-      { label: 'Quality & Safety', href: ROUTES.quality },
-      { label: 'Sustainability', href: ROUTES.sustainability },
-      { label: 'Investors', href: ROUTES.investors },
-      { label: 'Careers', href: ROUTES.careers },
-    ],
-  },
-  {
-    title: 'Support',
-    links: [
-      { label: 'Request a Quote', href: ROUTES.quote },
-      { label: 'Contact Us', href: ROUTES.contact },
-      { label: 'FAQs', href: ROUTES.faqs },
-      { label: 'News & Insights', href: ROUTES.news },
-    ],
-  },
-];
-
-const linkClass = 'text-white/75 transition-colors hover:text-white data-pending:hover:text-white/75';
+const linkClass = 'text-white/70 transition-colors hover:text-lime-300 data-pending:hover:text-white/70';
 
 export function SiteFooter() {
+  const plant = OFFICES[0];
   return (
-    <footer className="bg-navy-900 text-white/75">
-      <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
+    <footer className="bg-navy-900 text-white/70">
+      {/* Accreditation and investor-protection links, as at the foot of the original homepage */}
+      <div className="border-b border-white/10 bg-white">
+        <div className="container-page flex flex-wrap items-center justify-center gap-x-12 gap-y-6 py-8">
+          <Image src={bureauVeritas} alt="Bureau Veritas Certification" className="h-16 w-auto" sizes="140px" />
+          <a href={REGULATORY.jamaPunji} target="_blank" rel="noopener noreferrer" className="transition hover:opacity-80">
+            <Image src={jamaPunji} alt="Jama Punji — investor education by SECP (opens in a new tab)" className="h-16 w-auto" sizes="140px" />
+          </a>
+          <a href={REGULATORY.secpServiceDesk} target="_blank" rel="noopener noreferrer" className="transition hover:opacity-80">
+            <Image src={secpDesk} alt="SECP Service Desk Management System (opens in a new tab)" className="h-12 w-auto" sizes="260px" />
+          </a>
+        </div>
+      </div>
+
+      <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.1fr_2fr]">
         <div>
-          <Logo tone="light" />
-          <p className="mt-5 max-w-sm">
-            PET bottle and PET preform manufacturer in Pakistan, supplying beverage, water, juice, edible oil and
-            pharmaceutical brands at home and abroad.
-          </p>
-          <ul className="mt-6 space-y-2 text-sm">
-            {LOCATIONS.map((l) => (
-              <li key={l.name} className="flex items-start gap-2">
-                <Icon name="pin" className="mt-0.5 size-4 shrink-0 text-brand-300" />
+          <Logo onDark />
+          <p className="mt-6 max-w-sm text-white/80">{SITE.tagline}.</p>
+          {plant ? (
+            <ul className="mt-6 space-y-3 text-sm">
+              <li className="flex items-start gap-2.5">
+                <Icon name="pin" className="mt-0.5 size-4 shrink-0 text-lime-400" />
                 <span>
-                  <span className="text-white">{l.name}</span> — {l.city}
+                  <span className="block font-semibold text-white">{plant.title}</span>
+                  {plant.address.join(' ')}
                 </span>
               </li>
-            ))}
-            {SITE.contact.email ? (
-              <li className="flex items-center gap-2">
-                <Icon name="mail" className="size-4 text-brand-300" />
-                <a href={`mailto:${SITE.contact.email}`} className={linkClass}>
-                  {SITE.contact.email}
+              <li className="flex items-start gap-2.5">
+                <Icon name="phone" className="mt-0.5 size-4 shrink-0 text-lime-400" />
+                <span>{plant.phones.join(' · ')}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Icon name="mail" className="size-4 shrink-0 text-lime-400" />
+                <a href={`mailto:${CONTACT_PERSON.email}`} className={linkClass}>
+                  {CONTACT_PERSON.email}
                 </a>
               </li>
-            ) : null}
-          </ul>
+            </ul>
+          ) : null}
         </div>
 
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {COLUMNS.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <h2 className="font-display text-base font-semibold text-white">{col.title}</h2>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+          {FOOTER_NAV.map((col) => (
+            <nav key={col.label} aria-label={`Footer — ${col.label}`}>
+              <h2 className="font-display text-base font-semibold text-white">{col.label}</h2>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {col.links.map((link) => (
-                  <li key={link.href}>
+                {col.children?.map((link) => (
+                  <li key={link.label}>
                     <NavLink href={link.href} className={linkClass}>
                       {link.label}
                     </NavLink>
@@ -92,11 +74,22 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {SITE.legalName}, Pakistan. {SITE.listing}.
           </p>
-          <p>{SITE.listing}</p>
+          <ul className="flex gap-6">
+            <li>
+              <NavLink href={ROUTES.wasteSaleContract} className={linkClass}>
+                Contract
+              </NavLink>
+            </li>
+            <li>
+              <NavLink href={ROUTES.sitemapPage} className={linkClass}>
+                Sitemap
+              </NavLink>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

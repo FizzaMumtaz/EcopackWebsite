@@ -5,13 +5,13 @@ import { DEFAULT_OG_IMAGE } from '@/lib/metadata';
 import { indexingAllowed } from '@/lib/security/headers';
 import './globals.css';
 
-// Self-hosted at build time; only the weights we use. PLACEHOLDER fonts until brand fonts are confirmed.
+// Self-hosted at build time; only the weights we use.
 const outfit = Outfit({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap', variable: '--font-outfit' });
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap', variable: '--font-plus-jakarta' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE.name} — ${SITE.tagline}`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.legalName} — ${SITE.tagline}`, template: `%s | ${SITE.legalName}` },
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: '/' },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     url: '/',
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.legalName} — ${SITE.tagline}`,
     description: SITE.description,
     images: [DEFAULT_OG_IMAGE],
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#23a566',
+  themeColor: '#00883a',
   width: 'device-width',
   initialScale: 1,
 };
