@@ -11,9 +11,14 @@ describe('discovery', () => {
     for (const r of PUBLIC_ROUTES) expect(BUILT_ROUTES.has(r.path), r.path).toBe(true);
   });
 
-  it('sitemap is an exact projection of the public route registry', () => {
+  it('sitemap is an exact projection of the public route registry, in English and Urdu', () => {
     const urls = sitemap().map((e) => e.url);
-    expect(urls).toEqual(PUBLIC_ROUTES.map((r) => (r.path === '/' ? SITE_URL : `${SITE_URL}${r.path}`)));
+    expect(urls).toEqual(
+      PUBLIC_ROUTES.flatMap((r) => [
+        r.path === '/' ? SITE_URL : `${SITE_URL}${r.path}`,
+        `${SITE_URL}/ur${r.path === '/' ? '' : r.path}`,
+      ]),
+    );
   });
 
   it('never has a lastModified date in the future', () => {

@@ -79,6 +79,34 @@ export const FORMS = {
 
 export type FormKind = keyof typeof FORMS;
 
+/** Urdu versions of every validation message (the Urdu pages send lang=ur with the form). */
+const UR_MESSAGES: Record<string, string> = {
+  'Please enter your name.': 'براہِ کرم اپنا نام درج کریں۔',
+  'Please enter a subject.': 'براہِ کرم موضوع درج کریں۔',
+  'Please enter your comments.': 'براہِ کرم تفصیل درج کریں۔',
+  'Please enter a valid email address.': 'براہِ کرم درست ای میل ایڈریس درج کریں۔',
+  'Please choose whether to give your name.': 'براہِ کرم بتائیں کہ آپ اپنا نام ظاہر کرنا چاہتے ہیں یا نہیں۔',
+  'Please choose how we may contact you.': 'براہِ کرم بتائیں کہ ہم آپ سے کیسے رابطہ کریں۔',
+  'Please enter your name, or choose Anonymous.': 'براہِ کرم اپنا نام درج کریں یا گمنام کا انتخاب کریں۔',
+  'Please enter a valid mobile number.': 'براہِ کرم درست موبائل نمبر درج کریں۔',
+  'Please check the highlighted fields.': 'براہِ کرم نشان زدہ خانوں کو دیکھیں۔',
+  'Too many submissions from your connection. Please wait a few minutes, or email us instead.':
+    'آپ کے کنکشن سے بہت زیادہ درخواستیں موصول ہوئیں۔ براہِ کرم چند منٹ انتظار کریں یا ہمیں ای میل کریں۔',
+};
+
+export type FormLang = 'en' | 'ur';
+
+export function localizeMessage(message: string, lang: FormLang): string {
+  if (lang === 'en') return message;
+  const max = /^Please keep this under (\d+) characters\.$/.exec(message);
+  if (max) return `براہِ کرم ${max[1]} حروف سے کم رکھیں۔`;
+  return UR_MESSAGES[message] ?? message;
+}
+
+export function formLang(formData: FormData): FormLang {
+  return formData.get('lang') === 'ur' ? 'ur' : 'en';
+}
+
 const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
 
 export type FormOutcome =
@@ -96,9 +124,16 @@ export function processForm(
   const def = FORMS[form];
   const now = ctx.now ?? Date.now();
   const values = Object.fromEntries(def.fields.map((f) => [f, String(formData.get(f) ?? '')]));
+  const lang = formLang(formData);
   const fail = (message: string, fieldErrors?: Record<string, string>): FormOutcome => ({
     kind: 'error',
-    state: { status: 'error', message, fieldErrors, values, attempt: prev.attempt + 1 },
+    state: {
+      status: 'error',
+      message: localizeMessage(message, lang),
+      fieldErrors: fieldErrors && Object.fromEntries(Object.entries(fieldErrors).map(([k, v]) => [k, localizeMessage(v, lang)])),
+      values,
+      attempt: prev.attempt + 1,
+    },
   });
 
   // Honeypot: real visitors never see or fill this field.

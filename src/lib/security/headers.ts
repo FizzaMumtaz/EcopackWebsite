@@ -9,7 +9,8 @@ const THIRD_PARTY = {
   script: [] as string[],
   connect: [] as string[],
   img: [] as string[],
-  frame: [] as string[],
+  // Google Maps embed of the factory location (homepage Contact section).
+  frame: ['https://www.google.com'] as string[],
 };
 
 const isDev = process.env.NODE_ENV !== 'production';

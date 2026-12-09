@@ -36,6 +36,7 @@
 
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), var(--font-plus-jakarta), serif;
 
   --radius-card: 1rem;
   --radius-pill: 9999px;
@@ -120,59 +121,167 @@
 .animate-marquee { animation: marquee 40s linear infinite; }
 
 /* ---------- Logo animation (components/layout/Logo.tsx) ----------
- * Intro plays once on load (~2 s); hover replays the shine, spins the "o" and releases bubbles.
+ * Intro (~2.2 s, once): rules extend from the bottle, the outline draws, the cap drops on, the wordmark
+ * slides out from behind the bottle, the bottle fills, the "o" draws, the tagline settles.
+ * Idle: a lime light sweeps the logo every 9 s; bubbles rise slowly in the bottle.
+ * Hover/focus: the bottle tilts as if pouring, the "o" spins, the light sweeps again.
  * Every element's resting state is the finished logo, so reduced motion simply shows it. */
 .logo-root svg * { transform-box: fill-box; }
-.logo-rule-l { transform-origin: right center; animation: logo-rule .7s var(--ease-emphasized) .05s both; }
-.logo-rule-r { transform-origin: left center; animation: logo-rule .7s var(--ease-emphasized) .05s both; }
-.logo-bottle { stroke-dasharray: 1; animation: logo-draw 1s var(--ease-standard) .15s both; }
-.logo-liquid { animation: logo-fill 1.3s var(--ease-emphasized) .55s both; }
-.logo-wave { animation: logo-wave 1.1s linear .55s 2 both; }
+.logo-rule-l { transform-origin: right center; animation: logo-rule .8s var(--ease-emphasized) .1s both; }
+.logo-rule-r { transform-origin: left center; animation: logo-rule .8s var(--ease-emphasized) .1s both; }
+.logo-outline { stroke-dasharray: 1; animation: logo-draw 1s var(--ease-standard) .05s both; }
+.logo-neck { animation: logo-fade .3s ease-out .6s both; }
+.logo-cap { animation: logo-cap .7s cubic-bezier(.34, 1.56, .64, 1) .7s both; }
+.logo-ec { animation: logo-from-bottle-l .9s var(--ease-emphasized) .45s both; }
+.logo-pack { animation: logo-from-bottle-r .9s var(--ease-emphasized) .45s both; }
+.logo-liquid { animation: logo-fill 1.4s var(--ease-emphasized) .8s both; }
+.logo-wave { animation: logo-wave 2.6s linear infinite; }
 .logo-ring {
   transform-origin: center;
   transform: rotate(-90deg);
   stroke-dasharray: 1;
-  animation: logo-draw .6s var(--ease-standard) .9s both;
+  animation: logo-ring .8s var(--ease-emphasized) 1.25s both;
 }
-.logo-ec { animation: logo-in-left .7s var(--ease-emphasized) .25s both; }
-.logo-pack { animation: logo-in-right .7s var(--ease-emphasized) .4s both; }
-.logo-tag { animation: logo-fade-up .6s var(--ease-standard) 1.1s both; }
-.logo-shine { opacity: 0; animation: logo-shine .9s var(--ease-standard) 1.7s both; }
+.logo-tag { animation: logo-tag .8s var(--ease-standard) 1.5s both; }
+.logo-shine { animation: logo-shine 9s var(--ease-standard) 2s infinite both; }
 .logo-bubble { opacity: 0; }
+.logo-bubble-1 { animation: logo-bubble 4.5s ease-out 2.6s infinite; }
+.logo-bubble-2 { animation: logo-bubble 4.5s ease-out 4.1s infinite; }
+.logo-bubble-3 { animation: logo-bubble 4.5s ease-out 5.6s infinite; }
 
-.logo-root:hover .logo-shine,
-.logo-root:focus-visible .logo-shine { animation: logo-shine-again .9s var(--ease-standard) both; }
+.logo-bottle-grp { transform-origin: 50% 100%; transition: transform .6s var(--ease-emphasized); }
+.logo-root:hover .logo-bottle-grp,
+.logo-root:focus-visible .logo-bottle-grp { transform: rotate(-9deg); }
 .logo-root:hover .logo-ring,
-.logo-root:focus-visible .logo-ring { animation: logo-spin .9s var(--ease-emphasized) both; }
-.logo-root:hover .logo-bubble-1 { animation: logo-bubble 1.6s ease-out infinite; }
-.logo-root:hover .logo-bubble-2 { animation: logo-bubble 1.6s ease-out .45s infinite; }
-.logo-root:hover .logo-bubble-3 { animation: logo-bubble 1.6s ease-out .9s infinite; }
+.logo-root:focus-visible .logo-ring { animation: logo-spin 1s var(--ease-emphasized) both; }
+.logo-root:hover .logo-shine,
+.logo-root:focus-visible .logo-shine { animation: logo-shine-hover 1s var(--ease-standard) both; }
+.logo-root:hover .logo-bubble-1 { animation: logo-bubble 1.4s ease-out infinite; }
+.logo-root:hover .logo-bubble-2 { animation: logo-bubble 1.4s ease-out .35s infinite; }
+.logo-root:hover .logo-bubble-3 { animation: logo-bubble 1.4s ease-out .7s infinite; }
 
 @keyframes logo-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes logo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes logo-fill { from { transform: translateY(46px); } to { transform: translateY(0); } }
-@keyframes logo-wave { from { transform: translateX(0); } to { transform: translateX(-40px); } }
-@keyframes logo-in-left { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
-@keyframes logo-in-right { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
-@keyframes logo-fade-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes logo-shine { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 1; transform: translateX(90px); } }
-@keyframes logo-shine-again { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 1; transform: translateX(90px); } }
+@keyframes logo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes logo-cap { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes logo-from-bottle-l { from { transform: translateX(78px); } to { transform: none; } }
+@keyframes logo-from-bottle-r { from { transform: translateX(-170px); } to { transform: none; } }
+@keyframes logo-fill { from { transform: translateY(44px); } to { transform: none; } }
+@keyframes logo-wave { from { transform: translateX(0); } to { transform: translateX(-20px); } }
+@keyframes logo-ring {
+  0% { stroke-dashoffset: 1; transform: rotate(-90deg) scale(.6); }
+  70% { stroke-dashoffset: 0; transform: rotate(-90deg) scale(1.08); }
+  100% { stroke-dashoffset: 0; transform: rotate(-90deg) scale(1); }
+}
+@keyframes logo-tag { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes logo-shine {
+  0% { transform: translateX(0); }
+  16%, 100% { transform: translateX(400px); }
+}
+@keyframes logo-shine-hover { from { transform: translateX(0); } to { transform: translateX(400px); } }
 @keyframes logo-spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
 @keyframes logo-bubble {
   0% { opacity: 0; transform: translateY(0); }
-  20% { opacity: .9; }
-  100% { opacity: 0; transform: translateY(-38px); }
+  15% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-40px); }
 }
+
+
+/* ---------- Urdu (/ur): Nastaliq needs generous line height and no letter-spacing (it breaks joining). */
+.font-urdu { font-family: var(--font-urdu); line-height: 2.05; }
+.font-urdu :is(h1, h2, h3, h4) { font-family: var(--font-urdu); line-height: 1.85; font-weight: 700; }
+.font-urdu * { letter-spacing: 0 !important; }
+.font-urdu .uppercase { text-transform: none; }
+/* Latin-tuned tight leading clips Nastaliq's tall ascenders and descenders. */
+.font-urdu :where(p, li, dd, dt, span, a, blockquote, td, th, label, summary, button)[class*='leading-'] { line-height: 1.95; }
+.font-urdu .logo-root, .font-urdu .logo-root * { line-height: normal; }
+.font-urdu [dir='ltr'], .font-urdu .latin { font-family: var(--font-sans); line-height: 1.6; }
+
+/* ---------- Motion utilities ---------- */
+
+/* Staggered children for scroll reveals: set --i on each child. */
+@supports (animation-timeline: view()) {
+  .reveal-stagger > * {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 4%) cover calc(22% + var(--i, 0) * 4%);
+  }
+  .reveal-zoom {
+    animation: reveal-zoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  /* Parallax drift for section backgrounds. */
+  .parallax-bg {
+    animation: parallax linear both;
+    animation-timeline: view();
+  }
+  /* CSR timeline line draws as the section scrolls into view. */
+  .draw-y {
+    transform-origin: top;
+    animation: draw-y linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 60%;
+  }
+}
+@keyframes reveal-zoom { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes parallax { from { transform: translateY(-6%) scale(1.12); } to { transform: translateY(6%) scale(1.12); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Team strip marquee: the list is rendered twice and slides by one copy. RTL slides the other way. */
+@keyframes marquee-x { to { transform: translateX(calc(-50% - .75rem)); } }
+@keyframes marquee-x-rtl { to { transform: translateX(calc(50% + .75rem)); } }
+.marquee-track { animation: marquee-x 48s linear infinite; }
+[dir='rtl'] .marquee-track { animation-name: marquee-x-rtl; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused] .marquee-track { animation-play-state: paused; }
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Rotating gradient ring behind team photos. */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.ring-spin { animation: spin-slow 6s linear infinite; }
+
+/* Banner image crossfade (products pages): 4 images, 20 s cycle. */
+@keyframes banner-fade {
+  0%, 22% { opacity: 1; }
+  27%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.banner-fade > * { animation: banner-fade 20s infinite; opacity: 0; }
+.banner-fade > :nth-child(1) { animation-delay: 0s; opacity: 1; }
+.banner-fade > :nth-child(2) { animation-delay: 5s; }
+.banner-fade > :nth-child(3) { animation-delay: 10s; }
+.banner-fade > :nth-child(4) { animation-delay: 15s; }
+
+/* Soft pulse for the map pin. */
+@keyframes pin-pulse { 0% { transform: scale(.8); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
+.pin-pulse { animation: pin-pulse 2s ease-out infinite; }
+
+/* Floating decorative bubbles (hero / CSR). */
+@keyframes rise {
+  0% { transform: translateY(0) scale(.9); opacity: 0; }
+  15% { opacity: .55; }
+  100% { transform: translateY(-260px) scale(1.1); opacity: 0; }
+}
+.bubble-rise { animation: rise 9s ease-in infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .float-slow, .float-slower, .ken-burns, .animate-marquee { animation: none; }
   .logo-root svg * { animation: none !important; }
   .logo-shine, .logo-bubble { opacity: 0 !important; }
+  .logo-bottle-grp { transition: none; }
+  .logo-root:hover .logo-bottle-grp { transform: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal { animation: none; opacity: 1; transform: none; }
+  .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
+  .marquee-track, .ring-spin, .pin-pulse, .bubble-rise { animation: none; }
+  .banner-fade > * { animation: none; opacity: 0; }
+  .banner-fade > :nth-child(1) { opacity: 1; }
 }

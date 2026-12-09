@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import { Noto_Nastaliq_Urdu, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import { SITE, SITE_URL } from '@/content/site';
 import { DEFAULT_OG_IMAGE } from '@/lib/metadata';
 import { indexingAllowed } from '@/lib/security/headers';
@@ -8,10 +8,12 @@ import './globals.css';
 // Self-hosted at build time; only the weights we use.
 const outfit = Outfit({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap', variable: '--font-outfit' });
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap', variable: '--font-plus-jakarta' });
+// Urdu pages (/ur). Not preloaded, so English pages never download it.
+const nastaliq = Noto_Nastaliq_Urdu({ subsets: ['arabic'], weight: ['400', '700'], display: 'swap', preload: false, variable: '--font-nastaliq' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE.legalName} — ${SITE.tagline}`, template: `%s | ${SITE.legalName}` },
+  title: { default: `${SITE.legalName} — PET Bottle & Preform Manufacturers in Pakistan`, template: `%s | ${SITE.legalName}` },
   description: SITE.description,
   applicationName: SITE.name,
   alternates: { canonical: '/' },
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     url: '/',
-    title: `${SITE.legalName} — ${SITE.tagline}`,
+    title: `${SITE.legalName} — PET Bottle & Preform Manufacturers in Pakistan`,
     description: SITE.description,
     images: [DEFAULT_OG_IMAGE],
   },
@@ -39,13 +41,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${jakarta.variable}`}>
-      <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        {children}
-      </body>
+    <html lang="en" className={`${outfit.variable} ${jakarta.variable} ${nastaliq.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

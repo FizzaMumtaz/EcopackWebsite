@@ -1,0 +1,415 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import customersVendors from '@/assets/ecopack/customers-vendors.png';
+import bottleIcon from '@/assets/ecopack/icons/bottle-icon.png';
+import donationIcon from '@/assets/ecopack/icons/donation.png';
+import prizeIcon from '@/assets/ecopack/icons/prize.png';
+import strategyIcon from '@/assets/ecopack/icons/strategy.png';
+import tubeIcon from '@/assets/ecopack/icons/tube-icon.png';
+import aboutBg from '@/assets/ecopack/theme/about-bg.jpg';
+import careersBg from '@/assets/ecopack/theme/careers-bg.png';
+import productsBg from '@/assets/ecopack/theme/products-bg.png';
+import { CountUp } from '@/components/ecopack/CountUp';
+import { InquiryForm, WhistleForm } from '@/components/ecopack/ContactForms';
+import { HeroSlider } from '@/components/ecopack/HeroSlider';
+import { MapEmbed } from '@/components/ecopack/MapEmbed';
+import { TeamStrip } from '@/components/ecopack/TeamStrip';
+import { Icon } from '@/components/Icon';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { ButtonLink } from '@/components/ui/Button';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import {
+  ABOUT,
+  CAREERS,
+  CLIENTS,
+  CONTACT_HEADING,
+  CONTACT_PERSON,
+  CONTENT_DATES,
+  CSR,
+  CSR_HEADING,
+  CSR_PARTNERS,
+  FORMS_COPY,
+  KEY_FACTS,
+  OFFICES,
+  PRODUCTS,
+  PRODUCTS_HEADING,
+  REGISTERED_OFFICE,
+  SLIDES,
+  TEAM,
+  TEAM_HEADING,
+} from '@/content/ecopack';
+import { localize, UI, type Lang } from '@/content/i18n';
+import { META } from '@/content/pages';
+import { ROUTES } from '@/content/routes';
+import { NAV_LABELS, SITE, SITE_UR } from '@/content/site';
+import { graph, organizationNode, webPageNode, websiteNode } from '@/lib/schema/shared';
+
+const CSR_ICONS = { prize: prizeIcon, donation: donationIcon, strategy: strategyIcon };
+const PRODUCT_ICONS = { bottles: bottleIcon, preforms: tubeIcon };
+
+/**
+ * One-page homepage with the same sections, content and order as the original ecopack.com.pk homepage:
+ * slider · about · products · team · customers & vendors · CSR · contact (+ offices) · careers ·
+ * inquiries & grievances · contact person · whistle blowing.
+ */
+export function HomeView({ lang }: { lang: Lang }) {
+  const path = localize('/', lang);
+  const tagline = lang === 'ur' ? `${SITE_UR.legalName} — ${SITE_UR.tagline}` : `${SITE.legalName} — ${SITE.tagline}`;
+
+  return (
+    <>
+      <JsonLd
+        data={graph(
+          organizationNode(),
+          websiteNode(),
+          webPageNode({
+            path,
+            title: META.home.title[lang],
+            description: META.home.description[lang],
+            datePublished: CONTENT_DATES.published,
+            dateModified: CONTENT_DATES.modified,
+            lang,
+          }),
+        )}
+      />
+
+      <HeroSlider
+        slides={SLIDES}
+        lang={lang}
+        title={tagline}
+        primary={{ label: NAV_LABELS.products[lang], href: ROUTES.productsSection }}
+        secondary={{ label: CONTACT_HEADING[lang], href: ROUTES.contactSection }}
+      />
+
+      {/* ---------- About us (centred over the original background) ---------- */}
+      <section id="about-us" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <Image src={aboutBg} alt="" fill sizes="100vw" className="parallax-bg object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-navy-900/85 via-navy-900/70 to-navy-900/90" />
+        </div>
+        <div className="container-page section-y text-center">
+          <div className="reveal mx-auto max-w-3xl">
+            <p className="eyebrow text-lime-400">{ABOUT.eyebrow[lang]}</p>
+            <h2 id="about-title" className="text-h2 mt-2 uppercase text-white">
+              {ABOUT.title[lang]}
+            </h2>
+            <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-lime-400" />
+            <p className="mt-6 text-lg leading-relaxed text-white/85 md:text-xl">{ABOUT.summary[lang]}</p>
+            <ButtonLink href={localize(ROUTES.companyProfile, lang)} variant="accent" className="mt-8">
+              {UI.readMore[lang]}
+              <Icon name="arrow-right" className="size-5 rtl:rotate-180" />
+            </ButtonLink>
+          </div>
+
+          <dl className="reveal-stagger mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4">
+            {KEY_FACTS.map((f, i) => (
+              <div
+                key={f.label.en}
+                style={{ '--i': i } as React.CSSProperties}
+                className="flex flex-col gap-1 rounded-2xl border border-white/15 bg-white/5 px-4 py-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-lime-400/60 hover:bg-white/10"
+              >
+                <dt className="order-2 text-sm text-white/75">{f.label[lang]}</dt>
+                <dd className="order-1 font-display text-4xl font-bold text-lime-400 md:text-5xl">
+                  <CountUp value={f.value} suffix={f.suffix} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ---------- Our products (diagonal split, as on the original) ---------- */}
+      <section id="products" aria-labelledby="products-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <Image src={productsBg} alt="" fill sizes="100vw" className="parallax-bg object-cover" />
+          <div className="absolute inset-0 bg-navy-900/45" />
+        </div>
+        <div className="container-page relative py-16 md:py-24">
+          <h2
+            id="products-title"
+            className="reveal text-center text-4xl font-bold uppercase tracking-tight text-white/90 [text-shadow:0_2px_24px_rgb(0_0_0/0.45)] md:text-6xl"
+          >
+            {PRODUCTS_HEADING[lang]}
+          </h2>
+          <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-2 md:gap-x-16 md:gap-y-0">
+            {PRODUCTS.map((p, i) => (
+              <li key={p.key} className={`reveal ${i === 1 ? 'md:mt-40' : 'md:mb-40'}`}>
+                <article className="group relative flex h-full flex-col gap-5 rounded-3xl border border-white/15 bg-navy-900/55 p-7 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lime-400/70 hover:bg-navy-900/70 sm:flex-row sm:items-start md:p-8">
+                  <span className="relative grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-lg transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-105">
+                    <span aria-hidden="true" className="absolute inset-0 rounded-full ring-2 ring-lime-400/0 ring-offset-4 ring-offset-transparent transition group-hover:ring-lime-400" />
+                    <Image src={PRODUCT_ICONS[p.key]} alt="" className="size-14" />
+                  </span>
+                  <div>
+                    <h3 className="text-2xl font-bold text-white md:text-3xl">
+                      <Link href={localize(p.href, lang)} className="after:absolute after:inset-0 after:rounded-3xl">
+                        <span dir="ltr">{p.title[lang]}</span>
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-white/85">{p.body[lang]}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-lime-400 px-4 py-2 text-sm font-semibold text-navy-900 transition group-hover:gap-3" aria-hidden="true">
+                      {UI.readMore[lang]}
+                      <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
+                    </span>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Our team (compact animated strip) ---------- */}
+      <section id="team" aria-labelledby="team-title" className="section-y overflow-hidden bg-surface">
+        <div className="container-page">
+          <SectionHeading id="team-title" title={TEAM_HEADING[lang]} eyebrow={NAV_LABELS.management[lang]} icon="people" align="center" />
+        </div>
+        <div className="mx-auto mt-10 max-w-[100rem]">
+          <TeamStrip team={TEAM} lang={lang} />
+        </div>
+      </section>
+
+      {/* ---------- Key customers and vendors ---------- */}
+      <section id="clients" aria-labelledby="clients-title" className="section-y">
+        <div className="container-page">
+          <SectionHeading id="clients-title" title={CLIENTS.title[lang]} eyebrow={NAV_LABELS.partners[lang]} icon="handshake" align="center" />
+          <div className="reveal-zoom group mx-auto mt-12 max-w-5xl rounded-[2rem] bg-white p-6 shadow-[0_30px_60px_-30px_rgb(10_28_20/0.3)] ring-1 ring-line md:p-12">
+            <Image
+              src={customersVendors}
+              alt={CLIENTS.alt[lang]}
+              sizes="(min-width: 1024px) 60rem, 90vw"
+              className="h-auto w-full transition duration-700 group-hover:scale-[1.015]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Corporate social responsibility ---------- */}
+      <section id="csr" aria-labelledby="csr-title" className="relative isolate overflow-hidden bg-gradient-to-br from-lime-400 via-lime-400 to-lime-300 text-navy-900">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -end-32 -top-32 size-[30rem] rounded-full border-[3rem] border-white/20" />
+          <div className="absolute -bottom-40 -start-24 size-[26rem] rounded-full bg-white/15" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(10_28_20/0.08)_1px,transparent_0)] bg-[length:24px_24px]" />
+          {[8, 30, 55, 78, 92].map((left, i) => (
+            <span
+              key={left}
+              className="bubble-rise absolute bottom-0 rounded-full border border-white/70 bg-white/20"
+              style={{ insetInlineStart: `${left}%`, animationDelay: `${i * 1.9}s`, width: `${10 + (i % 3) * 8}px`, height: `${10 + (i % 3) * 8}px` }}
+            />
+          ))}
+        </div>
+
+        <div className="container-page section-y grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="lg:sticky lg:top-36 lg:self-start">
+            <span className="reveal inline-flex size-16 items-center justify-center rounded-2xl bg-navy-900 text-lime-400 shadow-lg">
+              <Icon name="heart" className="size-8" />
+            </span>
+            <h2 id="csr-title" className="reveal mt-6 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-navy-900 md:text-5xl">
+              {CSR_HEADING[lang]}
+            </h2>
+            <span aria-hidden="true" className="mt-5 block h-1 w-20 rounded-full bg-navy-900" />
+            <ul className="reveal-stagger mt-8 flex flex-wrap gap-2" aria-label={lang === 'ur' ? 'جن اداروں کو ایکوپیک عطیات دیتا ہے' : 'Organisations EcoPack supports'}>
+              {CSR_PARTNERS.map((p, i) => (
+                <li
+                  key={p.en}
+                  style={{ '--i': i } as React.CSSProperties}
+                  className="rounded-full bg-white/60 px-3.5 py-1.5 text-sm font-semibold text-navy-900 backdrop-blur transition hover:bg-white"
+                >
+                  {p[lang]}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ol className="relative space-y-6">
+            <span aria-hidden="true" className="draw-y absolute bottom-10 start-10 top-10 hidden w-0.5 bg-navy-900/25 sm:block" />
+            {CSR.map((c, i) => (
+              <li key={c.icon} className="reveal relative flex flex-col gap-5 sm:flex-row">
+                <span className="relative z-10 grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-[0_12px_30px_-12px_rgb(10_28_20/0.45)] ring-8 ring-lime-300/70">
+                  <Image src={CSR_ICONS[c.icon]} alt="" className="h-10 w-auto" />
+                  <span className="absolute -end-1 -top-1 grid size-7 place-items-center rounded-full bg-navy-900 text-xs font-bold text-lime-400" dir="ltr">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </span>
+                <div className="flex-1 rounded-3xl bg-white/70 p-6 shadow-[0_20px_40px_-28px_rgb(10_28_20/0.5)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white md:p-7">
+                  <h3 className="text-xl font-bold text-navy-900">{c.title[lang]}</h3>
+                  <p className="mt-2 leading-relaxed text-navy-900/85">{c.text[lang]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Contact us ---------- */}
+      <section id="contact" aria-labelledby="contact-title" className="pt-16 md:pt-24">
+        <div className="container-page">
+          <SectionHeading id="contact-title" title={CONTACT_HEADING[lang]} icon="mail" />
+          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="reveal relative isolate overflow-hidden rounded-3xl bg-brand-600 p-8 text-white md:p-10">
+              <div aria-hidden="true" className="absolute -end-16 -top-16 -z-10 size-56 rounded-full bg-white/10" />
+              <div aria-hidden="true" className="absolute -bottom-20 -start-10 -z-10 size-48 rounded-full bg-lime-400/20" />
+              <h3 className="flex items-center gap-3 text-2xl font-bold text-white">
+                <Icon name="factory" className="size-7 text-lime-300" />
+                {REGISTERED_OFFICE.title[lang]}
+              </h3>
+              <ul className="mt-6 space-y-4">
+                <li className="flex items-start gap-3">
+                  <Icon name="pin" className="mt-0.5 size-5 shrink-0 text-lime-300" />
+                  {REGISTERED_OFFICE.address[lang]}
+                </li>
+                <li className="flex items-start gap-3">
+                  <Icon name="phone" className="mt-0.5 size-5 shrink-0 text-lime-300" />
+                  <span>{REGISTERED_OFFICE.phones.map((p) => p[lang]).join(' · ')}</span>
+                </li>
+                {REGISTERED_OFFICE.emails?.map((e) => (
+                  <li key={e} className="flex items-start gap-3">
+                    <Icon name="mail" className="mt-0.5 size-5 shrink-0 text-lime-300" />
+                    <a href={`mailto:${e}`} className="font-semibold underline decoration-white/30 underline-offset-4 hover:decoration-lime-300">
+                      {e}
+                    </a>
+                  </li>
+                ))}
+                <li className="flex items-start gap-3">
+                  <Icon name="globe2" className="mt-0.5 size-5 shrink-0 text-lime-300" />
+                  <span dir="ltr">www.ecopack.com.pk</span>
+                </li>
+              </ul>
+            </div>
+            <MapEmbed lang={lang} className="reveal min-h-80" />
+          </div>
+        </div>
+
+        {/* Offices band */}
+        <div className="mt-12 bg-navy-900 py-14 text-white md:py-16">
+          <ul className="container-page reveal-stagger grid gap-6 md:grid-cols-3">
+            {OFFICES.map((o, i) => (
+              <li
+                key={o.key}
+                style={{ '--i': i } as React.CSSProperties}
+                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition duration-300 hover:-translate-y-1 hover:border-lime-400/50 hover:bg-white/[0.07]"
+              >
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-lime-400 transition duration-500 group-hover:scale-x-100 rtl:origin-right" />
+                <h3 className="flex items-center gap-2.5 text-lg font-semibold text-white">
+                  <Icon name="building" className="size-5 text-lime-400" />
+                  {o.title[lang]}
+                </h3>
+                <p className="mt-4 flex items-start gap-2.5 text-sm text-white/75">
+                  <Icon name="pin" className="mt-0.5 size-4 shrink-0 text-lime-400" />
+                  {o.address[lang]}
+                </p>
+                <ul className="mt-3 space-y-1.5 text-sm text-white/75">
+                  {o.phones.map((p) => (
+                    <li key={p.en} className="flex items-start gap-2.5">
+                      <Icon name="phone" className="mt-0.5 size-4 shrink-0 text-lime-400" />
+                      {p[lang]}
+                    </li>
+                  ))}
+                  {o.emails?.map((e) => (
+                    <li key={e} className="flex items-start gap-2.5">
+                      <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-lime-400" />
+                      <a href={`mailto:${e}`} className="hover:text-lime-300">
+                        {e}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Careers ---------- */}
+      <section id="careers" aria-labelledby="careers-title" className="relative isolate overflow-hidden text-white">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <Image src={careersBg} alt="" fill sizes="100vw" className="parallax-bg object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-800/90 via-navy-900/80 to-brand-800/90" />
+        </div>
+        <div className="container-page reveal py-20 text-center md:py-24">
+          <span className="mx-auto inline-flex size-16 items-center justify-center rounded-2xl bg-white/10 text-lime-400 ring-1 ring-white/20">
+            <Icon name="briefcase" className="size-8" />
+          </span>
+          <h2 id="careers-title" className="text-h2 mt-5 uppercase text-white">
+            {CAREERS.title[lang]}
+          </h2>
+          <p className="mt-3 text-lg text-white/80">{CAREERS.text[lang]}</p>
+          <a
+            href={`mailto:${CAREERS.email}`}
+            className="group mt-4 inline-block max-w-full break-all font-display text-2xl font-semibold text-white md:text-4xl"
+          >
+            <span className="bg-gradient-to-r from-lime-400 to-lime-400 bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_3px]">
+              {CAREERS.email}
+            </span>
+          </a>
+        </div>
+      </section>
+
+      {/* ---------- Customer inquiries & investor grievance ---------- */}
+      <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.12)_1px,transparent_0)] bg-[length:22px_22px]" />
+        <div className="container-page">
+          <div className="reveal mx-auto max-w-3xl text-center">
+            <h2 id="inquiries-title" className="text-h2 uppercase text-white">
+              {FORMS_COPY.inquiryTitle[lang]}
+            </h2>
+            <p className="mt-3 text-lg text-white/85">{FORMS_COPY.inquiryIntro[lang]}</p>
+          </div>
+          <div className="reveal mx-auto mt-10 max-w-3xl rounded-[2rem] bg-white p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)] md:p-10">
+            <InquiryForm lang={lang} />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Contact person ---------- */}
+      <section aria-labelledby="contact-person-title" className="bg-surface py-16 md:py-20">
+        <div className="container-page">
+          <div className="reveal mx-auto max-w-2xl rounded-[2rem] border border-line bg-white p-8 text-center shadow-[0_20px_40px_-30px_rgb(10_28_20/0.35)] md:p-10">
+            <h2 id="contact-person-title" className="text-2xl font-bold uppercase md:text-3xl">
+              {FORMS_COPY.contactPerson[lang]}
+            </h2>
+            <span className="mx-auto mt-6 grid size-16 place-items-center rounded-full bg-brand-50 text-brand-600">
+              <Icon name="user" className="size-8" />
+            </span>
+            <p className="mt-4 text-xl font-semibold text-ink">{CONTACT_PERSON.name[lang]}</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">{CONTACT_PERSON.role[lang]}</p>
+            <ul className="mx-auto mt-6 max-w-lg space-y-2.5 text-start">
+              <li className="flex items-center gap-3">
+                <Icon name="mail" className="size-5 shrink-0 text-brand-600" />
+                <a href={`mailto:${CONTACT_PERSON.email}`} className="font-semibold text-ink hover:text-brand-700">
+                  {CONTACT_PERSON.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Icon name="pin" className="mt-0.5 size-5 shrink-0 text-brand-600" />
+                {CONTACT_PERSON.address[lang]}
+              </li>
+              <li className="flex items-start gap-3">
+                <Icon name="phone" className="mt-0.5 size-5 shrink-0 text-brand-600" />
+                {CONTACT_PERSON.phone[lang]}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Whistle blowing ---------- */}
+      <section id="whistle-blowing" aria-labelledby="whistle-title" className="relative isolate overflow-hidden bg-brand-700 py-16 md:py-24">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.1)_1px,transparent_0)] bg-[length:22px_22px]" />
+        <div className="container-page">
+          <div className="reveal mx-auto max-w-3xl text-center">
+            <span className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-white/10 text-lime-300 ring-1 ring-white/20">
+              <Icon name="shield" className="size-7" />
+            </span>
+            <h2 id="whistle-title" className="text-h2 mt-4 uppercase text-white">
+              {FORMS_COPY.whistleTitle[lang]}
+            </h2>
+            <p className="mt-3 text-lg text-white/85">{FORMS_COPY.whistleIntro[lang]}</p>
+          </div>
+          <div className="reveal mx-auto mt-10 max-w-3xl rounded-[2rem] bg-white p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)] md:p-10">
+            <WhistleForm lang={lang} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

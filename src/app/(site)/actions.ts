@@ -1,13 +1,24 @@
 'use server';
 
 import { headers } from 'next/headers';
-import { processForm, type FormKind } from '@/lib/forms/contactForms';
+import { formLang, processForm, type FormKind, type FormLang } from '@/lib/forms/contactForms';
 import type { FormState } from '@/lib/forms/formState';
 import { sendLead } from '@/lib/mail/sendLead';
 
-const SUCCESS: Record<FormKind, string> = {
-  inquiry: 'Thank you — your request has been sent. Our team will get back to you.',
-  whistle: 'Thank you — your report has been received and will be handled confidentially.',
+const SUCCESS: Record<FormKind, Record<FormLang, string>> = {
+  inquiry: {
+    en: 'Thank you — your request has been sent. Our team will get back to you.',
+    ur: 'شکریہ — آپ کی درخواست بھیج دی گئی ہے۔ ہماری ٹیم جلد آپ سے رابطہ کرے گی۔',
+  },
+  whistle: {
+    en: 'Thank you — your report has been received and will be handled confidentially.',
+    ur: 'شکریہ — آپ کی رپورٹ موصول ہو گئی ہے اور اسے رازداری سے نمٹایا جائے گا۔',
+  },
+};
+
+const DELIVERY_FAILED: Record<FormLang, string> = {
+  en: 'Sorry — we could not send your message just now. Please try again shortly, or email inquiry@ecopack.com.pk.',
+  ur: 'معذرت — اس وقت آپ کا پیغام نہیں بھیجا جا سکا۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں یا inquiry@ecopack.com.pk پر ای میل کریں۔',
 };
 
 async function submit(form: FormKind, prev: FormState, formData: FormData): Promise<FormState> {
@@ -24,14 +35,14 @@ async function submit(form: FormKind, prev: FormState, formData: FormData): Prom
       console.error(`[${form}] delivery failed`, err);
       return {
         status: 'error',
-        message: 'Sorry — we could not send your message just now. Please try again shortly, or email inquiry@ecopack.com.pk.',
+        message: DELIVERY_FAILED[formLang(formData)],
         values: outcome.values,
         attempt: prev.attempt + 1,
       };
     }
   }
 
-  return { status: 'success', message: SUCCESS[form], attempt: prev.attempt + 1 };
+  return { status: 'success', message: SUCCESS[form][formLang(formData)], attempt: prev.attempt + 1 };
 }
 
 export async function submitInquiry(prev: FormState, formData: FormData) {

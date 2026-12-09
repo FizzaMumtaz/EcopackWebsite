@@ -1,13 +1,6 @@
-import { SiteFooter } from '@/components/layout/SiteFooter';
-import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SiteChrome } from '@/components/layout/SiteChrome';
 
-/** Full site chrome. Conversion pages will get a separate (focused) group with a reduced header. */
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <SiteHeader />
-      <main id="main">{children}</main>
-      <SiteFooter />
-    </>
-  );
+/** English site (paths without a language prefix). */
+export default function EnglishLayout({ children }: { children: React.ReactNode }) {
+  return <SiteChrome lang="en">{children}</SiteChrome>;
 }

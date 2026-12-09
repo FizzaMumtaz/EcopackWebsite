@@ -48,19 +48,27 @@ export function websiteNode(): JsonLdNode {
     '@id': ids.website,
     url: SITE_URL,
     name: SITE.name,
-    inLanguage: SITE.locale,
+    inLanguage: ['en', 'ur'],
     publisher: { '@id': ids.organization },
   };
 }
 
-export function webPageNode(p: { path: string; title: string; description: string; datePublished: string; dateModified: string }): JsonLdNode {
+export function webPageNode(p: {
+  path: string;
+  title: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  lang?: 'en' | 'ur';
+  type?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'ProfilePage' | 'ContactPage';
+}): JsonLdNode {
   return {
-    '@type': 'WebPage',
+    '@type': p.type ?? 'WebPage',
     '@id': ids.webpage(p.path),
     url: absoluteUrl(p.path),
     name: p.title,
     description: p.description,
-    inLanguage: SITE.locale,
+    inLanguage: p.lang ?? SITE.locale,
     isPartOf: { '@id': ids.website },
     about: { '@id': ids.organization },
     datePublished: p.datePublished,

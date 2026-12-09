@@ -1,7 +1,8 @@
 /**
- * Site-wide facts and navigation. Menu labels and order follow the original ecopack.com.pk menu.
+ * Site-wide facts and navigation. Menu labels, grouping and order follow the original ecopack.com.pk menu.
  */
-import { ROUTES } from './routes';
+import { basePath, type L } from './i18n';
+import { DOCS, ROUTES, TEAM_SLUGS, teamPath } from './routes';
 
 function resolveSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
@@ -21,7 +22,7 @@ export const SITE = {
   legalName: 'Ecopack Limited',
   tagline: 'Manufacturers of Quality PET Bottles and Preforms',
   description:
-    'EcoPack Limited is one of the leading manufacturers of high quality PET bottles and preforms in Pakistan, serving multinational and national beverage and edible oil brands since 1993.',
+    'EcoPack Limited is one of the leading PET bottle manufacturers in Pakistan, producing high quality PET bottles and preforms for multinational and national beverage, water and edible oil brands since 1993.',
   locale: 'en',
   country: 'PK',
   contact: {
@@ -35,128 +36,183 @@ export const SITE = {
   ntn: '1794804-5',
 } as const;
 
-export type NavItem = { label: string; href: string; children?: NavItem[] };
+export const SITE_UR = {
+  name: 'ایکوپیک',
+  legalName: 'ایکوپیک لمیٹڈ',
+  tagline: 'معیاری پیٹ بوتلیں اور پریفارمز بنانے والے',
+  description:
+    'ایکوپیک لمیٹڈ پاکستان میں اعلیٰ معیار کی پیٹ (PET) بوتلیں اور پریفارمز بنانے والا ایک معروف ادارہ ہے، جو 1993 سے ملکی اور بین الاقوامی مشروبات، پانی اور خوردنی تیل کے برانڈز کو خدمات فراہم کر رہا ہے۔',
+  listing: 'پاکستان اسٹاک ایکسچینج میں درج',
+} as const;
 
-/** Main menu — same sections and order as the original site. */
+export type NavItem = { label: L; href: string; children?: NavItem[] };
+
+const N = {
+  home: { en: 'Home', ur: 'صفحہ اول' },
+  corporate: { en: 'Corporate Information', ur: 'کارپوریٹ معلومات' },
+  visionMission: { en: 'Vision & Mission Statement', ur: 'وژن اور مشن' },
+  companyProfile: { en: 'Company Profile', ur: 'کمپنی پروفائل' },
+  governance: { en: 'Corporate Governance', ur: 'کارپوریٹ گورننس' },
+  companyInfo: { en: 'Company Information', ur: 'کمپنی کی معلومات' },
+  directors: { en: 'Directors’ Profiles', ur: 'ڈائریکٹرز کی پروفائل' },
+  board: { en: 'Board of Directors', ur: 'بورڈ آف ڈائریکٹرز' },
+  csr: { en: 'Corporate Social Responsibility', ur: 'کارپوریٹ سماجی ذمہ داری' },
+  investors: { en: 'Investor Relations and Information', ur: 'سرمایہ کاروں سے تعلقات اور معلومات' },
+  products: { en: 'Our Products', ur: 'ہماری پروڈکٹس' },
+  bottles: { en: 'PET Bottles', ur: 'پیٹ بوتلیں' },
+  preforms: { en: 'PET Preforms', ur: 'پیٹ پریفارمز' },
+  team: { en: 'Our Team', ur: 'ہماری ٹیم' },
+  management: { en: 'Management Executives', ur: 'مینجمنٹ ایگزیکٹوز' },
+  partners: { en: 'Business Partners', ur: 'کاروباری شراکت دار' },
+  clients: { en: 'Key Customers and Vendors', ur: 'خاص کسٹمرز اور وینڈرز' },
+  financials: { en: 'Financials', ur: 'مالیات' },
+  reports: { en: 'Financial Reports', ur: 'مالیاتی رپورٹس' },
+  annualReports: { en: 'Annual Reports', ur: 'سالانہ رپورٹس' },
+  glance: { en: 'Six Years at a Glance', ur: 'ایکوپیک ایک جھلک میں' },
+  awards: { en: 'Awards and Recognition', ur: 'ایوارڈز اور اعزازات' },
+  quality: { en: 'Quality Assurance', ur: 'کوالٹی اشورنس' },
+  credit: { en: 'Credit Rating', ur: 'کریڈٹ ریٹنگ' },
+  memberships: { en: 'Memberships', ur: 'ممبرشپ' },
+  contact: { en: 'Contact', ur: 'رابطہ' },
+  careers: { en: 'Careers', ur: 'کیرئیرز' },
+  queries: { en: 'Queries & Grievances Form', ur: 'سوالات اور شکایات' },
+  whistle: { en: 'Whistle Blowing', ur: 'وسل بلوئنگ' },
+} satisfies Record<string, L>;
+
+export const NAV_LABELS = N;
+
+/** Main menu — same sections, grouping and order as the original site. */
 export const NAVIGATION: NavItem[] = [
-  { label: 'Home', href: ROUTES.home },
+  { label: N.home, href: ROUTES.home },
   {
-    label: 'Corporate Information',
+    label: N.corporate,
     href: ROUTES.aboutSection,
     children: [
-      { label: 'Vision & Mission Statement', href: ROUTES.visionMission },
-      { label: 'Company Profile', href: ROUTES.companyProfile },
-      { label: 'Corporate Governance', href: ROUTES.governance },
-      { label: 'Company Information', href: ROUTES.companyInformation },
-      { label: 'Directors’ Profiles', href: ROUTES.directors },
-      { label: 'Corporate Social Responsibility', href: ROUTES.csrSection },
-      { label: 'Investor Relations and Information', href: ROUTES.investorRelations },
+      { label: N.visionMission, href: ROUTES.visionMission },
+      { label: N.companyProfile, href: ROUTES.companyProfile },
+      { label: N.governance, href: ROUTES.governance },
+      { label: N.companyInfo, href: ROUTES.companyInformation },
+      { label: N.directors, href: ROUTES.directors },
+      { label: N.csr, href: ROUTES.csrSection },
+      { label: N.investors, href: ROUTES.investorRelations },
     ],
   },
   {
-    label: 'Our Products',
+    label: N.products,
     href: ROUTES.productsSection,
     children: [
-      { label: 'PET Bottles', href: ROUTES.petBottles },
-      { label: 'PET Preforms', href: ROUTES.petPreforms },
+      { label: N.bottles, href: ROUTES.petBottles },
+      { label: N.preforms, href: ROUTES.petPreforms },
     ],
   },
+  { label: N.team, href: ROUTES.teamSection, children: [{ label: N.management, href: ROUTES.teamSection }] },
+  { label: N.partners, href: ROUTES.clientsSection, children: [{ label: N.clients, href: ROUTES.clientsSection }] },
   {
-    label: 'Our Team',
-    href: ROUTES.teamSection,
-    children: [
-      { label: 'Management Executives', href: ROUTES.teamSection },
-      { label: 'Key Customers and Vendors', href: ROUTES.clientsSection },
-    ],
-  },
-  {
-    label: 'Financials',
+    label: N.financials,
     href: ROUTES.financialReports,
     children: [
-      { label: 'Financial Reports', href: ROUTES.financialReports },
-      { label: 'Six Years at a Glance', href: ROUTES.sixYearsAtAGlance },
-      { label: 'Awards and Recognition', href: ROUTES.awards },
-      { label: 'Quality Assurance', href: ROUTES.qualityAssurance },
-      { label: 'Credit Rating', href: ROUTES.creditRating },
-      { label: 'Memberships', href: ROUTES.memberships },
+      { label: N.reports, href: ROUTES.financialReports },
+      { label: N.glance, href: DOCS.sixYearGlance },
     ],
   },
   {
-    label: 'Contact',
+    label: N.awards,
+    href: ROUTES.qualityAssurance,
+    children: [
+      { label: N.quality, href: ROUTES.qualityAssurance },
+      { label: N.credit, href: ROUTES.creditRating },
+      { label: N.memberships, href: ROUTES.memberships },
+    ],
+  },
+  {
+    label: N.contact,
     href: ROUTES.contactSection,
     children: [
-      { label: 'Contact', href: ROUTES.contactSection },
-      { label: 'Careers', href: ROUTES.careersSection },
-      { label: 'Queries & Grievances Form', href: ROUTES.inquirySection },
-      { label: 'Whistle Blowing', href: ROUTES.whistleSection },
+      { label: N.contact, href: ROUTES.contactSection },
+      { label: N.careers, href: ROUTES.careersSection },
+      { label: N.queries, href: ROUTES.inquirySection },
+      { label: N.whistle, href: ROUTES.whistleSection },
     ],
   },
 ];
 
 /** Top bar links, as on the original site. */
 export const UTILITY_NAV: NavItem[] = [
-  { label: 'Corporate Social Responsibility', href: ROUTES.csrSection },
-  { label: 'Careers', href: ROUTES.careersSection },
+  { label: N.csr, href: ROUTES.csrSection },
+  { label: N.careers, href: ROUTES.careersSection },
 ];
 
 /** Footer columns, as on the original site. */
 export const FOOTER_NAV: NavItem[] = [
   {
-    label: 'Corporate Information',
+    label: N.corporate,
     href: ROUTES.aboutSection,
     children: [
-      { label: 'Vision & Mission Statement', href: ROUTES.visionMission },
-      { label: 'Board of Directors', href: ROUTES.directors },
-      { label: 'Corporate Governance', href: ROUTES.governance },
-      { label: 'Company Information', href: ROUTES.companyInformation },
-      { label: 'Corporate Social Responsibility', href: ROUTES.csrSection },
-      { label: 'Investor Relations', href: ROUTES.investorRelations },
+      { label: N.visionMission, href: ROUTES.visionMission },
+      { label: N.board, href: `${ROUTES.governance}#board` },
+      { label: N.governance, href: ROUTES.governance },
+      { label: N.companyInfo, href: ROUTES.companyInformation },
+      { label: N.csr, href: ROUTES.csrSection },
+      { label: N.investors, href: ROUTES.investorRelations },
     ],
   },
   {
-    label: 'Our Products',
+    label: N.products,
     href: ROUTES.productsSection,
     children: [
-      { label: 'PET Bottles', href: ROUTES.petBottles },
-      { label: 'PET Preforms', href: ROUTES.petPreforms },
+      { label: N.bottles, href: ROUTES.petBottles },
+      { label: N.preforms, href: ROUTES.petPreforms },
     ],
   },
+  { label: N.team, href: ROUTES.teamSection, children: [{ label: N.management, href: ROUTES.teamSection }] },
+  { label: N.partners, href: ROUTES.clientsSection, children: [{ label: N.clients, href: ROUTES.clientsSection }] },
   {
-    label: 'Our Team',
-    href: ROUTES.teamSection,
-    children: [
-      { label: 'Management Executives', href: ROUTES.teamSection },
-      { label: 'Key Customers and Vendors', href: ROUTES.clientsSection },
-    ],
-  },
-  {
-    label: 'Financials',
+    label: N.financials,
     href: ROUTES.financialReports,
     children: [
-      { label: 'Annual Reports', href: ROUTES.financialReports },
-      { label: 'EcoPack at a Glance', href: ROUTES.sixYearsAtAGlance },
+      { label: N.annualReports, href: ROUTES.financialReports },
+      { label: N.glance, href: DOCS.sixYearGlance },
     ],
   },
   {
-    label: 'Contact',
+    label: N.contact,
     href: ROUTES.contactSection,
     children: [
-      { label: 'Contact', href: ROUTES.contactSection },
-      { label: 'Careers', href: ROUTES.careersSection },
-      { label: 'Queries & Grievances Form', href: ROUTES.inquirySection },
+      { label: N.contact, href: ROUTES.contactSection },
+      { label: N.careers, href: ROUTES.careersSection },
+      { label: N.queries, href: ROUTES.inquirySection },
     ],
   },
 ];
 
 /**
- * Every route that exists in the app. Add a route here in the same change that creates it.
- * Links to anything not listed are rendered as non-links, so a 404 link can never ship.
+ * Every route that exists in the app (English paths; each also exists under /ur).
+ * Links to anything not listed render as non-links, so a 404 link can never ship.
  */
-export const BUILT_ROUTES = new Set<string>([ROUTES.home]);
+export const BUILT_ROUTES = new Set<string>([
+  ROUTES.home,
+  ROUTES.visionMission,
+  ROUTES.companyProfile,
+  ROUTES.governance,
+  ROUTES.directors,
+  ROUTES.investorRelations,
+  ROUTES.petBottles,
+  ROUTES.petPreforms,
+  ROUTES.financialReports,
+  ROUTES.qualityAssurance,
+  ROUTES.creditRating,
+  ROUTES.memberships,
+  ROUTES.sitemapPage,
+  ...TEAM_SLUGS.map(teamPath),
+]);
+
+export function isExternal(href: string): boolean {
+  return /^(https?:|mailto:|tel:)/.test(href);
+}
 
 export function isBuilt(href: string): boolean {
-  if (/^(https?:|mailto:|tel:)/.test(href)) return true;
+  if (isExternal(href)) return true;
   if (href.startsWith('#')) return true;
   const path = href.split(/[?#]/)[0] || '/';
-  return BUILT_ROUTES.has(path);
+  return BUILT_ROUTES.has(basePath(path));
 }
