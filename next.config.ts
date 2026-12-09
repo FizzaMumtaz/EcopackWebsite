@@ -20,6 +20,13 @@ const nextConfig: NextConfig = {
     return [{ source: '/:path*', headers: securityHeaders() }];
   },
 
+  experimental: {
+    serverActions: {
+      // Quote form accepts a technical drawing up to 10 MB (UPLOAD.maxBytes) plus the text fields.
+      bodySizeLimit: '11mb',
+    },
+  },
+
   // 301 map for old WordPress URLs. Fill in as pages are recreated.
   async redirects() {
     return [];

@@ -70,16 +70,8 @@ export const PRODUCTS: ProductCard[] = [
   },
 ];
 
-export type Industry = { slug: string; name: string; icon: IconName; blurb: string };
-
-export const INDUSTRIES: Industry[] = [
-  { slug: 'beverages', name: 'Beverages', icon: 'soda', blurb: 'Pressure-resistant bottles and preforms for carbonated soft drinks.' },
-  { slug: 'bottled-water', name: 'Bottled Water', icon: 'droplet', blurb: 'Lightweight, crystal-clear packaging for still and mineral water.' },
-  { slug: 'juices-and-squashes', name: 'Juices & Squashes', icon: 'juice', blurb: 'PET juice bottles and preforms for juices, nectars, squashes and syrups.' },
-  { slug: 'edible-oil', name: 'Edible Oil', icon: 'oil', blurb: 'Sturdy larger formats for cooking oil and ghee producers.' },
-  { slug: 'pharmaceuticals', name: 'Pharmaceuticals', icon: 'pharma', blurb: 'Clean, consistent PET packaging for syrups and liquid medicines.' },
-  { slug: 'industrial-liquid-packaging', name: 'Other Liquids', icon: 'flask', blurb: 'PET packaging for other food and non-food liquid applications.' },
-];
+/** Industries live in their own registry (industries.ts); re-exported for homepage components. */
+export { INDUSTRIES } from './industries';
 
 export type BuyerPath = { audience: string; title: string; body: string; cta: string; href: string; icon: IconName };
 

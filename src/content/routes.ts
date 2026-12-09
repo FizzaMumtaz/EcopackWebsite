@@ -29,4 +29,5 @@ export const ROUTES = {
   careers: '/careers',
   contact: '/contact',
   quote: '/request-a-quote',
+  thankYou: '/thank-you',
 } as const;

@@ -2,6 +2,8 @@
  * Site-wide facts. All copy and contact details live in src/content — never hard-coded in components.
  * Values marked TODO are placeholders until the owner supplies or verifies real details.
  */
+import { CATALOGUE, productPath } from './catalogue';
+import { INDUSTRIES } from './industries';
 import { ROUTES } from './routes';
 
 function resolveSiteUrl(): string {
@@ -26,9 +28,9 @@ export const SITE = {
   locale: 'en',
   country: 'PK',
   contact: {
-    phone: '', // TODO
-    whatsapp: '', // TODO: digits only, e.g. 923001234567
-    email: '', // TODO
+    phone: '' as string, // TODO
+    whatsapp: '' as string, // TODO: digits only, e.g. 923001234567
+    email: '' as string, // TODO
   },
   social: [] as { label: string; href: string }[], // TODO
   listing: 'Listed on the Pakistan Stock Exchange',
@@ -72,7 +74,18 @@ export const LOCATIONS = [
  * Every route that exists in the app. Add a route here in the same change that creates it.
  * Links to anything not listed are rendered as non-links, so a 404 link can never ship.
  */
-export const BUILT_ROUTES = new Set<string>([ROUTES.home]);
+export const BUILT_ROUTES = new Set<string>([
+  ROUTES.home,
+  ROUTES.products,
+  ROUTES.petBottles,
+  ROUTES.petPreforms,
+  ...CATALOGUE.map(productPath),
+  ROUTES.industries,
+  ...INDUSTRIES.map((i) => ROUTES.industry(i.slug)),
+  ROUTES.about,
+  ROUTES.quote,
+  ROUTES.thankYou,
+]);
 
 export function isBuilt(href: string): boolean {
   if (/^(https?:|mailto:|tel:)/.test(href)) return true;
