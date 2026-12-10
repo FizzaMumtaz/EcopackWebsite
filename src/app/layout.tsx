@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Noto_Nastaliq_Urdu, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import { SITE, SITE_URL } from '@/content/site';
 import { DEFAULT_OG_IMAGE } from '@/lib/metadata';
+import { INTRO_BOOT_SCRIPT } from '@/components/layout/LogoIntro';
 import { indexingAllowed } from '@/lib/security/headers';
 import './globals.css';
 
@@ -41,8 +42,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${jakarta.variable} ${nastaliq.variable}`}>
-      <body>{children}</body>
+    // suppressHydrationWarning: the intro boot script may add data-intro to <html> before React hydrates.
+    <html lang="en" className={`${outfit.variable} ${jakarta.variable} ${nastaliq.variable}`} suppressHydrationWarning>
+      <body>
+        {/* Must run before the first paint so the full-screen logo intro shows from the first frame. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        {children}
+      </body>
     </html>
   );
 }

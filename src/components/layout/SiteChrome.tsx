@@ -1,4 +1,5 @@
 import { DIR, UI, type Lang } from '@/content/i18n';
+import { LogoIntro } from './LogoIntro';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
@@ -9,6 +10,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: React.Rea
       <a href="#main" className="skip-link">
         {UI.skip[lang]}
       </a>
+      <LogoIntro />
       <SiteHeader lang={lang} />
       <main id="main">{children}</main>
       <SiteFooter lang={lang} />
