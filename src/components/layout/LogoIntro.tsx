@@ -13,9 +13,9 @@ const SEEN_KEY = 'ecopack-intro-seen';
  */
 export const INTRO_BOOT_SCRIPT = `try{if(!sessionStorage.getItem('${SEEN_KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro','')}}catch(e){}`;
 
-/** Zoom toward the viewer (1.7 s) plus a pause at full size, before the logo flies to the header (ms). */
-const HOLD_MS = 3100;
-const FLY_MS = 950;
+/** Zoom toward the viewer (1 s) plus a pause at full size, before the logo flies to the header (ms). */
+const HOLD_MS = 1800;
+const FLY_MS = 700;
 
 /**
  * Full-screen logo intro. The logo draws itself large in the middle of the screen, then shrinks and

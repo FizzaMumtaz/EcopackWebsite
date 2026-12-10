@@ -188,7 +188,7 @@
 
 /* ---------- Full-screen logo intro (LogoIntro.tsx) ----------
  * Shown only while <html data-intro> is set (once per visit, never for reduced motion).
- * Failsafes: if scripts never run, the overlay and the hidden header logo clear themselves after 7 s. */
+ * Failsafes: if scripts never run, the overlay and the hidden header logo clear themselves after 5 s. */
 .logo-intro { display: none; }
 html[data-intro] .logo-intro {
   position: fixed;
@@ -196,7 +196,7 @@ html[data-intro] .logo-intro {
   z-index: 100;
   display: block;
   cursor: pointer;
-  animation: intro-failsafe 7s step-end forwards;
+  animation: intro-failsafe 5s step-end forwards;
 }
 .logo-intro-backdrop {
   position: absolute;
@@ -214,13 +214,22 @@ html[data-intro] .logo-intro {
   height: 3px;
   background: linear-gradient(90deg, var(--color-brand-500), var(--color-lime-400));
   transform-origin: left center;
-  animation: logo-rule 3.1s var(--ease-standard) both;
+  animation: logo-rule 1.8s var(--ease-standard) both;
 }
 .logo-intro-stage { position: absolute; inset: 0; display: grid; place-items: center; }
 /* Comes toward the viewer: starts tiny in the distance and grows to full size, staying sharp throughout
  * (no blur, no will-change, no overshoot past 1, so the browser never stretches a low-res copy). */
-.logo-intro-flyer { line-height: 0; animation: intro-zoom 1.7s cubic-bezier(.5, 0, .15, 1) both; }
-html[data-intro] .logo-target { animation: intro-hold 7s; }
+.logo-intro-flyer { line-height: 0; animation: intro-zoom 1s cubic-bezier(.5, 0, .15, 1) both; }
+/* The intro copy of the logo draws itself faster (about 0.6x the header timings) so it is complete before it flies. */
+.logo-intro .logo-rule-l, .logo-intro .logo-rule-r { animation-duration: .5s; animation-delay: .05s; }
+.logo-intro .logo-outline { animation-duration: .6s; animation-delay: 0s; }
+.logo-intro .logo-neck { animation-delay: .35s; }
+.logo-intro .logo-cap { animation-duration: .45s; animation-delay: .4s; }
+.logo-intro .logo-ec, .logo-intro .logo-pack { animation-duration: .55s; animation-delay: .25s; }
+.logo-intro .logo-liquid { animation-duration: .8s; animation-delay: .45s; }
+.logo-intro .logo-ring { animation-duration: .5s; animation-delay: .7s; }
+.logo-intro .logo-tag { animation-duration: .45s; animation-delay: .85s; }
+html[data-intro] .logo-target { animation: intro-hold 5s; }
 @keyframes intro-failsafe { to { visibility: hidden; opacity: 0; } }
 @keyframes intro-hold { from, to { visibility: hidden; } }
 @keyframes intro-zoom {
