@@ -217,16 +217,16 @@ html[data-intro] .logo-intro {
   animation: logo-rule 3.1s var(--ease-standard) both;
 }
 .logo-intro-stage { position: absolute; inset: 0; display: grid; place-items: center; }
-/* Comes toward the viewer: starts tiny and blurred far away, grows past full size, settles. */
-.logo-intro-flyer { line-height: 0; will-change: transform; animation: intro-zoom 1.7s linear both; }
+/* Comes toward the viewer: starts tiny in the distance and grows to full size, staying sharp throughout
+ * (no blur, no will-change, no overshoot past 1, so the browser never stretches a low-res copy). */
+.logo-intro-flyer { line-height: 0; animation: intro-zoom 1.7s cubic-bezier(.5, 0, .15, 1) both; }
 html[data-intro] .logo-target { animation: intro-hold 7s; }
 @keyframes intro-failsafe { to { visibility: hidden; opacity: 0; } }
 @keyframes intro-hold { from, to { visibility: hidden; } }
 @keyframes intro-zoom {
-  0% { opacity: 0; transform: scale(.04); filter: blur(8px); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  25% { opacity: 1; }
-  78% { transform: scale(1.06); filter: blur(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { opacity: 1; transform: none; filter: none; }
+  0% { opacity: 0; transform: scale(.04); }
+  30% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
 }
 
 /* ---------- Urdu (/ur): Nastaliq needs generous line height and no letter-spacing (it breaks joining). */
