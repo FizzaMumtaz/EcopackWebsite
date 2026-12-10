@@ -13,8 +13,8 @@ const SEEN_KEY = 'ecopack-intro-seen';
  */
 export const INTRO_BOOT_SCRIPT = `try{if(!sessionStorage.getItem('${SEEN_KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro','')}}catch(e){}`;
 
-/** How long the logo builds itself full-screen before it flies to the header (ms). */
-const HOLD_MS = 2100;
+/** Zoom toward the viewer (1.7 s) plus a pause at full size, before the logo flies to the header (ms). */
+const HOLD_MS = 3100;
 const FLY_MS = 950;
 
 /**
@@ -103,8 +103,11 @@ export function LogoIntro() {
     };
     window.addEventListener('keydown', onKey);
     el?.addEventListener('click', finish);
-    // The logo started drawing at first paint, so count the hold from page start, not from hydration.
-    timer = window.setTimeout(fly, Math.max(250, HOLD_MS - performance.now()));
+    // The zoom started at first paint, before hydration: count the hold from the zoom itself, so a slow
+    // load never cuts the zoom or the pause short.
+    const zoom = flyer.current?.getAnimations().find((a) => (a as CSSAnimation).animationName === 'intro-zoom');
+    const elapsed = typeof zoom?.currentTime === 'number' ? zoom.currentTime : 0;
+    timer = window.setTimeout(fly, Math.max(0, HOLD_MS - elapsed));
     return teardown;
   }, []);
 
