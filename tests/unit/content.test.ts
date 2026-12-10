@@ -45,6 +45,15 @@ describe('original content', () => {
     for (const t of content.TEAM) expect(t.bio.map((p) => p.en).join(' ').length, t.name.en).toBeGreaterThan(300);
   });
 
+  it('shows each customer and vendor logo individually: Coca-Cola removed, Canolive added', () => {
+    const names = content.CLIENT_LOGOS.map((c) => c.name);
+    expect(names).toHaveLength(23);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names.some((n) => /coca/i.test(n))).toBe(false);
+    expect(names).toContain('Canolive');
+    for (const c of content.CLIENT_LOGOS) expect(c.logo, c.name).toBeTruthy();
+  });
+
   it('lists the registered office and the three other offices, each with phone numbers', () => {
     expect(content.OFFICES).toHaveLength(3);
     for (const o of [content.REGISTERED_OFFICE, ...content.OFFICES]) expect(o.phones.length, o.key).toBeGreaterThan(0);

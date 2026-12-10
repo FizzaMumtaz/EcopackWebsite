@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import customersVendors from '@/assets/ecopack/customers-vendors.png';
 import bottleIcon from '@/assets/ecopack/icons/bottle-icon.png';
 import donationIcon from '@/assets/ecopack/icons/donation.png';
 import prizeIcon from '@/assets/ecopack/icons/prize.png';
@@ -9,6 +8,7 @@ import tubeIcon from '@/assets/ecopack/icons/tube-icon.png';
 import aboutBg from '@/assets/ecopack/theme/about-bg.jpg';
 import careersBg from '@/assets/ecopack/theme/careers-bg.png';
 import productsBg from '@/assets/ecopack/theme/products-bg.png';
+import { ClientLogos } from '@/components/ecopack/ClientLogos';
 import { CountUp } from '@/components/ecopack/CountUp';
 import { InquiryForm, WhistleForm } from '@/components/ecopack/ContactForms';
 import { HeroSlider } from '@/components/ecopack/HeroSlider';
@@ -21,6 +21,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import {
   ABOUT,
   CAREERS,
+  CLIENT_LOGOS,
   CLIENTS,
   CONTACT_HEADING,
   CONTACT_PERSON,
@@ -172,14 +173,9 @@ export function HomeView({ lang }: { lang: Lang }) {
       <section id="clients" aria-labelledby="clients-title" className="section-y">
         <div className="container-page">
           <SectionHeading id="clients-title" title={CLIENTS.title[lang]} eyebrow={NAV_LABELS.partners[lang]} icon="handshake" align="center" />
-          <div className="reveal-zoom group mx-auto mt-12 max-w-5xl rounded-[2rem] bg-white p-6 shadow-[0_30px_60px_-30px_rgb(10_28_20/0.3)] ring-1 ring-line md:p-12">
-            <Image
-              src={customersVendors}
-              alt={CLIENTS.alt[lang]}
-              sizes="(min-width: 1024px) 60rem, 90vw"
-              className="h-auto w-full transition duration-700 group-hover:scale-[1.015]"
-            />
-          </div>
+        </div>
+        <div className="reveal mt-12">
+          <ClientLogos logos={CLIENT_LOGOS} label={CLIENTS.title[lang]} />
         </div>
       </section>
 

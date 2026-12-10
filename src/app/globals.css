@@ -290,6 +290,13 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .marquee-mask {
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
+.marquee-reverse { animation-direction: reverse; }
+/* Client logo cards: a light sweeps across on hover. */
+.logo-card-shine { opacity: 0; }
+.logo-card:hover .logo-card-shine { animation: card-shine .9s var(--ease-standard); }
+@keyframes card-shine { from { opacity: 1; transform: translateX(0) skewX(-12deg); } to { opacity: 1; transform: translateX(560%) skewX(-12deg); } }
+[dir='rtl'] .logo-card:hover .logo-card-shine { animation-name: card-shine-rtl; }
+@keyframes card-shine-rtl { from { opacity: 1; transform: translateX(0) skewX(12deg); } to { opacity: 1; transform: translateX(-560%) skewX(12deg); } }
 
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }

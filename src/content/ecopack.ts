@@ -4,6 +4,29 @@
  * Urdu: the original Urdu homepage where it existed; everything else translated — native review advised.
  */
 import type { StaticImageData } from 'next/image';
+import logoPepsi from '@/assets/ecopack/clients/pepsi.svg';
+import logoMurreeBrewery from '@/assets/ecopack/clients/murree-brewery.png';
+import logoUnilever from '@/assets/ecopack/clients/unilever.png';
+import logoGourmet from '@/assets/ecopack/clients/gourmet.webp';
+import logoQarshi from '@/assets/ecopack/clients/qarshi.png';
+import logoPurifine from '@/assets/ecopack/clients/purifine.png';
+import logoPunjabOilMills from '@/assets/ecopack/clients/punjab-oil-mills.png';
+import logoCanolive from '@/assets/ecopack/clients/canolive.png';
+import logoGai from '@/assets/ecopack/clients/gai.png';
+import logoHoor from '@/assets/ecopack/clients/hoor.png';
+import logoTops from '@/assets/ecopack/clients/tops.webp';
+import logoMurreeSparkletts from '@/assets/ecopack/clients/murree-sparkletts.webp';
+import logoQuice from '@/assets/ecopack/clients/quice.png';
+import logoShama from '@/assets/ecopack/clients/shama.png';
+import logoAsia from '@/assets/ecopack/clients/asia.png';
+import logoHusky from '@/assets/ecopack/clients/husky.svg';
+import logoKrones from '@/assets/ecopack/clients/krones.svg';
+import logoSidel from '@/assets/ecopack/clients/sidel.png';
+import logoAreej from '@/assets/ecopack/clients/areej.png';
+import logoHamdard from '@/assets/ecopack/clients/hamdard.svg';
+import logoNovatex from '@/assets/ecopack/clients/novatex.svg';
+import logoRenner from '@/assets/ecopack/clients/renner.png';
+import logoGardnerDenver from '@/assets/ecopack/clients/gardner-denver.png';
 import bottles2 from '@/assets/ecopack/slides/bottles2.jpg';
 import factory2 from '@/assets/ecopack/slides/factory2.jpg';
 import preforms6 from '@/assets/ecopack/slides/preforms6.jpg';
@@ -235,11 +258,40 @@ export const TEAM: TeamMember[] = [
 
 export const CLIENTS = {
   title: { en: 'Key Customers and Vendors', ur: 'خاص کسٹمرز اور وینڈرز' },
-  alt: {
-    en: 'Logos of EcoPack’s key customers and vendors, including Pepsi, Coca-Cola, Murree Brewery, Unilever, Gourmet, Pakola, Hamdard, Husky, Krones and Sidel',
-    ur: 'ایکوپیک کے خاص کسٹمرز اور وینڈرز کے لوگو، جن میں پیپسی، کوکا کولا، مری بریوری، یونی لیور، گورمے، ہمدرد، ہسکی، کرونز اور سڈل شامل ہیں',
-  },
 } satisfies Record<string, L>;
+
+export type ClientLogo = { name: string; logo: StaticImageData };
+
+/**
+ * Logos in the order of the original "Key Customers and Vendors" artwork (Coca-Cola removed, Canolive
+ * added). Official files where the brand publishes one (SVG for Pepsi, Krones, Husky, Novatex, Hamdard);
+ * the rest were cut individually from the original artwork and cleaned up.
+ */
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: 'Pepsi', logo: logoPepsi },
+  { name: 'Murree Brewery', logo: logoMurreeBrewery },
+  { name: 'Unilever', logo: logoUnilever },
+  { name: 'Gourmet', logo: logoGourmet },
+  { name: 'Qarshi', logo: logoQarshi },
+  { name: 'Purifine', logo: logoPurifine },
+  { name: 'Punjab Oil Mills', logo: logoPunjabOilMills },
+  { name: 'Canolive', logo: logoCanolive },
+  { name: 'GAI Banaspati & Cooking Oil', logo: logoGai },
+  { name: 'Hoor', logo: logoHoor },
+  { name: 'Tops', logo: logoTops },
+  { name: 'Murree Sparkletts', logo: logoMurreeSparkletts },
+  { name: 'Quice', logo: logoQuice },
+  { name: 'Shama Cooking Oil', logo: logoShama },
+  { name: 'Asia Pure Cooking Oil', logo: logoAsia },
+  { name: 'Husky', logo: logoHusky },
+  { name: 'Krones', logo: logoKrones },
+  { name: 'Sidel', logo: logoSidel },
+  { name: 'Areej', logo: logoAreej },
+  { name: 'Hamdard', logo: logoHamdard },
+  { name: 'Novatex', logo: logoNovatex },
+  { name: 'Renner', logo: logoRenner },
+  { name: 'Gardner Denver — Belliss & Morcom', logo: logoGardnerDenver },
+];
 
 /* ---------- CSR ---------- */
 
