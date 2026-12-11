@@ -352,33 +352,69 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Careers ---------- */}
-      <section id="careers" aria-labelledby="careers-title" className="relative isolate overflow-hidden text-white">
-        <div className="absolute inset-0 -z-10" aria-hidden="true">
-          <Image src={careersBg} alt="" fill sizes="100vw" className="parallax-bg object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-800/90 via-navy-900/80 to-brand-800/90" />
-        </div>
-        <div className="container-page reveal py-20 text-center md:py-24">
-          <span className="mx-auto inline-flex size-16 items-center justify-center rounded-2xl bg-white/10 text-lime-400 ring-1 ring-white/20">
-            <Icon name="briefcase" className="size-8" />
-          </span>
-          <h2 id="careers-title" className="text-h2 mt-5 uppercase text-white">
-            {CAREERS.title[lang]}
-          </h2>
-          <p className="mt-3 text-lg text-white/80">{CAREERS.text[lang]}</p>
-          <a
-            href={`mailto:${CAREERS.email}`}
-            className="group mt-4 inline-block max-w-full break-all font-display text-2xl font-semibold text-white md:text-4xl"
-          >
-            <span className="bg-gradient-to-r from-lime-400 to-lime-400 bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_3px]">
-              {CAREERS.email}
-            </span>
-          </a>
+      <section id="careers" aria-labelledby="careers-title" className="py-16 md:py-24">
+        <div className="container-page">
+          <InViewGroup className="careers relative isolate overflow-hidden rounded-[2.5rem] bg-navy-900 text-white shadow-[0_40px_80px_-40px_rgb(10_28_20/0.6)]">
+            {/* Background: the original photo, faint and slowly drifting, under a dark green wash. */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+              <Image src={careersBg} alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="careers-drift object-cover opacity-30 mix-blend-luminosity" />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/85 to-brand-800/70 rtl:bg-gradient-to-l" />
+              <div className="csr-blob absolute -end-24 -top-24 size-80 rounded-full bg-lime-400/20 blur-3xl" />
+              <div className="csr-blob csr-blob-2 absolute -bottom-32 start-1/3 size-80 rounded-full bg-brand-500/30 blur-3xl" />
+            </div>
+
+            <div className="grid items-center gap-12 px-5 py-10 sm:p-12 lg:grid-cols-[1.25fr_1fr] lg:p-16">
+              <div className="text-center lg:text-start">
+                <span className="careers-rise relative inline-flex size-16 items-center justify-center rounded-2xl bg-lime-400 text-navy-900 shadow-[0_16px_34px_-14px_rgb(196_216_28/0.7)]" style={{ '--d': '0s' } as React.CSSProperties}>
+                  <span aria-hidden="true" className="office-ping absolute inset-0 rounded-2xl ring-2 ring-lime-300" />
+                  <Icon name="briefcase" className="office-float size-8" />
+                </span>
+                <h2 id="careers-title" className="careers-rise text-h2 mt-6 uppercase text-white" style={{ '--d': '.12s' } as React.CSSProperties}>
+                  {CAREERS.title[lang]}
+                </h2>
+                <span aria-hidden="true" className="careers-rise csr-bar mx-auto mt-4 block h-1 w-20 rounded-full lg:mx-0" style={{ '--d': '.2s' } as React.CSSProperties} />
+                <p className="careers-rise mt-5 text-lg text-white/80" style={{ '--d': '.28s' } as React.CSSProperties}>{CAREERS.text[lang]}</p>
+                <a
+                  href={`mailto:${CAREERS.email}`}
+                  className="careers-rise group relative mt-6 inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-full bg-lime-400 py-2.5 pe-2.5 ps-4 font-display text-sm sm:gap-3 sm:py-3 sm:pe-3 sm:ps-5 font-semibold text-navy-900 shadow-[0_18px_40px_-16px_rgb(196_216_28/0.8)] transition duration-300 hover:-translate-y-0.5 hover:bg-lime-300 sm:text-xl md:text-2xl"
+                  style={{ '--d': '.4s' } as React.CSSProperties}
+                >
+                  <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+                  <Icon name="mail" className="size-5 shrink-0 sm:size-6" />
+                  <span className="min-w-0 truncate" dir="ltr">{CAREERS.email}</span>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy-900 sm:size-10 text-lime-400 transition duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                    <Icon name="arrow-right" className="size-5 rtl:rotate-180" />
+                  </span>
+                </a>
+              </div>
+
+              {/* A pulsing envelope with dots orbiting it. */}
+              <div aria-hidden="true" className="careers-rise relative mx-auto hidden size-72 sm:block" style={{ '--d': '.3s' } as React.CSSProperties}>
+                <span className="careers-wave absolute inset-0 rounded-full border border-lime-300/40" />
+                <span className="careers-wave absolute inset-0 rounded-full border border-lime-300/40" style={{ animationDelay: '1.2s' }} />
+                <span className="careers-wave absolute inset-0 rounded-full border border-lime-300/40" style={{ animationDelay: '2.4s' }} />
+                <span className="csr-spin absolute inset-4 rounded-full border-2 border-dashed border-white/15" />
+                <span className="team-orbit absolute inset-10">
+                  <span className="absolute start-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400 shadow-[0_0_14px_rgb(196_216_28/0.9)]" />
+                </span>
+                <span className="team-orbit absolute inset-16 [animation-direction:reverse] [animation-duration:5s]">
+                  <span className="absolute bottom-0 start-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-white/80" />
+                </span>
+                <span className="absolute inset-[5.5rem] grid place-items-center rounded-full bg-gradient-to-br from-lime-300 to-lime-500 text-navy-900 shadow-[0_20px_50px_-12px_rgb(196_216_28/0.7)]">
+                  <Icon name="mail" className="office-float size-12" />
+                </span>
+              </div>
+            </div>
+          </InViewGroup>
         </div>
       </section>
 
       {/* ---------- Customer inquiries & investor grievance ---------- */}
       <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.12)_1px,transparent_0)] bg-[length:22px_22px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
+          <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
+        </div>
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
             <h2 id="inquiries-title" className="text-h2 uppercase text-white">
@@ -426,7 +462,10 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       {/* ---------- Whistle blowing ---------- */}
       <section id="whistle-blowing" aria-labelledby="whistle-title" className="relative isolate overflow-hidden bg-brand-700 py-16 md:py-24">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.1)_1px,transparent_0)] bg-[length:22px_22px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
+          <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
+        </div>
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
             <span className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-white/10 text-lime-300 ring-1 ring-white/20">
