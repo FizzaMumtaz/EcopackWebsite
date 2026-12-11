@@ -5,7 +5,7 @@ import secpEmblem from '@/assets/ecopack/badges/secp-emblem.png';
 import { InViewGroup } from '@/components/ecopack/InViewGroup';
 import { Icon } from '@/components/Icon';
 import { NavLink } from '@/components/ui/NavLink';
-import { CONTACT_PERSON, CONTENT_DATES, REGISTERED_OFFICE, REGULATORY } from '@/content/ecopack';
+import { CONTACT_PERSON, CONTENT_DATES, REGISTERED_OFFICE } from '@/content/ecopack';
 import { UI, type Lang } from '@/content/i18n';
 import { DOCS, ROUTES } from '@/content/routes';
 import { FOOTER_NAV, NAV_LABELS, SITE, SITE_UR } from '@/content/site';
@@ -28,23 +28,23 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <ul className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2.2fr]">
             <li className="badge-item" style={{ '--d': '0s', '--bd': '0s' } as React.CSSProperties}>
               <div className={badgeCard}>
-                <span aria-hidden="true" className="logo-card-shine pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/90 to-transparent mix-blend-soft-light" style={{ animationDelay: '.5s' }} />
                 <Image src={bureauVeritas} alt="Bureau Veritas Certification" sizes="220px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
               </div>
             </li>
             <li className="badge-item" style={{ '--d': '.12s', '--bd': '-1.6s' } as React.CSSProperties}>
-              <a href={REGULATORY.jamaPunji} target="_blank" rel="noopener noreferrer" className={badgeCard}>
-                <span aria-hidden="true" className="logo-card-shine pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
-                <Image src={jamaPunji} alt={`Jama Punji — investor education by SECP ${UI.opensNewTab[lang]}`} sizes="200px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
-              </a>
+              <div className={badgeCard}>
+                <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/90 to-transparent mix-blend-soft-light" style={{ animationDelay: '2.2s' }} />
+                <Image src={jamaPunji} alt="Jama Punji — investor education by SECP" sizes="200px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
+              </div>
             </li>
             <li className="badge-item sm:col-span-2 lg:col-span-1" style={{ '--d': '.24s', '--bd': '-3.2s' } as React.CSSProperties}>
-              {/* The SECP service-desk banner, rebuilt with real text so it stays sharp. */}
-              <a href={REGULATORY.secpServiceDesk} target="_blank" rel="noopener noreferrer" className={`${badgeCard} justify-start gap-5 px-5 py-4`} dir="ltr">
-                <span aria-hidden="true" className="logo-card-shine pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
-                <Image src={secpEmblem} alt="" sizes="72px" className="h-[4.5rem] w-auto shrink-0 transition duration-500 group-hover:scale-105" />
+              {/* The SECP service-desk banner, rebuilt with real text so it stays sharp (shown only, no link). */}
+              <div className={`${badgeCard} justify-start gap-5 px-5 py-4`} dir="ltr">
+                <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/90 to-transparent mix-blend-soft-light" style={{ animationDelay: '3.9s' }} />
+                <Image src={secpEmblem} alt="SECP" sizes="72px" className="h-[4.5rem] w-auto shrink-0 transition duration-500 group-hover:scale-105" />
                 <span className="min-w-0 flex-1 text-start">
-                  <span className="block font-display text-lg font-bold tracking-wide text-[#3ab54a]">SERVICE DESK – CLICK ME</span>
+                  <span className="block font-display text-lg font-bold tracking-wide text-[#3ab54a]">SERVICE DESK</span>
                   <span className="mt-2 grid gap-x-4 gap-y-2 text-[0.72rem] leading-tight text-ink sm:grid-cols-[auto_auto_auto]">
                     <span className="flex items-start gap-1.5 sm:border-e sm:border-dashed sm:border-line sm:pe-3">
                       <Icon name="phone" className="office-ring mt-0.5 size-4 shrink-0 text-[#1f6fb5]" />
@@ -60,8 +60,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                     </span>
                   </span>
                 </span>
-                <span className="sr-only">SECP Service Desk Management System {UI.opensNewTab[lang]}</span>
-              </a>
+              </div>
             </li>
           </ul>
         </InViewGroup>
