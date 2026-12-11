@@ -7,7 +7,8 @@ import strategyIcon from '@/assets/ecopack/icons/strategy.png';
 import tubeIcon from '@/assets/ecopack/icons/tube-icon.png';
 import aboutBg from '@/assets/ecopack/theme/about-bg.jpg';
 import careersBg from '@/assets/ecopack/theme/careers-bg.png';
-import productsBg from '@/assets/ecopack/theme/products-bg.png';
+import productsBottles from '@/assets/ecopack/theme/products-bottles.jpg';
+import productsPreforms from '@/assets/ecopack/theme/products-preforms.jpg';
 import { ClientLogos } from '@/components/ecopack/ClientLogos';
 import { CountUp } from '@/components/ecopack/CountUp';
 import { InquiryForm, WhistleForm } from '@/components/ecopack/ContactForms';
@@ -17,7 +18,6 @@ import { TeamStrip } from '@/components/ecopack/TeamStrip';
 import { InViewGroup } from '@/components/ecopack/InViewGroup';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { ButtonLink } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import {
   ABOUT,
@@ -48,6 +48,7 @@ import { graph, organizationNode, webPageNode, websiteNode } from '@/lib/schema/
 
 const CSR_ICONS = { prize: prizeIcon, donation: donationIcon, strategy: strategyIcon };
 const PRODUCT_ICONS = { bottles: bottleIcon, preforms: tubeIcon };
+const PRODUCT_PHOTOS = { bottles: productsBottles, preforms: productsPreforms };
 
 /**
  * One-page homepage with the same sections, content and order as the original ecopack.com.pk homepage:
@@ -83,35 +84,41 @@ export function HomeView({ lang }: { lang: Lang }) {
         secondary={{ label: CONTACT_HEADING[lang], href: ROUTES.contactSection }}
       />
 
-      {/* ---------- About us (centred over the original background) ---------- */}
+      {/* ---------- About us: text beside the original photo, then the key figures ---------- */}
       <section id="about-us" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
-        <div className="absolute inset-0 -z-10" aria-hidden="true">
-          <Image src={aboutBg} alt="" fill sizes="100vw" className="parallax-bg object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-900/85 via-navy-900/70 to-navy-900/90" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="csr-blob absolute -start-40 top-1/4 size-[30rem] rounded-full bg-brand-500/20 blur-3xl" />
         </div>
-        <div className="container-page section-y text-center">
-          <div className="reveal mx-auto max-w-3xl">
-            <p className="eyebrow text-lime-400">{ABOUT.eyebrow[lang]}</p>
-            <h2 id="about-title" className="text-h2 mt-2 uppercase text-white">
-              {ABOUT.title[lang]}
-            </h2>
-            <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-lime-400" />
-            <p className="mt-6 text-lg leading-relaxed text-white/85 md:text-xl">{ABOUT.summary[lang]}</p>
-            <ButtonLink href={localize(ROUTES.companyProfile, lang)} variant="accent" className="mt-8">
-              {UI.readMore[lang]}
-              <Icon name="arrow-right" className="size-5 rtl:rotate-180" />
-            </ButtonLink>
+        <div className="container-page section-y">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="reveal">
+              <p className="eyebrow text-lime-400">{ABOUT.eyebrow[lang]}</p>
+              <h2 id="about-title" className="text-h2 mt-2 uppercase text-white">
+                {ABOUT.title[lang]}
+              </h2>
+              <span aria-hidden="true" className="csr-bar mt-4 block h-1 w-16 rounded-full" />
+              <p className="mt-6 text-base leading-relaxed text-white/75 md:text-lg">{ABOUT.summary[lang]}</p>
+              <Link
+                href={localize(ROUTES.companyProfile, lang)}
+                className="group mt-7 inline-flex items-center gap-2 font-semibold text-lime-400 underline-offset-8 hover:underline"
+              >
+                {UI.readMore[lang]}
+                <Icon name="arrow-right" className="size-5 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              </Link>
+            </div>
+            <div className="reveal-zoom relative">
+              <div aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2.25rem] border border-dashed border-white/15 sm:-inset-4" />
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] shadow-[0_40px_70px_-35px_rgb(0_0_0/0.8)]">
+                <Image src={aboutBg} alt={lang === 'ur' ? 'ایکوپیک کے پیٹ پریفارمز' : 'EcoPack PET preforms'} fill sizes="(min-width: 1024px) 600px, 100vw" className="hero-zoom-slow object-cover" />
+              </div>
+            </div>
           </div>
 
-          <dl className="reveal-stagger mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4">
+          <dl className="reveal-stagger mt-16 grid grid-cols-2 gap-y-10 border-t border-white/10 pt-10 lg:grid-cols-4">
             {KEY_FACTS.map((f, i) => (
-              <div
-                key={f.label.en}
-                style={{ '--i': i } as React.CSSProperties}
-                className="flex flex-col gap-1 rounded-2xl border border-white/15 bg-white/5 px-4 py-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-lime-400/60 hover:bg-white/10"
-              >
-                <dt className="order-2 text-sm text-white/75">{f.label[lang]}</dt>
-                <dd className="order-1 font-display text-4xl font-bold text-lime-400 md:text-5xl">
+              <div key={f.label.en} style={{ '--i': i } as React.CSSProperties} className={`flex flex-col gap-1.5 px-4 text-center ${i % 2 === 1 ? 'border-s border-white/10' : ''} ${i > 0 ? 'lg:border-s lg:border-white/10' : ''}`}>
+                <dt className="order-2 text-sm text-white/60">{f.label[lang]}</dt>
+                <dd className="order-1 font-display text-3xl font-bold text-lime-400 md:text-4xl">
                   <CountUp value={f.value} suffix={f.suffix} />
                 </dd>
               </div>
@@ -120,35 +127,28 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* ---------- Our products (diagonal split, as on the original) ---------- */}
-      <section id="products" aria-labelledby="products-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
-        <div className="absolute inset-0 -z-10" aria-hidden="true">
-          <Image src={productsBg} alt="" fill sizes="100vw" className="parallax-bg object-cover" />
-          <div className="absolute inset-0 bg-navy-900/45" />
-        </div>
-        <div className="container-page relative py-16 md:py-24">
-          <h2
-            id="products-title"
-            className="reveal text-center text-4xl font-bold uppercase tracking-tight text-white/90 [text-shadow:0_2px_24px_rgb(0_0_0/0.45)] md:text-6xl"
-          >
-            {PRODUCTS_HEADING[lang]}
-          </h2>
-          <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-2 md:gap-x-16 md:gap-y-0">
-            {PRODUCTS.map((p, i) => (
-              <li key={p.key} className={`reveal ${i === 1 ? 'md:mt-40' : 'md:mb-40'}`}>
-                <article className="group relative flex h-full flex-col gap-5 rounded-3xl border border-white/15 bg-navy-900/55 p-7 backdrop-blur-md transition duration-500 hover:-translate-y-1.5 hover:border-lime-400/70 hover:bg-navy-900/70 sm:flex-row sm:items-start md:p-8">
-                  <span className="relative grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-lg transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-105">
-                    <span aria-hidden="true" className="absolute inset-0 rounded-full ring-2 ring-lime-400/0 ring-offset-4 ring-offset-transparent transition group-hover:ring-lime-400" />
-                    <Image src={PRODUCT_ICONS[p.key]} alt="" className="size-14" />
-                  </span>
-                  <div>
-                    <h3 className="text-2xl font-bold text-white md:text-3xl">
-                      <Link href={localize(p.href, lang)} className="after:absolute after:inset-0 after:rounded-3xl">
+      {/* ---------- Our products: two minimal cards with the two halves of the original products photo ---------- */}
+      <section id="products" aria-labelledby="products-title" className="section-y bg-[#f5f6f4]">
+        <div className="container-page">
+          <SectionHeading id="products-title" title={PRODUCTS_HEADING[lang]} icon="bottle" align="center" />
+          <ul className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
+            {PRODUCTS.map((p) => (
+              <li key={p.key} className="reveal">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgb(10_28_20/0.4)]">
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <Image src={PRODUCT_PHOTOS[p.key]} alt="" fill sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="flex items-center gap-3 text-xl font-bold text-ink md:text-2xl">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#f5f6f4] transition duration-500 group-hover:-rotate-6">
+                        <Image src={PRODUCT_ICONS[p.key]} alt="" className="size-7" />
+                      </span>
+                      <Link href={localize(p.href, lang)} className="after:absolute after:inset-0">
                         <span dir="ltr">{p.title[lang]}</span>
                       </Link>
                     </h3>
-                    <p className="mt-2 text-white/85">{p.body[lang]}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-lime-400 px-4 py-2 text-sm font-semibold text-navy-900 transition group-hover:gap-3" aria-hidden="true">
+                    <p className="mt-2 flex-1 leading-relaxed text-body">{p.body[lang]}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-all group-hover:gap-3" aria-hidden="true">
                       {UI.readMore[lang]}
                       <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
                     </span>

@@ -447,6 +447,17 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .careers[data-armed] .csr-bar.careers-rise { animation: csr-up .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both, csr-shimmer 2.8s 1.5s linear infinite; }
 .careers[data-armed]:not([data-inview]) .careers-rise { animation-play-state: paused; }
 
+/* Home hero (HeroSlider). */
+@keyframes hero-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in .9s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes hero-caption { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-caption { animation: hero-caption .7s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+.hero-zoom { animation: hero-zoom 6.5s ease-out both; }
+.hero-zoom-slow { animation: hero-zoom 14s ease-in-out infinite alternate; }
+.hero-timer { animation: team-progress 6s linear both; }
+[dir='rtl'] .hero-timer { transform-origin: right; }
+
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .ring-spin { animation: spin-slow 6s linear infinite; }
@@ -488,7 +499,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .marquee-track, .ring-spin, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
+  .marquee-track, .ring-spin, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
