@@ -267,20 +267,20 @@ export function HomeView({ lang }: { lang: Lang }) {
         <div className="container-page">
           <SectionHeading id="contact-title" title={CONTACT_HEADING[lang]} icon="mail" />
           <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <div className="reveal relative isolate overflow-hidden rounded-3xl bg-brand-600 p-8 text-white md:p-10">
-              <div aria-hidden="true" className="absolute -end-16 -top-16 -z-10 size-56 rounded-full bg-white/10" />
-              <div aria-hidden="true" className="absolute -bottom-20 -start-10 -z-10 size-48 rounded-full bg-lime-400/20" />
+            <div className="beam reveal relative isolate overflow-hidden rounded-3xl bg-brand-600 p-8 text-white md:p-10">
+              <div aria-hidden="true" className="csr-blob absolute -end-16 -top-16 -z-10 size-56 rounded-full bg-white/10" />
+              <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-20 -start-10 -z-10 size-48 rounded-full bg-lime-400/20" />
               <h3 className="flex items-center gap-3 text-2xl font-bold text-white">
-                <Icon name="factory" className="size-7 text-lime-300" />
+                <Icon name="factory" className="office-float size-7 text-lime-300" />
                 {REGISTERED_OFFICE.title[lang]}
               </h3>
               <ul className="mt-6 space-y-4">
                 <li className="flex items-start gap-3">
-                  <Icon name="pin" className="mt-0.5 size-5 shrink-0 text-lime-300" />
+                  <Icon name="pin" className="office-pin mt-0.5 size-5 shrink-0 text-lime-300" />
                   {REGISTERED_OFFICE.address[lang]}
                 </li>
                 <li className="flex items-start gap-3">
-                  <Icon name="phone" className="mt-0.5 size-5 shrink-0 text-lime-300" />
+                  <Icon name="phone" className="office-ring mt-0.5 size-5 shrink-0 text-lime-300" />
                   <span>{REGISTERED_OFFICE.phones.map((p) => p[lang]).join(' · ')}</span>
                 </li>
                 {REGISTERED_OFFICE.emails?.map((e) => (
@@ -302,42 +302,52 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
 
         {/* Offices band */}
-        <div className="mt-12 bg-navy-900 py-14 text-white md:py-16">
-          <ul className="container-page reveal-stagger grid gap-6 md:grid-cols-3">
-            {OFFICES.map((o, i) => (
-              <li
-                key={o.key}
-                style={{ '--i': i } as React.CSSProperties}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition duration-300 hover:-translate-y-1 hover:border-lime-400/50 hover:bg-white/[0.07]"
-              >
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-lime-400 transition duration-500 group-hover:scale-x-100 rtl:origin-right" />
-                <h3 className="flex items-center gap-2.5 text-lg font-semibold text-white">
-                  <Icon name="building" className="size-5 text-lime-400" />
-                  {o.title[lang]}
-                </h3>
-                <p className="mt-4 flex items-start gap-2.5 text-sm text-white/75">
-                  <Icon name="pin" className="mt-0.5 size-4 shrink-0 text-lime-400" />
-                  {o.address[lang]}
-                </p>
-                <ul className="mt-3 space-y-1.5 text-sm text-white/75">
-                  {o.phones.map((p) => (
-                    <li key={p.en} className="flex items-start gap-2.5">
-                      <Icon name="phone" className="mt-0.5 size-4 shrink-0 text-lime-400" />
-                      {p[lang]}
-                    </li>
-                  ))}
-                  {o.emails?.map((e) => (
-                    <li key={e} className="flex items-start gap-2.5">
-                      <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-lime-400" />
-                      <a href={`mailto:${e}`} className="hover:text-lime-300">
-                        {e}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+        <div className="relative isolate mt-12 overflow-hidden bg-navy-900 py-14 text-white md:py-16">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="csr-blob absolute -start-24 -top-32 size-[26rem] rounded-full bg-brand-500/25 blur-3xl" />
+            <div className="csr-blob csr-blob-2 absolute -bottom-32 -end-24 size-[24rem] rounded-full bg-lime-400/15 blur-3xl" />
+            <div className="office-grid absolute inset-0" />
+          </div>
+          <InViewGroup className="offices container-page">
+            <ul className="grid gap-6 md:grid-cols-3">
+              {OFFICES.map((o, i) => (
+                <li
+                  key={o.key}
+                  style={{ '--d': `${i * 0.18}s`, '--bd': `${i * -1.7}s` } as React.CSSProperties}
+                  className="office-card beam group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 transition duration-300 hover:-translate-y-1.5 hover:border-lime-400/50 hover:bg-white/[0.07] hover:shadow-[0_24px_50px_-24px_rgb(196_216_28/0.35)]"
+                >
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-lime-400 transition duration-500 group-hover:scale-x-100 rtl:origin-right" />
+                  <h3 className="flex items-center gap-3 text-lg font-semibold text-white">
+                    <span className="office-icon relative grid size-10 shrink-0 place-items-center rounded-xl bg-lime-400/10 ring-1 ring-lime-400/30 transition duration-500 group-hover:bg-lime-400 group-hover:text-navy-900">
+                      <span aria-hidden="true" className="office-ping absolute inset-0 rounded-xl ring-2 ring-lime-400/60" style={{ animationDelay: `${i * 0.9}s` }} />
+                      <Icon name="building" className="size-5 text-lime-400 transition group-hover:text-navy-900" />
+                    </span>
+                    <span className="office-line" style={{ '--n': 0 } as React.CSSProperties}>{o.title[lang]}</span>
+                  </h3>
+                  <p className="office-line mt-4 flex items-start gap-2.5 text-sm text-white/75" style={{ '--n': 1 } as React.CSSProperties}>
+                    <Icon name="pin" className="office-pin mt-0.5 size-4 shrink-0 text-lime-400" />
+                    {o.address[lang]}
+                  </p>
+                  <ul className="mt-3 space-y-1.5 text-sm text-white/75">
+                    {o.phones.map((p, k) => (
+                      <li key={p.en} className="office-line flex items-start gap-2.5" style={{ '--n': 2 + k } as React.CSSProperties}>
+                        <Icon name="phone" className="office-ring mt-0.5 size-4 shrink-0 text-lime-400" />
+                        {p[lang]}
+                      </li>
+                    ))}
+                    {o.emails?.map((e) => (
+                      <li key={e} className="office-line flex items-start gap-2.5" style={{ '--n': 4 } as React.CSSProperties}>
+                        <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-lime-400" />
+                        <a href={`mailto:${e}`} className="hover:text-lime-300">
+                          {e}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </InViewGroup>
         </div>
       </section>
 
