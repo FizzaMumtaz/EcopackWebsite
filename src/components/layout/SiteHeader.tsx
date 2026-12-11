@@ -48,7 +48,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       {/* Main bar */}
       <div className="border-b border-line bg-white/95 backdrop-blur transition-shadow duration-300 supports-[backdrop-filter]:bg-white/85 group-data-[scrolled]/header:shadow-[0_10px_30px_-18px_rgb(10_28_20/0.35)]">
         <div className="container-page flex h-20 items-center justify-between gap-6 transition-[height] duration-300 group-data-[scrolled]/header:h-[4.25rem]">
-          <Logo className="logo-target" homeHref={home} label={lang === 'ur' ? `${SITE_UR.legalName} — ${UI.home.ur}` : undefined} />
+          <Logo className="logo-target" svgClassName="h-11 w-auto md:h-12" homeHref={home} label={lang === 'ur' ? `${SITE_UR.legalName} — ${UI.home.ur}` : undefined} />
           <DesktopNav items={NAVIGATION} lang={lang} />
           <MobileMenu items={NAVIGATION} utility={UTILITY_NAV} lang={lang} />
         </div>

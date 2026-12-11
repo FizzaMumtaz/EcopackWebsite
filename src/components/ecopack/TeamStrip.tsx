@@ -22,7 +22,7 @@ const PHOTO_SIZE: Record<number, string> = {
 
 /**
  * The management team as a spotlight carousel: one person enlarged in the centre, the others on a thin
- * line either side. It advances on its own every few seconds, pausing while hovered or keyboard-focused.
+ * line either side. It advances on its own every few seconds (pausing only while a portrait has keyboard focus).
  * With reduced motion it stays still; any portrait can still be clicked to bring it to the centre.
  */
 export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
@@ -141,8 +141,8 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
         </Link>
       </div>
 
-      {/* Invisible timer: when its CSS animation ends the next person comes in. Hover or keyboard focus
-          pauses it; under reduced motion it is not rendered, so nothing advances on its own. */}
+      {/* Invisible timer: when its CSS animation ends the next person comes in. Keyboard focus pauses
+          it; under reduced motion it is not rendered, so nothing advances on its own. */}
       <span key={active} aria-hidden="true" className="team-progress pointer-events-none absolute size-px opacity-0 motion-reduce:hidden" onAnimationEnd={() => go(active + 1)} />
     </div>
   );

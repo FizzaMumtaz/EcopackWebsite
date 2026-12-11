@@ -332,9 +332,8 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 @keyframes team-rise { from { transform: translateY(110%); } to { transform: none; } }
 .team-rise { animation: team-rise .6s .2s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes team-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.team-progress { transform-origin: left; animation: team-progress 4.5s linear forwards; }
+.team-progress { transform-origin: left; animation: team-progress 3.5s linear forwards; }
 [dir='rtl'] .team-progress { transform-origin: right; }
-.team-carousel:hover .team-progress,
 .team-carousel:has(:focus-visible) .team-progress { animation-play-state: paused; }
 @keyframes team-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .team-fade { animation: team-fade .6s cubic-bezier(.22, 1, .36, 1) both; }
