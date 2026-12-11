@@ -186,6 +186,17 @@ export function HomeView({ lang }: { lang: Lang }) {
           <div className="csr-blob absolute -end-40 -top-40 size-[34rem] rounded-full bg-lime-400/20 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-48 -start-32 size-[30rem] rounded-full bg-brand-400/25 blur-3xl" />
           <div className="absolute -end-32 -top-32 size-[30rem] rounded-full border-[3rem] border-white/[0.04]" />
+          <div className="csr-spin absolute -end-20 -top-20 size-[24rem] rounded-full border-2 border-dashed border-lime-300/15" />
+          <div className="csr-spin csr-spin-rev absolute -bottom-24 -start-24 size-[20rem] rounded-full border border-dashed border-white/15" />
+          {[
+            [12, 18], [24, 70], [38, 35], [47, 85], [60, 12], [68, 55], [82, 30], [90, 78], [6, 48], [52, 60],
+          ].map(([x, y], i) => (
+            <span
+              key={i}
+              className="csr-twinkle absolute size-1.5 rounded-full bg-lime-300"
+              style={{ insetInlineStart: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.7) % 4}s` }}
+            />
+          ))}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.07)_1px,transparent_0)] bg-[length:24px_24px]" />
           {[8, 30, 55, 78, 92].map((left, i) => (
             <span
@@ -209,7 +220,7 @@ export function HomeView({ lang }: { lang: Lang }) {
                 </span>
               ))}
             </h2>
-            <span aria-hidden="true" className="csr-bar mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-lime-400 to-lime-300" />
+            <span aria-hidden="true" className="csr-bar mt-5 block h-1 w-20 rounded-full" />
             <ul className="mt-8 flex flex-wrap gap-2" aria-label={lang === 'ur' ? 'جن اداروں کو ایکوپیک عطیات دیتا ہے' : 'Organisations EcoPack supports'}>
               {CSR_PARTNERS.map((p, i) => (
                 <li
@@ -232,13 +243,15 @@ export function HomeView({ lang }: { lang: Lang }) {
             {CSR.map((c, i) => (
               <li key={c.icon} className="group/csr relative flex flex-col gap-5 sm:flex-row" style={{ '--d': `${0.35 + i * 0.28}s` } as React.CSSProperties}>
                 <span className="csr-node relative z-10 grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-[0_14px_34px_-12px_rgb(0_0_0/0.5)] transition duration-500 group-hover/csr:scale-105">
+                  <span aria-hidden="true" className="csr-ripple absolute inset-0 rounded-full border-2 border-lime-300" style={{ animationDelay: `${i * 1.1}s` }} />
                   <span aria-hidden="true" className="csr-orbit absolute -inset-2 rounded-full border-2 border-dashed border-lime-400/60" />
-                  <Image src={CSR_ICONS[c.icon]} alt="" className="h-10 w-auto transition duration-500 group-hover/csr:-rotate-6 group-hover/csr:scale-110" />
+                  <Image src={CSR_ICONS[c.icon]} alt="" style={{ animationDelay: `${i * -1.2}s` }} className="csr-bob h-10 w-auto transition duration-500 group-hover/csr:-rotate-6 group-hover/csr:scale-110" />
                   <span className="csr-badge absolute -end-1 -top-1 grid size-7 place-items-center rounded-full bg-lime-400 text-xs font-bold text-navy-900 ring-4 ring-[#074425]" dir="ltr">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </span>
                 <div className="csr-card relative flex-1 overflow-hidden rounded-3xl bg-white/[0.07] p-6 ring-1 ring-white/10 backdrop-blur transition duration-500 group-hover/csr:-translate-y-1 group-hover/csr:bg-white/[0.11] group-hover/csr:ring-lime-400/40 md:p-7">
+                  <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" style={{ animationDelay: `${1.5 + i * 1.6}s` }} />
                   <span aria-hidden="true" className="absolute inset-y-6 start-0 w-1 origin-top scale-y-0 rounded-e-full bg-lime-400 transition duration-500 group-hover/csr:scale-y-100" />
                   <h3 className="text-xl font-bold text-white">{c.title[lang]}</h3>
                   <p className="mt-2 leading-relaxed text-white/75">{c.text[lang]}</p>

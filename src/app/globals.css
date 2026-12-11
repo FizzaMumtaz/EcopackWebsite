@@ -357,6 +357,25 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .csr-orbit { animation: spin-slow 14s linear infinite; }
 @keyframes csr-spark { from { transform: translateY(-100%); } to { transform: translateY(2400%); } }
 .csr-spark { animation: csr-spark 4.5s ease-in-out infinite; opacity: .55; }
+/* Continuous motion. Keyframes that move use `translate`, so they stack with the entrance transforms. */
+.csr-bar { background: linear-gradient(90deg, var(--color-lime-400) 0%, #f4f9c8 50%, var(--color-lime-400) 100%) 0 0 / 200% 100%; }
+@keyframes csr-shimmer { to { background-position: -200% 0; } }
+@keyframes csr-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+.csr-chip { animation: csr-float 3.6s ease-in-out infinite; }
+@keyframes csr-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(196 216 28 / 0.6); } 50% { box-shadow: 0 0 0 7px rgb(196 216 28 / 0); } }
+.csr-badge { animation: csr-glow 2.4s ease-in-out infinite; }
+@keyframes csr-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.csr-bob { animation: csr-bob 3s ease-in-out infinite; }
+@keyframes csr-ripple { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.csr-ripple { animation: csr-ripple 3.3s ease-out infinite; }
+@keyframes csr-sheen { 0% { transform: translateX(0) skewX(-18deg); } 30%, 100% { transform: translateX(650%) skewX(-18deg); } }
+.csr-sheen { animation: csr-sheen 5s ease-in-out infinite; }
+[dir='rtl'] .csr-sheen { animation-name: csr-sheen-rtl; }
+@keyframes csr-sheen-rtl { 0% { transform: translateX(0) skewX(18deg); } 30%, 100% { transform: translateX(-650%) skewX(18deg); } }
+@keyframes csr-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
+.csr-twinkle { animation: csr-twinkle 4s ease-in-out infinite; opacity: 0; }
+.csr-spin { animation: spin-slow 40s linear infinite; }
+.csr-spin-rev { animation-direction: reverse; animation-duration: 55s; }
 @keyframes csr-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes csr-pop { 0% { opacity: 0; transform: scale(.3) rotate(-25deg); } 70% { opacity: 1; transform: scale(1.12) rotate(4deg); } 100% { opacity: 1; transform: none; } }
 @keyframes csr-chip { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: 1; transform: none; } }
@@ -366,12 +385,12 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 @keyframes csr-card-rtl { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
 .csr[data-armed] .csr-word { animation: csr-up .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
 .csr[data-armed] .csr-pop { animation: csr-pop .9s cubic-bezier(.34, 1.4, .64, 1) both; }
-.csr[data-armed] .csr-bar { transform-origin: left; animation: csr-bar .9s .55s cubic-bezier(.22, 1, .36, 1) both; }
+.csr[data-armed] .csr-bar { transform-origin: left; animation: csr-bar .9s .55s cubic-bezier(.22, 1, .36, 1) both, csr-shimmer 2.8s 1.5s linear infinite; }
 [dir='rtl'] .csr[data-armed] .csr-bar { transform-origin: right; }
-.csr[data-armed] .csr-chip { animation: csr-chip .6s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
+.csr[data-armed] .csr-chip { animation: csr-chip .6s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both, csr-float 3.6s ease-in-out calc(var(--d, 0s) * 3) infinite; }
 .csr[data-armed] .csr-line { transform-origin: top; animation: csr-line 1.6s .2s cubic-bezier(.65, 0, .35, 1) both; }
 .csr[data-armed] .csr-node { animation: csr-pop .8s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
-.csr[data-armed] .csr-badge { animation: csr-pop .6s cubic-bezier(.34, 1.4, .64, 1) calc(var(--d, 0s) + .35s) both; }
+.csr[data-armed] .csr-badge { animation: csr-pop .6s cubic-bezier(.34, 1.4, .64, 1) calc(var(--d, 0s) + .35s) both, csr-glow 2.4s ease-in-out calc(var(--d, 0s) + 1s) infinite; }
 .csr[data-armed] .csr-card { animation: csr-card .9s cubic-bezier(.22, 1, .36, 1) calc(var(--d, 0s) + .1s) both; }
 [dir='rtl'] .csr[data-armed] .csr-card { animation-name: csr-card-rtl; }
 .csr[data-armed]:not([data-inview]) :is(.csr-word, .csr-pop, .csr-bar, .csr-chip, .csr-line, .csr-node, .csr-badge, .csr-card) { animation-play-state: paused; }
@@ -417,7 +436,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .marquee-track, .ring-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
+  .marquee-track, .ring-spin, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
