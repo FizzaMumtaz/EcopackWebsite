@@ -7,7 +7,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import type { Slide } from '@/content/ecopack';
 import { localize, type Lang } from '@/content/i18n';
 
-const INTERVAL_MS = 6000;
+const INTERVAL_MS = 4500;
 
 function subscribeReducedMotion(cb: () => void) {
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,7 +27,8 @@ type HeroSliderProps = {
 /**
  * Minimal light hero: the original slide captions on the left, the original slide photos in a framed
  * panel on the right (shown near their own size, so they stay sharp). The slides change on their own
- * every few seconds and pause while hovered or focused (WCAG 2.2.2); with reduced motion they stay put.
+ * every few seconds: the front photo slides away and the next one steps forward from the stack behind it.
+ * They pause only while something inside has keyboard focus; with reduced motion they stay put.
  */
 export function HeroSlider({ slides, lang, title, primary, secondary }: HeroSliderProps) {
   const [index, setIndex] = useState(0);
@@ -50,9 +51,7 @@ export function HeroSlider({ slides, lang, title, primary, secondary }: HeroSlid
       aria-labelledby="page-title"
       aria-roledescription="carousel"
       className="relative isolate overflow-hidden bg-white"
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setHovering(true)}
+      onFocus={(e) => setHovering(e.target.matches(':focus-visible'))}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovering(false);
       }}
@@ -108,22 +107,26 @@ export function HeroSlider({ slides, lang, title, primary, secondary }: HeroSlid
         </div>
 
         {/* Framed photo panel: the slides cross-fade with a slow, gentle zoom. */}
-        <div className="hero-in relative [animation-delay:.15s]">
-          <div aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2.25rem] border border-dashed border-ink/10 sm:-inset-4" />
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-surface shadow-[0_40px_70px_-40px_rgb(10_28_20/0.55)]">
-            {slides.map((s, i) => (
-              <div key={i} className={`absolute inset-0 transition-opacity duration-1000 ease-out ${i === index ? 'opacity-100' : 'opacity-0'}`}>
-                <Image
-                  src={s.image}
-                  alt={i === index ? s.alt[lang] : ''}
-                  fill
-                  priority={i === 0}
-                  sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
-                  quality={85}
-                  className={`object-cover ${i === index ? 'hero-zoom' : ''}`}
-                />
-              </div>
-            ))}
+        <div className="hero-in relative mt-10 me-6 [animation-delay:.15s] lg:me-12 lg:mt-8">
+          <div className="relative aspect-[16/10]">
+            {slides.map((s, i) => {
+              const off = (i - index + count) % count;
+              const pos = off === 0 ? 'front' : off === count - 1 ? 'out' : off === 1 ? 'next' : off === 2 ? 'later' : 'hidden';
+              return (
+                <div key={i} data-pos={pos} className="hero-card absolute inset-0 overflow-hidden rounded-[1.75rem] bg-surface shadow-[0_40px_70px_-40px_rgb(10_28_20/0.55)]">
+                  <Image
+                    src={s.image}
+                    alt={off === 0 ? s.alt[lang] : ''}
+                    fill
+                    priority={i === 0}
+                    sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
+                    quality={85}
+                    className={`object-cover ${off === 0 ? 'hero-zoom' : ''}`}
+                  />
+                  <span aria-hidden="true" className="hero-card-shade absolute inset-0 bg-white" />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

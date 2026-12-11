@@ -127,36 +127,55 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* ---------- Our products: two minimal cards with the two halves of the original products photo ---------- */}
-      <section id="products" aria-labelledby="products-title" className="section-y bg-[#f5f6f4]">
+      {/* ---------- Our products: two cards using the two halves of the original products photo ---------- */}
+      <section id="products" aria-labelledby="products-title" className="section-y relative isolate overflow-hidden bg-[#f5f6f4]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="csr-blob absolute -start-32 top-10 size-[26rem] rounded-full bg-lime-300/25 blur-3xl" />
+          <div className="csr-blob csr-blob-2 absolute -bottom-24 -end-32 size-[28rem] rounded-full bg-brand-200/40 blur-3xl" />
+          {[10, 26, 50, 72, 88].map((left, i) => (
+            <span
+              key={left}
+              className="bubble-rise absolute bottom-0 rounded-full border border-brand-300/60 bg-white/40"
+              style={{ insetInlineStart: `${left}%`, animationDelay: `${i * 1.8}s`, width: `${12 + (i % 3) * 8}px`, height: `${12 + (i % 3) * 8}px` }}
+            />
+          ))}
+        </div>
         <div className="container-page">
           <SectionHeading id="products-title" title={PRODUCTS_HEADING[lang]} icon="bottle" align="center" />
-          <ul className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
-            {PRODUCTS.map((p) => (
-              <li key={p.key} className="reveal">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgb(10_28_20/0.4)]">
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <Image src={PRODUCT_PHOTOS[p.key]} alt="" fill sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="flex items-center gap-3 text-xl font-bold text-ink md:text-2xl">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#f5f6f4] transition duration-500 group-hover:-rotate-6">
-                        <Image src={PRODUCT_ICONS[p.key]} alt="" className="size-7" />
+          <InViewGroup className="prods mx-auto mt-12 max-w-4xl">
+            <ul className="grid gap-6 md:grid-cols-2 md:gap-8">
+              {PRODUCTS.map((p, i) => (
+                <li key={p.key} className="prod-card" style={{ '--d': `${i * 0.2}s`, '--bd': `${i * -2.5}s` } as React.CSSProperties}>
+                  <article className="beam group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_20px_40px_-30px_rgb(10_28_20/0.35)] ring-1 ring-line transition duration-500 hover:-translate-y-2 hover:shadow-[0_40px_60px_-30px_rgb(0_95_42/0.45)]">
+                    <div className="prod-img relative aspect-[16/9] overflow-hidden">
+                      <Image src={PRODUCT_PHOTOS[p.key]} alt="" fill sizes="(min-width: 1024px) 440px, (min-width: 768px) 50vw, 100vw" className="prod-drift object-cover transition duration-700 group-hover:scale-110" />
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-900/60 via-navy-900/10 to-transparent" />
+                      <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/25 to-transparent" style={{ animationDelay: `${1 + i * 1.5}s` }} />
+                      <span aria-hidden="true" className="absolute bottom-4 start-5 font-display text-5xl font-bold leading-none text-white/90 [text-shadow:0_4px_20px_rgb(0_0_0/0.4)]" dir="ltr">
+                        {String(i + 1).padStart(2, '0')}
                       </span>
-                      <Link href={localize(p.href, lang)} className="after:absolute after:inset-0">
-                        <span dir="ltr">{p.title[lang]}</span>
-                      </Link>
-                    </h3>
-                    <p className="mt-2 flex-1 leading-relaxed text-body">{p.body[lang]}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-all group-hover:gap-3" aria-hidden="true">
-                      {UI.readMore[lang]}
-                      <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
-                    </span>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
+                      <span className="absolute end-4 top-4 grid size-14 place-items-center rounded-2xl bg-white/90 shadow-lg backdrop-blur transition duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                        <Image src={PRODUCT_ICONS[p.key]} alt="" className="office-float size-9" />
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-7">
+                      <h3 className="text-xl font-bold text-ink md:text-2xl">
+                        <Link href={localize(p.href, lang)} className="after:absolute after:inset-0">
+                          <span dir="ltr">{p.title[lang]}</span>
+                        </Link>
+                      </h3>
+                      <span aria-hidden="true" className="mt-3 block h-0.5 w-10 rounded-full bg-gradient-to-r from-brand-500 to-lime-400 transition-all duration-500 group-hover:w-20" />
+                      <p className="mt-3 flex-1 leading-relaxed text-body">{p.body[lang]}</p>
+                      <span className="mt-5 inline-flex w-max items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 transition-all duration-300 group-hover:gap-3 group-hover:bg-brand-500 group-hover:text-white" aria-hidden="true">
+                        {UI.readMore[lang]}
+                        <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
+                      </span>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </InViewGroup>
         </div>
       </section>
 

@@ -450,13 +450,36 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 /* Home hero (HeroSlider). */
 @keyframes hero-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .hero-in { animation: hero-in .9s cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes hero-caption { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-caption { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+[dir='rtl'] .hero-caption { animation-name: hero-caption-rtl; }
+@keyframes hero-caption-rtl { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+/* Photo stack: the front card slides out, the next steps forward, two more peek from behind. */
+.hero-card { transition: transform 1s cubic-bezier(.65, 0, .35, 1), opacity .9s ease, filter .9s ease; transform-origin: 50% 50%; }
+.hero-card-shade { opacity: 0; transition: opacity .9s ease; }
+.hero-card[data-pos='front'] { z-index: 30; transform: none; }
+.hero-card[data-pos='next'] { z-index: 20; transform: translate(8%, -7%) scale(.93); }
+.hero-card[data-pos='next'] .hero-card-shade { opacity: .35; }
+.hero-card[data-pos='later'] { z-index: 10; transform: translate(15%, -13%) scale(.86); }
+.hero-card[data-pos='later'] .hero-card-shade { opacity: .6; }
+.hero-card[data-pos='out'] { z-index: 40; transform: translateX(-115%) rotate(-8deg); opacity: 0; }
+.hero-card[data-pos='hidden'] { z-index: 0; transform: translate(15%, -13%) scale(.86); opacity: 0; }
+[dir='rtl'] .hero-card[data-pos='next'] { transform: translate(-8%, -7%) scale(.93); }
+[dir='rtl'] .hero-card[data-pos='later'], [dir='rtl'] .hero-card[data-pos='hidden'] { transform: translate(-15%, -13%) scale(.86); }
+[dir='rtl'] .hero-card[data-pos='out'] { transform: translateX(115%) rotate(8deg); }
 .hero-caption { animation: hero-caption .7s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
-.hero-zoom { animation: hero-zoom 6.5s ease-out both; }
+.hero-zoom { animation: hero-zoom 5s ease-out both; }
 .hero-zoom-slow { animation: hero-zoom 14s ease-in-out infinite alternate; }
-.hero-timer { animation: team-progress 6s linear both; }
+.hero-timer { animation: team-progress 4.5s linear both; }
 [dir='rtl'] .hero-timer { transform-origin: right; }
+
+/* Product cards (HomeView). */
+@keyframes prod-drift { 0%, 100% { transform: scale(1.04) translate(0, 0); } 50% { transform: scale(1.12) translate(-2%, -2%); } }
+.prod-drift { animation: prod-drift 12s ease-in-out infinite; }
+@keyframes prod-reveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.prods[data-armed] .prod-card { animation: office-in .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.prods[data-armed] .prod-img { animation: prod-reveal 1.1s cubic-bezier(.65, 0, .35, 1) calc(var(--d, 0s) + .15s) both; }
+.prods[data-armed]:not([data-inview]) :is(.prod-card, .prod-img) { animation-play-state: paused; }
 
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
@@ -499,7 +522,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .marquee-track, .ring-spin, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
+  .marquee-track, .ring-spin, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
