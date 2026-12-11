@@ -36,8 +36,8 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
     <div className="team-carousel relative" role="group" aria-roledescription="carousel" aria-labelledby="team-title">
       <div className="team-stage relative mx-auto h-64 max-w-6xl sm:h-80">
         {/* The spotlit person's first name, huge and faint behind the row; it sweeps in on each change. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[42%] -translate-y-1/2 select-none overflow-hidden text-center">
-          <span key={current.slug} className="team-word inline-block whitespace-nowrap font-display text-[26vw] font-bold uppercase leading-none text-ink/[0.05] sm:text-[11rem] lg:text-[14rem]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[42%] -translate-y-1/2 select-none text-center">
+          <span key={current.slug} className="team-word inline-block whitespace-nowrap font-display text-[26vw] font-bold uppercase leading-none rtl:leading-[1.5] sm:text-[11rem] lg:text-[14rem]">
             {current.name[lang].split(' ')[0]}
           </span>
         </div>
