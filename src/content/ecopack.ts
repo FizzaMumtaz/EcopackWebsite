@@ -33,12 +33,12 @@ import preforms6 from '@/assets/ecopack/slides/preforms6.jpg';
 import preformsHome from '@/assets/ecopack/slides/preforms_homepage.jpg';
 import slider5 from '@/assets/ecopack/slides/slider5.jpg';
 import teamPhoto from '@/assets/ecopack/slides/team.jpg';
-import hussain from '@/assets/ecopack/team/hussain-jamil.jpg';
-import ali from '@/assets/ecopack/team/muhammed-ali-adil.jpg';
-import raza from '@/assets/ecopack/team/raza-chinoy.jpg';
-import waqar from '@/assets/ecopack/team/shah-waqar-ahmed.jpg';
-import shahan from '@/assets/ecopack/team/shahan-ali-jamil.jpg';
-import zamir from '@/assets/ecopack/team/zamir-ul-hasan.jpg';
+import hussain from '@/assets/ecopack/team/hussain-jamil.png';
+import ali from '@/assets/ecopack/team/muhammed-ali-adil.png';
+import raza from '@/assets/ecopack/team/raza-chinoy.png';
+import waqar from '@/assets/ecopack/team/shah-waqar-ahmed.png';
+import shahan from '@/assets/ecopack/team/shahan-ali-jamil.png';
+import zamir from '@/assets/ecopack/team/zamir-ul-hasan.png';
 import type { L } from './i18n';
 import { ROUTES, type TeamSlug } from './routes';
 

@@ -16,14 +16,14 @@ function Card({ m, lang, hidden }: { m: TeamMember; lang: Lang; hidden?: boolean
         tabIndex={hidden ? -1 : undefined}
         className="group/card relative flex h-full flex-col items-center rounded-3xl border border-line bg-white px-6 pb-6 pt-7 text-center shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_24px_40px_-20px_rgb(0_136_58/0.35)]"
       >
-        {/* Photo with a rotating gradient ring on hover */}
-        <span className="relative grid size-28 place-items-center">
+        {/* Portrait on a neutral backdrop; a thin ring turns brand green on hover. */}
+        <span className="relative grid size-40 place-items-center">
           <span
             aria-hidden="true"
-            className="ring-spin absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,var(--color-lime-400),var(--color-brand-500),var(--color-lime-300),var(--color-brand-500),var(--color-lime-400))] opacity-40 transition-opacity duration-300 group-hover/card:opacity-100 [animation-play-state:paused] group-hover/card:[animation-play-state:running]"
+            className="absolute inset-0 rounded-full border border-line transition duration-500 group-hover/card:scale-[1.04] group-hover/card:border-brand-400"
           />
-          <span className="relative size-[6.4rem] overflow-hidden rounded-full border-4 border-white bg-surface">
-            <Image src={m.photo} alt="" sizes="104px" className="size-full object-cover object-top transition duration-500 group-hover/card:scale-110" />
+          <span className="portrait-bg relative size-36 overflow-hidden rounded-full shadow-[0_14px_28px_-16px_rgb(10_28_20/0.45)] ring-4 ring-white">
+            <Image src={m.photo} alt="" sizes="144px" quality={85} className="size-full object-cover transition duration-500 group-hover/card:scale-105" />
           </span>
         </span>
         <span className="mt-4 text-lg font-bold text-ink">{m.name[lang]}</span>

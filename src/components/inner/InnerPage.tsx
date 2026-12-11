@@ -154,8 +154,8 @@ export function InnerPage({ lang, path, title, description, banner, trail, sideb
                 {TEAM.slice(0, 2).map((m) => (
                   <li key={m.slug}>
                     <Link href={localize(teamPath(m.slug), lang)} className="group flex gap-3">
-                      <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-lime-400 ring-offset-2 ring-offset-surface">
-                        <Image src={m.photo} alt="" sizes="56px" className="size-full object-cover object-top transition duration-500 group-hover:scale-110" />
+                      <span className="portrait-bg relative size-14 shrink-0 overflow-hidden rounded-full ring-1 ring-line ring-offset-2 ring-offset-surface transition group-hover:ring-brand-400">
+                        <Image src={m.photo} alt="" sizes="56px" className="size-full object-cover transition duration-500 group-hover:scale-105" />
                       </span>
                       <span className="min-w-0">
                         <span className="block font-semibold text-ink group-hover:text-brand-700">{m.name[lang]}</span>

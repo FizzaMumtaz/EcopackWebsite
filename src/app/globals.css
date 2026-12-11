@@ -291,6 +291,8 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 .marquee-reverse { animation-direction: reverse; }
+/* Team portraits: cut-out photos on a soft neutral studio backdrop. */
+.portrait-bg { background: radial-gradient(circle at 50% 28%, #ffffff 0%, #f1f4f2 45%, #dfe6e2 100%); }
 /* Client logo cards: a light sweeps across on hover. */
 .logo-card-shine { opacity: 0; }
 .logo-card:hover .logo-card-shine { animation: card-shine .9s var(--ease-standard); }

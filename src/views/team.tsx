@@ -46,8 +46,15 @@ export function TeamMemberView({ lang, member }: { lang: Lang; member: TeamMembe
       <article className="grid gap-10 md:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="reveal-zoom">
           <div className="relative mx-auto w-56 md:w-full">
-            <span aria-hidden="true" className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-lime-400 via-brand-500 to-lime-300 opacity-80 blur-[1px]" />
-            <Image src={member.photo} alt={member.name[lang]} sizes="16rem" priority className="relative aspect-square w-full rounded-[1.75rem] border-4 border-white object-cover object-top" />
+            <Image
+              src={member.photo}
+              alt={member.name[lang]}
+              sizes="16rem"
+              priority
+              quality={85}
+              className="portrait-bg relative aspect-square w-full rounded-[1.75rem] border border-line object-cover shadow-[0_30px_50px_-30px_rgb(10_28_20/0.45)]"
+            />
+            <span aria-hidden="true" className="absolute -bottom-2 start-6 end-6 h-1 rounded-full bg-gradient-to-r from-brand-500 to-lime-400" />
           </div>
         </div>
         <div className="reveal">
@@ -71,7 +78,7 @@ export function TeamMemberView({ lang, member }: { lang: Lang; member: TeamMembe
               className={`group flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-brand-300 hover:bg-brand-50 ${k === 1 ? 'sm:flex-row-reverse sm:text-end' : ''}`}
             >
               <Icon name="arrow-right" className={`size-5 shrink-0 text-brand-600 transition ${k === 0 ? 'rotate-180 group-hover:-translate-x-1 rtl:rotate-0 rtl:group-hover:translate-x-1' : 'group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1'}`} />
-              <Image src={m.photo} alt="" sizes="48px" className="size-12 shrink-0 rounded-full object-cover object-top" />
+              <Image src={m.photo} alt="" sizes="48px" className="portrait-bg size-12 shrink-0 rounded-full object-cover ring-1 ring-line" />
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-wide text-muted">{k === 0 ? UI.previous[lang] : UI.next[lang]}</span>
                 <span className="block font-semibold text-ink">{m.name[lang]}</span>
