@@ -160,11 +160,11 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Our team (compact animated strip) ---------- */}
-      <section id="team" aria-labelledby="team-title" className="section-y overflow-hidden bg-surface">
+      <section id="team" aria-labelledby="team-title" className="section-y overflow-hidden bg-cream">
         <div className="container-page">
           <SectionHeading id="team-title" title={TEAM_HEADING[lang]} eyebrow={NAV_LABELS.management[lang]} icon="people" align="center" />
         </div>
-        <div className="mx-auto mt-10 max-w-[100rem]">
+        <div className="reveal mx-auto mt-8 max-w-[100rem]">
           <TeamStrip team={TEAM} lang={lang} />
         </div>
       </section>

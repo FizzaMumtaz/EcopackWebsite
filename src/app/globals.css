@@ -291,27 +291,29 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 .marquee-reverse { animation-direction: reverse; }
-/* Team strip portraits (TeamStrip.tsx). */
-.team-portrait-bg {
-  background:
-    radial-gradient(circle at 50% 108%, rgb(196 216 28 / 0.55), transparent 48%),
-    radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.16), transparent 40%),
-    linear-gradient(160deg, #0d9a4a 0%, var(--color-brand-600) 45%, #06331c 100%);
-}
-/* Rounded at the bottom like the circle, open at the top so the head can rise above the rim. */
-.team-portrait-clip { clip-path: inset(-40% 0 0 0 round 0 0 5rem 5rem); }
-.team-ring {
-  background: conic-gradient(from 0deg, var(--color-lime-400), transparent 28%, var(--color-brand-500) 52%, transparent 76%, var(--color-lime-400));
-  animation: spin-slow 9s linear infinite;
-}
-.team-card-band {
-  background:
-    radial-gradient(circle at 1px 1px, rgb(0 136 58 / 0.12) 1px, transparent 0) 0 0 / 14px 14px,
-    linear-gradient(180deg, var(--color-brand-50), transparent);
-  mask-image: linear-gradient(180deg, #000 40%, transparent);
-}
-/* Team portraits elsewhere: cut-out photos on a soft neutral studio backdrop. */
-.portrait-bg { background: radial-gradient(circle at 50% 28%, #ffffff 0%, #f1f4f2 45%, #dfe6e2 100%); }
+/* Team portraits: cut-out photos on a soft neutral studio backdrop. */
+.team-portrait-bg { background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f4f4f2 50%, #e4e6e3 100%); }
+/* Team spotlight carousel (TeamStrip.tsx). Each item sits --step × its offset from the centre. */
+.team-stage { --step: 6.75rem; --dir: 1; }
+[dir='rtl'] .team-stage { --dir: -1; }
+@media (min-width: 640px) { .team-stage { --step: 10rem; } }
+@media (min-width: 1024px) { .team-stage { --step: 12.5rem; } }
+.team-item { transition: transform .7s cubic-bezier(.22, 1, .36, 1), opacity .5s ease; }
+.team-item[data-jump] { transition: opacity .5s ease; }
+.team-item[data-jump][data-gone] { transition: none; }
+.team-photo { transition: width .7s cubic-bezier(.22, 1, .36, 1), height .7s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease, translate .3s ease; }
+@keyframes team-pulse { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.22); opacity: 0; } }
+.team-pulse { animation: team-pulse 2.4s ease-out infinite; }
+@keyframes team-glide { from { transform: translateX(-30%); } to { transform: translateX(130%); } }
+.team-glide { animation: team-glide 7s ease-in-out infinite alternate; }
+@keyframes team-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.team-progress { transform-origin: left; animation: team-progress 4.5s linear forwards; }
+[dir='rtl'] .team-progress { transform-origin: right; }
+.team-carousel:hover .team-progress,
+.team-carousel:has(:focus-visible) .team-progress,
+.team-carousel[data-paused] .team-progress { animation-play-state: paused; }
+@keyframes team-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.team-fade { animation: team-fade .6s cubic-bezier(.22, 1, .36, 1) both; }
 /* Client logo cards: a light sweeps across on hover. */
 .logo-card-shine { opacity: 0; }
 .logo-card:hover .logo-card-shine { animation: card-shine .9s var(--ease-standard); }
@@ -360,7 +362,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .marquee-track, .ring-spin, .team-ring, .pin-pulse, .bubble-rise { animation: none; }
+  .marquee-track, .ring-spin, .team-pulse, .team-glide, .pin-pulse, .bubble-rise { animation: none; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
