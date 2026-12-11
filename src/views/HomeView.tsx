@@ -14,6 +14,7 @@ import { InquiryForm, WhistleForm } from '@/components/ecopack/ContactForms';
 import { HeroSlider } from '@/components/ecopack/HeroSlider';
 import { MapEmbed } from '@/components/ecopack/MapEmbed';
 import { TeamStrip } from '@/components/ecopack/TeamStrip';
+import { InViewGroup } from '@/components/ecopack/InViewGroup';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ButtonLink } from '@/components/ui/Button';
@@ -180,35 +181,41 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Corporate social responsibility ---------- */}
-      <section id="csr" aria-labelledby="csr-title" className="relative isolate overflow-hidden bg-gradient-to-br from-lime-400 via-lime-400 to-lime-300 text-navy-900">
+      <section id="csr" aria-labelledby="csr-title" className="csr-bg relative isolate overflow-hidden text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -end-32 -top-32 size-[30rem] rounded-full border-[3rem] border-white/20" />
-          <div className="absolute -bottom-40 -start-24 size-[26rem] rounded-full bg-white/15" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(10_28_20/0.08)_1px,transparent_0)] bg-[length:24px_24px]" />
+          <div className="csr-blob absolute -end-40 -top-40 size-[34rem] rounded-full bg-lime-400/20 blur-3xl" />
+          <div className="csr-blob csr-blob-2 absolute -bottom-48 -start-32 size-[30rem] rounded-full bg-brand-400/25 blur-3xl" />
+          <div className="absolute -end-32 -top-32 size-[30rem] rounded-full border-[3rem] border-white/[0.04]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.07)_1px,transparent_0)] bg-[length:24px_24px]" />
           {[8, 30, 55, 78, 92].map((left, i) => (
             <span
               key={left}
-              className="bubble-rise absolute bottom-0 rounded-full border border-white/70 bg-white/20"
+              className="bubble-rise absolute bottom-0 rounded-full border border-lime-300/50 bg-lime-300/10"
               style={{ insetInlineStart: `${left}%`, animationDelay: `${i * 1.9}s`, width: `${10 + (i % 3) * 8}px`, height: `${10 + (i % 3) * 8}px` }}
             />
           ))}
         </div>
 
-        <div className="container-page section-y grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <InViewGroup className="csr container-page section-y grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div className="lg:sticky lg:top-36 lg:self-start">
-            <span className="reveal inline-flex size-16 items-center justify-center rounded-2xl bg-navy-900 text-lime-400 shadow-lg">
-              <Icon name="heart" className="size-8" />
+            <span className="csr-pop relative inline-flex size-16 items-center justify-center rounded-2xl bg-lime-400 text-navy-900 shadow-[0_16px_34px_-14px_rgb(196_216_28/0.7)]">
+              <span aria-hidden="true" className="csr-beat-ring absolute inset-0 rounded-2xl border-2 border-lime-300" />
+              <Icon name="heart" className="csr-beat size-8" />
             </span>
-            <h2 id="csr-title" className="reveal mt-6 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-navy-900 md:text-5xl">
-              {CSR_HEADING[lang]}
+            <h2 id="csr-title" className="mt-6 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-white md:text-5xl">
+              {CSR_HEADING[lang].split(' ').map((w, i) => (
+                <span key={i} className="csr-word inline-block" style={{ '--d': `${0.12 + i * 0.12}s` } as React.CSSProperties}>
+                  {w}&nbsp;
+                </span>
+              ))}
             </h2>
-            <span aria-hidden="true" className="mt-5 block h-1 w-20 rounded-full bg-navy-900" />
-            <ul className="reveal-stagger mt-8 flex flex-wrap gap-2" aria-label={lang === 'ur' ? 'جن اداروں کو ایکوپیک عطیات دیتا ہے' : 'Organisations EcoPack supports'}>
+            <span aria-hidden="true" className="csr-bar mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-lime-400 to-lime-300" />
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label={lang === 'ur' ? 'جن اداروں کو ایکوپیک عطیات دیتا ہے' : 'Organisations EcoPack supports'}>
               {CSR_PARTNERS.map((p, i) => (
                 <li
                   key={p.en}
-                  style={{ '--i': i } as React.CSSProperties}
-                  className="rounded-full bg-white/60 px-3.5 py-1.5 text-sm font-semibold text-navy-900 backdrop-blur transition hover:bg-white"
+                  style={{ '--d': `${0.5 + i * 0.08}s` } as React.CSSProperties}
+                  className="csr-chip cursor-default rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-lime-400 hover:text-navy-900 hover:ring-lime-400"
                 >
                   {p[lang]}
                 </li>
@@ -217,23 +224,29 @@ export function HomeView({ lang }: { lang: Lang }) {
           </div>
 
           <ol className="relative space-y-6">
-            <span aria-hidden="true" className="draw-y absolute bottom-10 start-10 top-10 hidden w-0.5 bg-navy-900/25 sm:block" />
+            {/* The timeline: drawn top to bottom on entry, then a light keeps travelling down it. */}
+            <span aria-hidden="true" className="absolute bottom-10 start-10 top-10 hidden w-0.5 overflow-hidden rounded-full bg-white/10 sm:block">
+              <span className="csr-line absolute inset-0 bg-gradient-to-b from-lime-400 via-lime-300/70 to-lime-400/20" />
+              <span className="csr-spark absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-white to-transparent" />
+            </span>
             {CSR.map((c, i) => (
-              <li key={c.icon} className="reveal relative flex flex-col gap-5 sm:flex-row">
-                <span className="relative z-10 grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-[0_12px_30px_-12px_rgb(10_28_20/0.45)] ring-8 ring-lime-300/70">
-                  <Image src={CSR_ICONS[c.icon]} alt="" className="h-10 w-auto" />
-                  <span className="absolute -end-1 -top-1 grid size-7 place-items-center rounded-full bg-navy-900 text-xs font-bold text-lime-400" dir="ltr">
+              <li key={c.icon} className="group/csr relative flex flex-col gap-5 sm:flex-row" style={{ '--d': `${0.35 + i * 0.28}s` } as React.CSSProperties}>
+                <span className="csr-node relative z-10 grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-[0_14px_34px_-12px_rgb(0_0_0/0.5)] transition duration-500 group-hover/csr:scale-105">
+                  <span aria-hidden="true" className="csr-orbit absolute -inset-2 rounded-full border-2 border-dashed border-lime-400/60" />
+                  <Image src={CSR_ICONS[c.icon]} alt="" className="h-10 w-auto transition duration-500 group-hover/csr:-rotate-6 group-hover/csr:scale-110" />
+                  <span className="csr-badge absolute -end-1 -top-1 grid size-7 place-items-center rounded-full bg-lime-400 text-xs font-bold text-navy-900 ring-4 ring-[#074425]" dir="ltr">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </span>
-                <div className="flex-1 rounded-3xl bg-white/70 p-6 shadow-[0_20px_40px_-28px_rgb(10_28_20/0.5)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white md:p-7">
-                  <h3 className="text-xl font-bold text-navy-900">{c.title[lang]}</h3>
-                  <p className="mt-2 leading-relaxed text-navy-900/85">{c.text[lang]}</p>
+                <div className="csr-card relative flex-1 overflow-hidden rounded-3xl bg-white/[0.07] p-6 ring-1 ring-white/10 backdrop-blur transition duration-500 group-hover/csr:-translate-y-1 group-hover/csr:bg-white/[0.11] group-hover/csr:ring-lime-400/40 md:p-7">
+                  <span aria-hidden="true" className="absolute inset-y-6 start-0 w-1 origin-top scale-y-0 rounded-e-full bg-lime-400 transition duration-500 group-hover/csr:scale-y-100" />
+                  <h3 className="text-xl font-bold text-white">{c.title[lang]}</h3>
+                  <p className="mt-2 leading-relaxed text-white/75">{c.text[lang]}</p>
                 </div>
               </li>
             ))}
           </ol>
-        </div>
+        </InViewGroup>
       </section>
 
       {/* ---------- Contact us ---------- */}

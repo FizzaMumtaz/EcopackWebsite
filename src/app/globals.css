@@ -345,6 +345,37 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 [dir='rtl'] .logo-card:hover .logo-card-shine { animation-name: card-shine-rtl; }
 @keyframes card-shine-rtl { from { opacity: 1; transform: translateX(0) skewX(12deg); } to { opacity: 1; transform: translateX(-560%) skewX(12deg); } }
 
+/* CSR section (HomeView): deep emerald, with entrance animations played by InViewGroup. */
+.csr-bg { background: linear-gradient(140deg, #0b6234 0%, #08492a 50%, #05301b 100%); }
+@keyframes csr-blob { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6%, 8%) scale(1.12); } }
+.csr-blob { animation: csr-blob 14s ease-in-out infinite; }
+.csr-blob-2 { animation-duration: 18s; animation-direction: reverse; }
+@keyframes csr-beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 28% { transform: scale(.96); } }
+.csr-beat { animation: csr-beat 1.8s ease-in-out infinite; }
+@keyframes csr-beat-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.55); opacity: 0; } }
+.csr-beat-ring { animation: csr-beat-ring 1.8s ease-out infinite; }
+.csr-orbit { animation: spin-slow 14s linear infinite; }
+@keyframes csr-spark { from { transform: translateY(-100%); } to { transform: translateY(2400%); } }
+.csr-spark { animation: csr-spark 4.5s ease-in-out infinite; opacity: .55; }
+@keyframes csr-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes csr-pop { 0% { opacity: 0; transform: scale(.3) rotate(-25deg); } 70% { opacity: 1; transform: scale(1.12) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+@keyframes csr-chip { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes csr-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes csr-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes csr-card { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes csr-card-rtl { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+.csr[data-armed] .csr-word { animation: csr-up .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.csr[data-armed] .csr-pop { animation: csr-pop .9s cubic-bezier(.34, 1.4, .64, 1) both; }
+.csr[data-armed] .csr-bar { transform-origin: left; animation: csr-bar .9s .55s cubic-bezier(.22, 1, .36, 1) both; }
+[dir='rtl'] .csr[data-armed] .csr-bar { transform-origin: right; }
+.csr[data-armed] .csr-chip { animation: csr-chip .6s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
+.csr[data-armed] .csr-line { transform-origin: top; animation: csr-line 1.6s .2s cubic-bezier(.65, 0, .35, 1) both; }
+.csr[data-armed] .csr-node { animation: csr-pop .8s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
+.csr[data-armed] .csr-badge { animation: csr-pop .6s cubic-bezier(.34, 1.4, .64, 1) calc(var(--d, 0s) + .35s) both; }
+.csr[data-armed] .csr-card { animation: csr-card .9s cubic-bezier(.22, 1, .36, 1) calc(var(--d, 0s) + .1s) both; }
+[dir='rtl'] .csr[data-armed] .csr-card { animation-name: csr-card-rtl; }
+.csr[data-armed]:not([data-inview]) :is(.csr-word, .csr-pop, .csr-bar, .csr-chip, .csr-line, .csr-node, .csr-badge, .csr-card) { animation-play-state: paused; }
+
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .ring-spin { animation: spin-slow 6s linear infinite; }
@@ -386,7 +417,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .marquee-track, .ring-spin, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
+  .marquee-track, .ring-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
