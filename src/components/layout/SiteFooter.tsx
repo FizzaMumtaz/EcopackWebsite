@@ -1,7 +1,8 @@
 import Image from 'next/image';
-import bureauVeritas from '@/assets/ecopack/bureau-veritas.png';
-import jamaPunji from '@/assets/ecopack/jamapungi.png';
-import secpDesk from '@/assets/ecopack/secp-service-desk.jpg';
+import bureauVeritas from '@/assets/ecopack/badges/bureau-veritas.png';
+import jamaPunji from '@/assets/ecopack/badges/jama-punji.png';
+import secpEmblem from '@/assets/ecopack/badges/secp-emblem.png';
+import { InViewGroup } from '@/components/ecopack/InViewGroup';
 import { Icon } from '@/components/Icon';
 import { NavLink } from '@/components/ui/NavLink';
 import { CONTACT_PERSON, CONTENT_DATES, REGISTERED_OFFICE, REGULATORY } from '@/content/ecopack';
@@ -9,6 +10,9 @@ import { UI, type Lang } from '@/content/i18n';
 import { DOCS, ROUTES } from '@/content/routes';
 import { FOOTER_NAV, NAV_LABELS, SITE, SITE_UR } from '@/content/site';
 import { Logo } from './Logo';
+
+const badgeCard =
+  'beam logo-card group relative flex h-full min-h-28 items-center justify-center overflow-hidden rounded-2xl bg-white px-6 ring-1 ring-line shadow-[0_10px_30px_-20px_rgb(10_28_20/0.35)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-22px_rgb(0_95_42/0.4)] hover:ring-brand-200';
 
 const linkClass = 'text-white/70 transition-colors hover:text-lime-300';
 
@@ -19,16 +23,48 @@ export function SiteFooter({ lang }: { lang: Lang }) {
   return (
     <footer className="bg-navy-900 text-white/70">
       {/* Accreditation and investor-protection links, as at the foot of the original homepage */}
-      <div className="bg-white">
-        <div className="container-page flex flex-wrap items-center justify-center gap-x-14 gap-y-6 border-t border-line py-9">
-          <Image src={bureauVeritas} alt="Bureau Veritas Certification" className="h-16 w-auto" sizes="140px" />
-          <a href={REGULATORY.jamaPunji} target="_blank" rel="noopener noreferrer" className="transition hover:-translate-y-0.5 hover:opacity-85">
-            <Image src={jamaPunji} alt={`Jama Punji — investor education by SECP ${UI.opensNewTab[lang]}`} className="h-16 w-auto" sizes="140px" />
-          </a>
-          <a href={REGULATORY.secpServiceDesk} target="_blank" rel="noopener noreferrer" className="transition hover:-translate-y-0.5 hover:opacity-85">
-            <Image src={secpDesk} alt={`SECP Service Desk Management System ${UI.opensNewTab[lang]}`} className="h-12 w-auto" sizes="260px" />
-          </a>
-        </div>
+      <div className="border-t border-line bg-white">
+        <InViewGroup className="badges container-page py-10">
+          <ul className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2.2fr]">
+            <li className="badge-item" style={{ '--d': '0s', '--bd': '0s' } as React.CSSProperties}>
+              <div className={badgeCard}>
+                <span aria-hidden="true" className="logo-card-shine pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                <Image src={bureauVeritas} alt="Bureau Veritas Certification" sizes="220px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
+              </div>
+            </li>
+            <li className="badge-item" style={{ '--d': '.12s', '--bd': '-1.6s' } as React.CSSProperties}>
+              <a href={REGULATORY.jamaPunji} target="_blank" rel="noopener noreferrer" className={badgeCard}>
+                <span aria-hidden="true" className="logo-card-shine pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                <Image src={jamaPunji} alt={`Jama Punji — investor education by SECP ${UI.opensNewTab[lang]}`} sizes="200px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
+              </a>
+            </li>
+            <li className="badge-item sm:col-span-2 lg:col-span-1" style={{ '--d': '.24s', '--bd': '-3.2s' } as React.CSSProperties}>
+              {/* The SECP service-desk banner, rebuilt with real text so it stays sharp. */}
+              <a href={REGULATORY.secpServiceDesk} target="_blank" rel="noopener noreferrer" className={`${badgeCard} justify-start gap-5 px-5 py-4`} dir="ltr">
+                <span aria-hidden="true" className="logo-card-shine pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                <Image src={secpEmblem} alt="" sizes="72px" className="h-[4.5rem] w-auto shrink-0 transition duration-500 group-hover:scale-105" />
+                <span className="min-w-0 flex-1 text-start">
+                  <span className="block font-display text-lg font-bold tracking-wide text-[#3ab54a]">SERVICE DESK – CLICK ME</span>
+                  <span className="mt-2 grid gap-x-4 gap-y-2 text-[0.72rem] leading-tight text-ink sm:grid-cols-[auto_auto_auto]">
+                    <span className="flex items-start gap-1.5 sm:border-e sm:border-dashed sm:border-line sm:pe-3">
+                      <Icon name="phone" className="office-ring mt-0.5 size-4 shrink-0 text-[#1f6fb5]" />
+                      <span><span className="block text-sm font-bold">Toll Free</span>(From Landline Only)<span className="block text-sm font-bold">0800-88008</span></span>
+                    </span>
+                    <span className="flex items-start gap-1.5 sm:border-e sm:border-dashed sm:border-line sm:pe-3">
+                      <Icon name="globe" className="mt-0.5 size-4 shrink-0 text-[#1f6fb5]" />
+                      <span className="min-w-0"><span className="block text-sm font-bold">Complaints</span>http://sdms.gov.pk<span className="block">complaints@secp.gov.pk</span></span>
+                    </span>
+                    <span className="flex items-start gap-1.5">
+                      <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-[#1f6fb5]" />
+                      <span className="min-w-0"><span className="block text-sm font-bold">Queries</span><span>queries@secp.gov.pk</span></span>
+                    </span>
+                  </span>
+                </span>
+                <span className="sr-only">SECP Service Desk Management System {UI.opensNewTab[lang]}</span>
+              </a>
+            </li>
+          </ul>
+        </InViewGroup>
       </div>
 
       <div className="relative overflow-hidden">

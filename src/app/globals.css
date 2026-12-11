@@ -481,6 +481,11 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .prods[data-armed] .prod-img { animation: prod-reveal 1.1s cubic-bezier(.65, 0, .35, 1) calc(var(--d, 0s) + .15s) both; }
 .prods[data-armed]:not([data-inview]) :is(.prod-card, .prod-img) { animation-play-state: paused; }
 
+/* Footer accreditation badges. */
+.badge-item { animation: csr-float 4s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * 6); }
+.badges[data-armed] .badge-item { animation: office-in .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both, csr-float 4s ease-in-out calc(var(--d, 0s) * 6 + 1s) infinite; }
+.badges[data-armed]:not([data-inview]) .badge-item { animation-play-state: paused; }
+
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .ring-spin { animation: spin-slow 6s linear infinite; }
@@ -522,7 +527,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .marquee-track, .ring-spin, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
+  .marquee-track, .ring-spin, .badge-item, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
