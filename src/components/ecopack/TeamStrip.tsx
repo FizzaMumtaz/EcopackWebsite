@@ -14,20 +14,29 @@ function Card({ m, lang, hidden }: { m: TeamMember; lang: Lang; hidden?: boolean
       <Link
         href={localize(teamPath(m.slug), lang)}
         tabIndex={hidden ? -1 : undefined}
-        className="group/card relative flex h-full flex-col items-center rounded-3xl border border-line bg-white px-6 pb-6 pt-7 text-center shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_24px_40px_-20px_rgb(0_136_58/0.35)]"
+        className="group/card relative isolate flex h-full flex-col items-center overflow-hidden rounded-3xl border border-line bg-white px-6 pb-6 pt-9 text-center shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_24px_40px_-20px_rgb(0_136_58/0.35)]"
       >
-        {/* Portrait on a neutral backdrop; a thin ring turns brand green on hover. */}
-        <span className="relative grid size-40 place-items-center">
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 rounded-full border border-line transition duration-500 group-hover/card:scale-[1.04] group-hover/card:border-brand-400"
-          />
-          <span className="portrait-bg relative size-36 overflow-hidden rounded-full shadow-[0_14px_28px_-16px_rgb(10_28_20/0.45)] ring-4 ring-white">
-            <Image src={m.photo} alt="" sizes="144px" quality={85} className="size-full object-cover transition duration-500 group-hover/card:scale-105" />
+        {/* Tinted top band with a fine dot pattern. */}
+        <span aria-hidden="true" className="team-card-band absolute inset-x-0 top-0 -z-10 h-32" />
+
+        {/* Portrait: a turning brand ring, a deep green backdrop, and the cut-out person rising out of it. */}
+        <span className="relative block size-40">
+          <span aria-hidden="true" className="team-ring absolute -inset-[5px] rounded-full" />
+          <span aria-hidden="true" className="absolute -inset-[2px] rounded-full bg-white" />
+          <span aria-hidden="true" className="team-portrait-bg absolute inset-0 rounded-full shadow-[0_18px_30px_-16px_rgb(0_80_35/0.6)]" />
+          <span className="team-portrait-clip absolute inset-0">
+            <Image
+              src={m.photo}
+              alt=""
+              sizes="180px"
+              quality={85}
+              className="absolute bottom-0 start-1/2 w-[118%] max-w-none origin-bottom -translate-x-1/2 transition duration-500 ease-out group-hover/card:-translate-y-2 group-hover/card:scale-[1.07] rtl:translate-x-1/2"
+            />
           </span>
         </span>
-        <span className="mt-4 text-lg font-bold text-ink">{m.name[lang]}</span>
-        <span className="mt-0.5 min-h-10 text-sm font-semibold leading-snug text-brand-600">{m.role[lang]}</span>
+        <span className="mt-5 text-lg font-bold text-ink">{m.name[lang]}</span>
+        <span aria-hidden="true" className="mt-1.5 h-0.5 w-8 rounded-full bg-gradient-to-r from-brand-500 to-lime-400 transition-all duration-500 group-hover/card:w-16" />
+        <span className="mt-2 min-h-10 text-sm font-semibold leading-snug text-brand-600">{m.role[lang]}</span>
         <span className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{m.excerpt[lang]}</span>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
           {UI.readMore[lang]}
