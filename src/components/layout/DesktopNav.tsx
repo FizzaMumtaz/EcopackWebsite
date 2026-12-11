@@ -45,21 +45,25 @@ export function DesktopNav({ items, lang }: { items: NavItem[]; lang: Lang }) {
                 </NavLink>
               )}
               {item.children ? (
-                <div className={`invisible absolute top-full z-50 w-72 ${alignEnd ? 'end-0' : 'start-0'} translate-y-2 pt-3 opacity-0 transition duration-200 ease-(--ease-emphasized) group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}>
-                  <ul className="overflow-hidden rounded-2xl border border-line border-t-lime-400 border-t-[3px] bg-white p-2 shadow-[0_24px_48px_-16px_rgb(10_28_20/0.28)]">
-                    {item.children.map((child) => (
-                      <li key={child.label.en}>
+                <div className={`nav-drop invisible absolute top-full z-50 w-72 ${alignEnd ? 'end-0' : 'start-0'} origin-top translate-y-3 scale-95 pt-3 opacity-0 transition duration-300 ease-(--ease-emphasized) group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100`}>
+                  <ul className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_24px_48px_-16px_rgb(10_28_20/0.28)]">
+                    {item.children.map((child, i) => (
+                      <li key={child.label.en} className="nav-drop-item" style={{ '--i': i } as React.CSSProperties}>
                         <NavLink
                           href={child.href}
                           lang={lang}
                           aria-current={!child.href.includes('#') && pathOf(child.href) === current ? 'page' : undefined}
-                          className="group/item flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-body transition hover:bg-brand-50 hover:text-brand-800 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-800"
+                          className="nav-drop-link group/item relative flex items-center gap-2 overflow-hidden rounded-xl px-3 py-2.5 text-body transition-colors duration-300 hover:text-brand-700 aria-[current=page]:font-semibold aria-[current=page]:text-brand-700"
                         >
-                          {child.label[lang]}
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 origin-left scale-x-0 rounded-xl bg-brand-50 transition-transform duration-300 ease-(--ease-emphasized) group-hover/item:scale-x-100 group-aria-[current=page]/item:scale-x-100 rtl:origin-right"
+                          />
                           <Icon
                             name="arrow-right"
-                            className="size-4 shrink-0 -translate-x-1 text-brand-500 opacity-0 transition group-hover/item:translate-x-0 group-hover/item:opacity-100 rtl:translate-x-1 rtl:rotate-180"
+                            className="nav-arrow relative -ms-6 size-4 shrink-0 -translate-x-2 text-brand-500 opacity-0 transition-all duration-300 ease-(--ease-emphasized) group-hover/item:ms-0 group-hover/item:translate-x-0 group-hover/item:opacity-100 group-aria-[current=page]/item:ms-0 group-aria-[current=page]/item:translate-x-0 group-aria-[current=page]/item:opacity-100 rtl:translate-x-2 rtl:rotate-180"
                           />
+                          <span className="relative">{child.label[lang]}</span>
                         </NavLink>
                       </li>
                     ))}

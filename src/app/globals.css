@@ -486,6 +486,34 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .badges[data-armed] .badge-item { animation: office-in .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both, csr-float 4s ease-in-out calc(var(--d, 0s) * 6 + 1s) infinite; }
 .badges[data-armed]:not([data-inview]) .badge-item { animation-play-state: paused; }
 
+/* Header dropdowns: a lime bar sweeps across the top as the panel opens, the links
+   cascade in one after another, and the hovered link's arrow keeps nudging forward.
+   The animations are only applied while the menu is open, so they replay each time. */
+.nav-drop ul { position: relative; }
+.nav-drop ul::before {
+  content: ''; position: absolute; inset-inline: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--color-lime-400), var(--color-brand-500), var(--color-lime-400));
+  background-size: 200% 100%; transform-origin: left;
+}
+[dir='rtl'] .nav-drop ul::before { transform-origin: right; }
+.group:hover > .nav-drop ul::before,
+.group:focus-within > .nav-drop ul::before {
+  animation: nav-bar-in .6s cubic-bezier(.2,0,0,1) both, nav-bar-flow 3s linear .6s infinite;
+}
+.group:hover > .nav-drop .nav-drop-item,
+.group:focus-within > .nav-drop .nav-drop-item {
+  animation: nav-item-in .5s cubic-bezier(.2,0,0,1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 90ms);
+}
+[dir='rtl'] .nav-drop-item { --nav-from: 18px; }
+.nav-drop-link:hover .nav-arrow { animation: nav-nudge .9s ease-in-out .3s infinite; }
+[dir='rtl'] .nav-drop-link:hover .nav-arrow { animation-name: nav-nudge-rtl; }
+@keyframes nav-bar-in { from { transform: scaleX(0); } }
+@keyframes nav-bar-flow { to { background-position: -200% 0; } }
+@keyframes nav-item-in { from { opacity: 0; transform: translateX(var(--nav-from, -18px)); } }
+@keyframes nav-nudge { 50% { transform: translateX(4px); } }
+@keyframes nav-nudge-rtl { 50% { transform: translateX(-4px); } }
+
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .ring-spin { animation: spin-slow 6s linear infinite; }
@@ -528,6 +556,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
   .marquee-track, .ring-spin, .badge-item, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
+  .nav-drop ul::before, .nav-drop-item, .nav-arrow { animation: none !important; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }
