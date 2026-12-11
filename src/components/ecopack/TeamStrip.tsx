@@ -22,20 +22,18 @@ const PHOTO_SIZE: Record<number, string> = {
 
 /**
  * The management team as a spotlight carousel: one person enlarged in the centre, the others on a thin
- * line either side. It advances every few seconds. The timer is the progress bar's CSS animation, so
- * hovering, keyboard focus or the pause button stop both together (WCAG 2.2.2). With reduced motion the
- * bar is not rendered, so nothing advances on its own; the arrows still work.
+ * line either side. It advances on its own every few seconds, pausing while hovered or keyboard-focused.
+ * With reduced motion it stays still; any portrait can still be clicked to bring it to the centre.
  */
 export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
   const n = team.length;
   const [{ active, prev }, setState] = useState({ active: 0, prev: 0 });
-  const [paused, setPaused] = useState(false);
   const go = (i: number) => setState((s) => ({ active: ((i % n) + n) % n, prev: s.active }));
   const current = team[active];
   if (!current) return null;
 
   return (
-    <div className="team-carousel" data-paused={paused || undefined} role="group" aria-roledescription="carousel" aria-labelledby="team-title">
+    <div className="team-carousel relative" role="group" aria-roledescription="carousel" aria-labelledby="team-title">
       <div className="team-stage relative mx-auto h-64 max-w-6xl sm:h-80">
         {/* The connecting line, with a soft light gliding along it. */}
         <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px overflow-hidden bg-[linear-gradient(90deg,transparent,rgb(16_34_26/0.16)_12%,rgb(16_34_26/0.16)_88%,transparent)]">
@@ -51,6 +49,7 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
           const name = m.name[lang];
           const photo = (
             <span
+              data-active={isActive || undefined}
               className={`team-photo relative block overflow-hidden rounded-full border-4 border-white ${PHOTO_SIZE[Math.min(Math.abs(off), 2)]} ${
                 isActive
                   ? 'shadow-[0_0_0_3px_var(--color-ink),0_24px_44px_-18px_rgb(10_28_20/0.45)]'
@@ -115,29 +114,9 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
         </Link>
       </div>
 
-      {/* Controls: previous, the timer bar, pause, next. */}
-      <div className="mx-auto mt-6 flex max-w-xs items-center justify-center gap-3 px-6">
-        <button type="button" onClick={() => go(active - 1)} className="grid size-9 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-ink/40">
-          <Icon name="arrow-right" className="size-4 rotate-180 rtl:rotate-0" />
-          <span className="sr-only">{UI.previous[lang]}</span>
-        </button>
-        <span aria-hidden="true" className="relative h-0.5 w-20 overflow-hidden rounded-full bg-ink/10 motion-reduce:hidden">
-          <span key={active} className="team-progress absolute inset-0 rounded-full bg-ink" onAnimationEnd={() => go(active + 1)} />
-        </span>
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="grid size-9 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-ink/40 motion-reduce:hidden"
-        >
-          <Icon name={paused ? 'play' : 'pause'} className="size-4" />
-          <span className="sr-only">{paused ? UI.play[lang] : UI.pause[lang]}</span>
-        </button>
-        <button type="button" onClick={() => go(active + 1)} className="grid size-9 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-ink/40">
-          <Icon name="arrow-right" className="size-4 rtl:rotate-180" />
-          <span className="sr-only">{UI.next[lang]}</span>
-        </button>
-      </div>
+      {/* Invisible timer: when its CSS animation ends the next person comes in. Hover or keyboard focus
+          pauses it; under reduced motion it is not rendered, so nothing advances on its own. */}
+      <span key={active} aria-hidden="true" className="team-progress pointer-events-none absolute size-px opacity-0 motion-reduce:hidden" onAnimationEnd={() => go(active + 1)} />
     </div>
   );
 }

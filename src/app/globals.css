@@ -307,11 +307,13 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 @keyframes team-glide { from { transform: translateX(-30%); } to { transform: translateX(130%); } }
 .team-glide { animation: team-glide 7s ease-in-out infinite alternate; }
 @keyframes team-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.team-progress { transform-origin: left; animation: team-progress 4.5s linear forwards; }
+.team-progress { transform-origin: left; animation: team-progress 4s linear forwards; }
 [dir='rtl'] .team-progress { transform-origin: right; }
 .team-carousel:hover .team-progress,
-.team-carousel:has(:focus-visible) .team-progress,
-.team-carousel[data-paused] .team-progress { animation-play-state: paused; }
+.team-carousel:has(:focus-visible) .team-progress { animation-play-state: paused; }
+/* The person coming into the spotlight settles in with a gentle zoom. */
+@keyframes team-zoom { from { transform: scale(1.18); } to { transform: scale(1); } }
+.team-photo[data-active] img { animation: team-zoom 1.1s cubic-bezier(.22, 1, .36, 1); }
 @keyframes team-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .team-fade { animation: team-fade .6s cubic-bezier(.22, 1, .36, 1) both; }
 /* Client logo cards: a light sweeps across on hover. */
