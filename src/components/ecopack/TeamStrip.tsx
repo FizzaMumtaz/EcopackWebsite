@@ -35,10 +35,16 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
   return (
     <div className="team-carousel relative" role="group" aria-roledescription="carousel" aria-labelledby="team-title">
       <div className="team-stage relative mx-auto h-64 max-w-6xl sm:h-80">
-        {/* The connecting line, with a soft light gliding along it. */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px overflow-hidden bg-[linear-gradient(90deg,transparent,rgb(16_34_26/0.16)_12%,rgb(16_34_26/0.16)_88%,transparent)]">
-          <span className="team-glide absolute inset-y-0 start-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgb(16_34_26/0.5),transparent)]" />
+        {/* The spotlit person's first name, huge and faint behind the row; it sweeps in on each change. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[42%] -translate-y-1/2 select-none overflow-hidden text-center">
+          <span key={current.slug} className="team-word inline-block whitespace-nowrap font-display text-[26vw] font-bold uppercase leading-none text-ink/[0.05] sm:text-[11rem] lg:text-[14rem]">
+            {current.name[lang].split(' ')[0]}
+          </span>
         </div>
+
+        {/* The connecting line: dashes flowing in from both sides towards the person in the centre. */}
+        <div aria-hidden="true" className="team-flow absolute start-0 end-1/2 top-1/2 h-[2px] -translate-y-1/2" />
+        <div aria-hidden="true" className="team-flow absolute start-1/2 end-0 top-1/2 h-[2px] -translate-y-1/2 -scale-x-100" />
 
         {team.map((m, i) => {
           const off = offsetOf(i, active, n);
@@ -62,11 +68,11 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
           );
           const pill = (
             <span
-              className={`absolute start-1/2 top-full -mt-4 w-max max-w-[7.5rem] -translate-x-1/2 rounded-full px-3 py-1 text-center font-display font-semibold leading-tight transition-colors duration-500 sm:max-w-none rtl:translate-x-1/2 ${
+              className={`absolute start-1/2 top-full -mt-4 w-max max-w-[7.5rem] -translate-x-1/2 overflow-hidden rounded-full px-3 py-1 text-center font-display font-semibold leading-tight transition-colors duration-500 sm:max-w-none rtl:translate-x-1/2 ${
                 isActive ? 'bg-ink px-4 py-1.5 text-sm text-white shadow-[0_10px_20px_-10px_rgb(10_28_20/0.6)] sm:text-base' : 'bg-white text-[0.7rem] text-ink ring-1 ring-line shadow-[0_6px_16px_-8px_rgb(10_28_20/0.3)] sm:text-sm'
               }`}
             >
-              {name}
+              <span className={isActive ? 'team-rise block' : 'block'}>{name}</span>
             </span>
           );
           return (
@@ -80,7 +86,16 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
             >
               {isActive ? (
                 <Link href={localize(teamPath(m.slug), lang)} className="group/item relative block rounded-full">
-                  <span aria-hidden="true" className="team-pulse absolute inset-0 rounded-full border-2 border-ink/30" />
+                  {/* A dashed halo turning one way and a fine arc with a dot orbiting the other. */}
+                  <span aria-hidden="true" className="team-appear absolute -inset-5 rounded-full max-sm:hidden">
+                    <span className="team-orbit-rev absolute inset-0 rounded-full border border-dashed border-ink/20" />
+                  </span>
+                  <span aria-hidden="true" className="team-appear absolute -inset-2.5 rounded-full">
+                    <span className="team-orbit absolute inset-0 rounded-full">
+                      <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-ink" />
+                      <span className="absolute left-[85.4%] top-[14.6%] size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink shadow-[0_0_0_3px_white]" />
+                    </span>
+                  </span>
                   {photo}
                   {pill}
                   <span className="sr-only">{UI.readMore[lang]}</span>
@@ -92,8 +107,10 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
                   tabIndex={hidden ? -1 : undefined}
                   className={`group/item relative block cursor-pointer rounded-full ${Math.abs(off) === 2 ? 'max-sm:invisible' : ''}`}
                 >
-                  {photo}
-                  {pill}
+                  <span className="team-bob block" style={{ animationDelay: `${i * -0.8}s` }}>
+                    {photo}
+                    {pill}
+                  </span>
                 </button>
               )}
             </div>
@@ -102,12 +119,22 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
       </div>
 
       {/* Role and a short note about the person in the spotlight. */}
-      <div key={current.slug} className="team-fade mx-auto mt-6 max-w-xl px-6 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{current.role[lang]}</p>
-        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-body">{current.excerpt[lang]}</p>
+      <div key={current.slug} className="mx-auto mt-6 max-w-xl px-6 text-center">
+        <p className="team-fade flex items-center justify-center gap-3 font-display text-sm font-semibold tabular-nums text-ink" dir="ltr">
+          {String(active + 1).padStart(2, '0')}
+          <span aria-hidden="true" className="h-px w-10 bg-ink/25" />
+          <span className="text-muted">{String(n).padStart(2, '0')}</span>
+        </p>
+        <p className="team-fade mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted" style={{ animationDelay: '.08s' }}>
+          {current.role[lang]}
+        </p>
+        <p className="team-fade mt-3 line-clamp-2 text-sm leading-relaxed text-body" style={{ animationDelay: '.16s' }}>
+          {current.excerpt[lang]}
+        </p>
         <Link
+          style={{ animationDelay: '.24s' }}
           href={localize(teamPath(current.slug), lang)}
-          className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 hover:underline"
+          className="team-fade group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 hover:underline"
         >
           {UI.readMore[lang]}
           <Icon name="arrow-right" className="size-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
