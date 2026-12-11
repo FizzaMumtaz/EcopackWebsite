@@ -63,7 +63,7 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
           const pill = (
             <span
               className={`absolute start-1/2 top-full -mt-4 w-max max-w-[7.5rem] -translate-x-1/2 rounded-full px-3 py-1 text-center font-display font-semibold leading-tight transition-colors duration-500 sm:max-w-none rtl:translate-x-1/2 ${
-                isActive ? 'bg-ink px-4 py-1.5 text-sm text-white shadow-[0_10px_20px_-10px_rgb(10_28_20/0.6)] sm:text-base' : 'bg-white text-[0.7rem] text-ink shadow-[0_6px_16px_-8px_rgb(10_28_20/0.3)] sm:text-sm'
+                isActive ? 'bg-ink px-4 py-1.5 text-sm text-white shadow-[0_10px_20px_-10px_rgb(10_28_20/0.6)] sm:text-base' : 'bg-white text-[0.7rem] text-ink ring-1 ring-line shadow-[0_6px_16px_-8px_rgb(10_28_20/0.3)] sm:text-sm'
               }`}
             >
               {name}

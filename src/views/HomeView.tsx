@@ -160,7 +160,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Our team (compact animated strip) ---------- */}
-      <section id="team" aria-labelledby="team-title" className="section-y overflow-hidden bg-cream">
+      <section id="team" aria-labelledby="team-title" className="section-y overflow-hidden">
         <div className="container-page">
           <SectionHeading id="team-title" title={TEAM_HEADING[lang]} eyebrow={NAV_LABELS.management[lang]} icon="people" align="center" />
         </div>
