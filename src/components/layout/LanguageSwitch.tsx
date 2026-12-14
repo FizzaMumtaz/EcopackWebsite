@@ -7,7 +7,8 @@ import { langOf, switchPath, UI } from '@/content/i18n';
 /**
  * "Choose your language" from the original top bar, as a two-option switch.
  * Every page exists in both languages, so it links straight to the same page in the other language.
- * The current hash (e.g. #contact) is kept so visitors stay on the same section.
+ * It opens that page from the top: an old #section in the address (say from the Whistle Blowing
+ * menu link) is not carried over, so switching never jumps to a section the visitor has left.
  */
 export function LanguageSwitch({ tone = 'dark', className = '' }: { tone?: 'dark' | 'light'; className?: string }) {
   const pathname = usePathname() || '/';
@@ -38,14 +39,6 @@ export function LanguageSwitch({ tone = 'dark', className = '' }: { tone?: 'dark
                 hrefLang={o.code}
                 lang={o.code}
                 aria-current={active ? 'true' : undefined}
-                onClick={(e) => {
-                  // Keep the section the visitor is reading (e.g. #contact).
-                  const hash = window.location.hash;
-                  if (hash && !active) {
-                    e.preventDefault();
-                    window.location.assign(o.href + hash);
-                  }
-                }}
                 className={`block min-w-16 rounded-full px-3 py-1 text-center text-xs font-semibold transition-colors ${
                   active ? 'text-navy-900' : idle
                 } ${o.code === 'ur' ? 'font-urdu text-sm leading-6' : ''}`}
