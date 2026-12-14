@@ -27,7 +27,8 @@ export const BOTTLES_INTRO: L = {
   ur: 'پیٹ (PET) یعنی پولی ایتھیلین ٹیرفتھیلیٹ سے بنی بوتلیں ہلکی، شفاف اور نہ ٹوٹنے والی ہوتی ہیں۔ ایکوپیک پاکستان بھر میں مشروبات، منرل واٹر، خوردنی تیل اور ادویات کے معروف برانڈز کو پیٹ بوتلیں فراہم کرتا ہے۔ ہماری پیداوار 240 ملی لیٹر سے 12 لیٹر تک کے سائز پر مشتمل ہے — جن میں 250 ملی لیٹر، 500 ملی لیٹر اور 1000 ملی لیٹر کی مقبول بوتلیں شامل ہیں — جو حطار پلانٹ سے کراچی، لاہور، اسلام آباد اور ملک بھر میں بڑی مقدار میں فراہم کی جاتی ہیں۔',
 };
 
-export type ProductSection = { id: string; title: L; body: L[]; image: StaticImageData; alt: L; sizes?: string };
+/** `focus` is a CSS object-position for photos whose subject sits off-centre. */
+export type ProductSection = { id: string; title: L; body: L[]; image: StaticImageData; alt: L; sizes?: string; focus?: string };
 
 export const BOTTLE_SECTIONS: ProductSection[] = [
   {
@@ -92,6 +93,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
     ],
     image: pharma,
     alt: { en: 'PET bottles for pharmaceutical use', ur: 'ادویات کے لیے پیٹ بوتلیں' },
+    // The bottles stand at the far right of a wide photo.
+    focus: '92% 50%',
   },
 ];
 

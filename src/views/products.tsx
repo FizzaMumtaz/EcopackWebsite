@@ -75,7 +75,7 @@ export function PetBottlesView({ lang }: { lang: Lang }) {
         {BOTTLE_SECTIONS.map((s, i) => (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="grid scroll-mt-36 items-center gap-8 md:grid-cols-2">
             <div className={`reveal-zoom group relative overflow-hidden rounded-3xl bg-surface ${i % 2 ? 'md:order-2' : ''}`}>
-              <Image src={s.image} alt={s.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 768px) 45vw, 90vw" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <Image src={s.image} alt={s.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 768px) 45vw, 90vw" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" style={s.focus ? { objectPosition: s.focus } : undefined} />
               {s.sizes ? (
                 <span className="absolute bottom-4 start-4 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-bold text-brand-700 shadow backdrop-blur" dir="ltr">
                   {s.sizes}
