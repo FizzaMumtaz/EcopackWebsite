@@ -119,13 +119,8 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
       </div>
 
       {/* Role and a short note about the person in the spotlight. */}
-      <div key={current.slug} className="mx-auto mt-6 max-w-xl px-6 text-center">
-        <p className="team-fade flex items-center justify-center gap-3 font-display text-sm font-semibold tabular-nums text-ink" dir="ltr">
-          {String(active + 1).padStart(2, '0')}
-          <span aria-hidden="true" className="h-px w-10 bg-ink/25" />
-          <span className="text-muted">{String(n).padStart(2, '0')}</span>
-        </p>
-        <p className="team-fade mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted" style={{ animationDelay: '.08s' }}>
+      <div key={current.slug} className="mx-auto mt-2 max-w-xl px-6 text-center">
+        <p className="team-fade font-display text-sm font-bold uppercase tracking-[0.14em] text-ink sm:text-base">
           {current.role[lang]}
         </p>
         <p className="team-fade mt-3 line-clamp-2 text-sm leading-relaxed text-body" style={{ animationDelay: '.16s' }}>
@@ -139,6 +134,11 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
           {UI.readMore[lang]}
           <Icon name="arrow-right" className="size-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
         </Link>
+        <p className="team-fade mt-6 flex items-center justify-center gap-3 font-display text-sm font-semibold tabular-nums text-ink" dir="ltr" style={{ animationDelay: '.32s' }}>
+          {String(active + 1).padStart(2, '0')}
+          <span aria-hidden="true" className="h-px w-10 bg-ink/25" />
+          <span className="text-muted">{String(n).padStart(2, '0')}</span>
+        </p>
       </div>
 
       {/* Invisible timer: when its CSS animation ends the next person comes in. Keyboard focus pauses
