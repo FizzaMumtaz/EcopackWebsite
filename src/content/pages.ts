@@ -92,8 +92,9 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
       },
     ],
     image: pharma,
-    // Stock photo (Unsplash License, free for commercial use): unsplash.com/photos/78MSOwXof1M
-    alt: { en: 'Amber pharmaceutical bottle with a blank label', ur: 'خالی لیبل والی ادویات کی امبر بوتل' },
+    // Stock photo (Unsplash License, free for commercial use), cropped clear of brand marks and toned to
+    // match the other product photos: unsplash.com/photos/HTttz00wkzU
+    alt: { en: 'Amber plastic pharmaceutical bottles', ur: 'ادویات کی امبر پلاسٹک بوتلیں' },
   },
 ];
 
