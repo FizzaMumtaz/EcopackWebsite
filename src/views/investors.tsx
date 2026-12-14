@@ -4,6 +4,7 @@ import financialBanner from '@/assets/ecopack/banners/financial.jpg';
 import qualityBanner from '@/assets/ecopack/banners/quality.jpg';
 import { Icon, type IconName } from '@/components/Icon';
 import { DocList } from '@/components/inner/DocList';
+import { FinancialReports } from '@/components/inner/FinancialReports';
 import { Gallery } from '@/components/inner/Gallery';
 import { InnerPage } from '@/components/inner/InnerPage';
 import { Tabs } from '@/components/inner/Tabs';
@@ -309,7 +310,6 @@ export function InvestorView({ lang }: { lang: Lang }) {
 
 export function FinancialReportsView({ lang }: { lang: Lang }) {
   const path = ROUTES.financialReports;
-  const [latest, ...older] = FINANCIAL_REPORTS;
   return (
     <InnerPage
       lang={lang}
@@ -324,50 +324,7 @@ export function FinancialReportsView({ lang }: { lang: Lang }) {
       sidebar="financial"
       schemaType="CollectionPage"
     >
-      <nav aria-label={lang === 'ur' ? 'سال منتخب کریں' : 'Jump to year'} className="reveal">
-        <ul className="flex flex-wrap gap-1.5">
-          {FINANCIAL_REPORTS.map((y) => (
-            <li key={y.year}>
-              <a href={`#fy-${y.year}`} className="inline-block rounded-lg border border-line bg-white px-2.5 py-1 font-display text-sm font-semibold text-body transition hover:border-brand-400 hover:bg-brand-500 hover:text-white" dir="ltr">
-                {y.year}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {latest ? (
-        <section id={`fy-${latest.year}`} aria-labelledby={`fy-${latest.year}-title`} className="reveal mt-8 scroll-mt-36 overflow-hidden rounded-3xl bg-navy-900 p-7 text-white md:p-8">
-          <p className="text-sm font-semibold uppercase tracking-wider text-lime-400">{lang === 'ur' ? 'تازہ ترین' : 'Latest'}</p>
-          <h2 id={`fy-${latest.year}-title`} className="mt-1 font-display text-4xl font-bold text-white" dir="ltr">
-            {latest.year}
-          </h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-            {latest.docs.map((d) => (
-              <li key={d.href}>
-                <a href={d.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-2xl bg-white/10 p-4 transition hover:bg-lime-400 hover:text-navy-900">
-                  <Icon name="download" className="size-5 shrink-0 text-lime-400 group-hover:text-navy-900" />
-                  <span className="font-semibold">{d.title[lang]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <div className="mt-8 grid gap-6 xl:grid-cols-2">
-        {older.map((y) => (
-          <section key={y.year} id={`fy-${y.year}`} aria-labelledby={`fy-${y.year}-title`} className="reveal scroll-mt-36">
-            <h2 id={`fy-${y.year}-title`} className="flex items-center gap-3 font-display text-2xl font-bold text-ink" dir="ltr">
-              <span className="h-6 w-1.5 rounded-full bg-gradient-to-b from-brand-500 to-lime-400" aria-hidden="true" />
-              {y.year}
-            </h2>
-            <div className="mt-3">
-              <DocList lang={lang} items={y.docs} />
-            </div>
-          </section>
-        ))}
-      </div>
+      <FinancialReports years={FINANCIAL_REPORTS} lang={lang} />
     </InnerPage>
   );
 }

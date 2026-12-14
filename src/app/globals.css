@@ -514,6 +514,24 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 @keyframes nav-nudge { 50% { transform: translateX(4px); } }
 @keyframes nav-nudge-rtl { 50% { transform: translateX(-4px); } }
 
+/* Financial reports: the dark panel rises in, totals count up, the rule keeps flowing,
+   the download arrows nudge; archive cards cascade in whenever the filter changes. */
+@property --num { syntax: '<integer>'; inherits: false; initial-value: 0; }
+.fin-num { counter-reset: n var(--num); }
+.fin-num::after { content: counter(n); }
+.fin-rule { animation: csr-shimmer 3s linear infinite; }
+.fin-nudge { animation: fin-nudge 1.8s ease-in-out infinite; }
+.fin-watermark { animation: fin-drift 12s ease-in-out infinite; }
+.fin[data-armed] .fin-rise { animation: office-in .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.fin[data-armed] .fin-pop { animation: csr-pop .8s cubic-bezier(.34, 1.4, .64, 1) calc(var(--d, 0s) + .35s) both; }
+.fin[data-armed] .fin-num { animation: fin-count 1.8s cubic-bezier(.2, 0, 0, 1) var(--d, 0s) both; }
+.fin[data-armed]:not([data-inview]) :is(.fin-rise, .fin-pop, .fin-num) { animation-play-state: paused; }
+.fin-card-in { animation: fin-card-in .6s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 80ms) both; }
+@keyframes fin-count { from { --num: 0; } }
+@keyframes fin-nudge { 0%, 60%, 100% { translate: 0 0; } 75% { translate: 0 3px; } 88% { translate: 0 -1px; } }
+@keyframes fin-drift { 0%, 100% { translate: 0 0; } 50% { translate: -3% 0; } }
+@keyframes fin-card-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+
 /* Rotating gradient ring behind team photos. */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .ring-spin { animation: spin-slow 6s linear infinite; }
@@ -556,7 +574,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
   .marquee-track, .ring-spin, .badge-item, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
-  .nav-drop ul::before, .nav-drop-item, .nav-arrow { animation: none !important; }
+  .nav-drop ul::before, .nav-drop-item, .nav-arrow, .fin-rise, .fin-pop, .fin-num, .fin-card-in, .fin-rule, .fin-nudge, .fin-watermark { animation: none !important; }
   .banner-fade > * { animation: none; opacity: 0; }
   .banner-fade > :nth-child(1) { opacity: 1; }
 }

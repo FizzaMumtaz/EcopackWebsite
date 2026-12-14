@@ -134,11 +134,6 @@ export function TeamStrip({ team, lang }: { team: TeamMember[]; lang: Lang }) {
           {UI.readMore[lang]}
           <Icon name="arrow-right" className="size-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
         </Link>
-        <p className="team-fade mt-6 flex items-center justify-center gap-3 font-display text-sm font-semibold tabular-nums text-ink" dir="ltr" style={{ animationDelay: '.32s' }}>
-          {String(active + 1).padStart(2, '0')}
-          <span aria-hidden="true" className="h-px w-10 bg-ink/25" />
-          <span className="text-muted">{String(n).padStart(2, '0')}</span>
-        </p>
       </div>
 
       {/* Invisible timer: when its CSS animation ends the next person comes in. Keyboard focus pauses
