@@ -92,9 +92,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
       },
     ],
     image: pharma,
-    alt: { en: 'PET bottles for pharmaceutical use', ur: 'ادویات کے لیے پیٹ بوتلیں' },
-    // The bottles stand at the far right of a wide photo.
-    focus: '92% 50%',
+    // Stock photo (Unsplash License, free for commercial use): unsplash.com/photos/78MSOwXof1M
+    alt: { en: 'Amber pharmaceutical bottle with a blank label', ur: 'خالی لیبل والی ادویات کی امبر بوتل' },
   },
 ];
 
