@@ -96,14 +96,6 @@ export function HeroSlider({ slides, lang, title, primary, secondary }: HeroSlid
               {secondary.label}
             </ButtonLink>
           </div>
-
-          <p className="mt-10 flex items-center gap-3 font-display text-sm font-semibold tabular-nums text-ink" dir="ltr" aria-hidden="true">
-            {String(index + 1).padStart(2, '0')}
-            <span className="relative h-px w-16 overflow-hidden bg-ink/15">
-              <span key={`${index}-${playing}`} className={`absolute inset-0 origin-left bg-ink ${playing ? 'hero-timer' : ''}`} />
-            </span>
-            <span className="text-muted">{String(count).padStart(2, '0')}</span>
-          </p>
         </div>
 
         {/* Framed photo panel: the slides cross-fade with a slow, gentle zoom. */}
