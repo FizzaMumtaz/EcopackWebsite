@@ -9,6 +9,7 @@ type NavLinkProps = {
   className?: string;
   children: React.ReactNode;
   'aria-current'?: 'page' | undefined;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 };
 
 const isDocument = (href: string) => /\.(pdf|xlsx?|docx?)(\?|#|$)/i.test(href) || href.includes('drive.google.com');
@@ -19,7 +20,7 @@ const isDocument = (href: string) => /\.(pdf|xlsx?|docx?)(\?|#|$)/i.test(href) |
  * - documents and other sites open in a new tab, with a screen-reader note;
  * - routes not built yet degrade to plain text (data-pending) so a 404 link can never ship.
  */
-export function NavLink({ href, lang = 'en', className, children, ...rest }: NavLinkProps) {
+export function NavLink({ href, lang = 'en', className, children, onClick, ...rest }: NavLinkProps) {
   if (!isBuilt(href)) {
     return (
       <span className={className} data-pending="">
@@ -30,14 +31,14 @@ export function NavLink({ href, lang = 'en', className, children, ...rest }: Nav
   if (isExternal(href)) {
     const newTab = !href.startsWith('mailto:') && !href.startsWith('tel:') && (isDocument(href) || href.startsWith('http'));
     return (
-      <a href={href} className={className} {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <a href={href} className={className} onClick={onClick} {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {children}
         {newTab ? <span className="sr-only"> {UI.opensNewTab[lang]}</span> : null}
       </a>
     );
   }
   return (
-    <Link href={localize(href, lang)} className={className} aria-current={rest['aria-current']}>
+    <Link href={localize(href, lang)} className={className} aria-current={rest['aria-current']} onClick={onClick}>
       {children}
     </Link>
   );

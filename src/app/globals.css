@@ -486,6 +486,9 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .badges[data-armed] .badge-item { animation: office-in .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both, csr-float 4s ease-in-out calc(var(--d, 0s) * 6 + 1s) infinite; }
 .badges[data-armed]:not([data-inview]) .badge-item { animation-play-state: paused; }
 
+/* A dropdown whose link was just clicked closes, even while hovered or focused. */
+.group[data-closed] > .nav-drop { visibility: hidden !important; opacity: 0 !important; translate: 0 .75rem !important; }
+
 /* Header dropdowns: a lime bar sweeps across the top as the panel opens, the links
    cascade in one after another, and the hovered link's arrow keeps nudging forward.
    The animations are only applied while the menu is open, so they replay each time. */

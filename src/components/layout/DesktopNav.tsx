@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { NavLink } from '@/components/ui/NavLink';
 import { basePath, UI, type Lang } from '@/content/i18n';
@@ -21,6 +22,8 @@ const underline =
 /** Main menu (xl and up). Parents open on hover or keyboard focus; the current section is underlined. */
 export function DesktopNav({ items, lang }: { items: NavItem[]; lang: Lang }) {
   const current = basePath(usePathname() || '/');
+  // The menu whose link was just clicked stays shut until the pointer leaves it.
+  const [closed, setClosed] = useState<string | null>(null);
   return (
     <nav aria-label={UI.mainNav[lang]} className="hidden xl:block">
       <ul className={`flex items-center font-medium text-ink ${lang === 'ur' ? 'gap-0.5 text-[0.95rem]' : 'text-[0.875rem]'}`}>
@@ -28,7 +31,12 @@ export function DesktopNav({ items, lang }: { items: NavItem[]; lang: Lang }) {
           const active = isActive(item, current);
           const alignEnd = index >= items.length - 2;
           return (
-            <li key={item.label.en} className="group relative">
+            <li
+              key={item.label.en}
+              className="group relative"
+              data-closed={closed === item.label.en || undefined}
+              onMouseLeave={() => setClosed((c) => (c === item.label.en ? null : c))}
+            >
               {item.children ? (
                 <button
                   type="button"
@@ -53,6 +61,10 @@ export function DesktopNav({ items, lang }: { items: NavItem[]; lang: Lang }) {
                           href={child.href}
                           lang={lang}
                           aria-current={!child.href.includes('#') && pathOf(child.href) === current ? 'page' : undefined}
+                          onClick={(e) => {
+                            e.currentTarget.blur();
+                            setClosed(item.label.en);
+                          }}
                           className="nav-drop-link group/item relative flex items-center gap-2 overflow-hidden rounded-xl px-3 py-2.5 text-body transition-colors duration-300 hover:text-brand-700 aria-[current=page]:font-semibold aria-[current=page]:text-brand-700"
                         >
                           <span
