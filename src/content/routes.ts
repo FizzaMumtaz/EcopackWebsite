@@ -1,7 +1,7 @@
 /**
  * Every internal path in one place (English paths; Urdu pages live under /ur — see i18n.localize).
  * Inner pages mirror the original ecopack.com.pk pages. Old WordPress URLs are 301-redirected to
- * these in next.config.ts.
+ * these in next.config.mjs.
  */
 export const ROUTES = {
   home: '/',

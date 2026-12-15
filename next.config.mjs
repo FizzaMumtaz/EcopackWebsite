@@ -1,7 +1,7 @@
-import type { NextConfig } from 'next';
-import { securityHeaders } from './src/lib/security/headers';
+import { securityHeaders } from './src/lib/security/headers.mjs';
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   // Don't advertise the framework (X-Powered-By).
   poweredByHeader: false,
   reactStrictMode: true,
@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
 
   // 301 map for the old WordPress / static URLs of ecopack.com.pk, so links and rankings carry over.
   async redirects() {
-    const map: [string, string][] = [
+    /** @type {[string, string][]} */
+    const map = [
       ['/about_us/company_profile', '/corporate/company-profile'],
       ['/about_us/vision-mission-statement', '/corporate/vision-mission'],
       ['/about_us/governence', '/corporate/governance'],

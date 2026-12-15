@@ -8,7 +8,7 @@ import { TEAM_SLUGS } from '@/content/routes';
 import { FOOTER_NAV, NAVIGATION, SITE } from '@/content/site';
 import { publicSitemap } from '@/lib/discovery/routes';
 import { formLang, localizeMessage } from '@/lib/forms/contactForms';
-import nextConfig from '../../next.config';
+import nextConfig from '../../next.config.mjs';
 
 /** Every string anywhere in a value (deep). */
 function strings(value: unknown): string[] {
