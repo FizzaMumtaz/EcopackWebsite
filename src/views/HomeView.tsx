@@ -3,6 +3,8 @@ import Link from 'next/link';
 import bottleIcon from '@/assets/ecopack/icons/bottle-icon.png';
 import donationIcon from '@/assets/ecopack/icons/donation.png';
 import prizeIcon from '@/assets/ecopack/icons/prize.png';
+import handGiving from '@/assets/ecopack/csr/hand-giving.png';
+import handReceiving from '@/assets/ecopack/csr/hand-receiving.png';
 import strategyIcon from '@/assets/ecopack/icons/strategy.png';
 import tubeIcon from '@/assets/ecopack/icons/tube-icon.png';
 import aboutBg from '@/assets/ecopack/theme/about-bg.jpg';
@@ -251,6 +253,22 @@ export function HomeView({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
+            {/* Giving and receiving hands, cut out of the original site's CSR banner. Mirrored in Urdu. */}
+            <div aria-hidden="true" className="relative mt-10 aspect-[880/488] w-full max-w-[34rem] rtl:-scale-x-100">
+              <span className="csr-hand-glow absolute left-[53%] top-[50%] size-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-300/40 blur-2xl" />
+              <Image
+                src={handGiving}
+                alt=""
+                sizes="(min-width: 1024px) 16rem, 45vw"
+                className="csr-hand-give absolute left-[53.4%] top-0 h-auto w-[46.6%]"
+              />
+              <Image
+                src={handReceiving}
+                alt=""
+                sizes="(min-width: 1024px) 18rem, 52vw"
+                className="csr-hand-take absolute left-0 top-[51.2%] h-auto w-[53.4%]"
+              />
+            </div>
           </div>
 
           <ol className="relative space-y-6">
