@@ -4,6 +4,7 @@ const PATHS = {
   'chevron-down': <path d="m6 9 6 6 6-6" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  home: <path d="M3.5 11 12 4l8.5 7M6 9.5V19a1 1 0 0 0 1 1h3.5v-5.5h3V20H17a1 1 0 0 0 1-1V9.5" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   phone: <path d="M6.6 3h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6 6l1.4-2 4.2 1.4v2.6A2.4 2.4 0 0 1 17.8 21 15.8 15.8 0 0 1 3 6.2 2.4 2.4 0 0 1 5.4 3.8" />,
   mail: (
