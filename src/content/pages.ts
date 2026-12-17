@@ -36,8 +36,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
     title: { en: 'Carbonated Soft Drink Bottles', ur: 'کاربونیٹڈ سافٹ ڈرنک بوتلیں' },
     body: [
       {
-        en: 'EcoPack has a complete range of bottles and Preforms from 250 ml to 2.25 L and meets the major share of the outsourced bottles supply to the carbonated soft drink industry.',
-        ur: 'ایکوپیک کے پاس 250 ملی لیٹر سے 2.25 لیٹر تک بوتلوں اور پریفارمز کی مکمل رینج ہے، اور کاربونیٹڈ سافٹ ڈرنک کی صنعت کو بیرونی ذرائع سے فراہم کی جانے والی بوتلوں کا بڑا حصہ ایکوپیک فراہم کرتا ہے۔',
+        en: 'We have a complete range of bottles and Preforms from 250 ml to 2.25 L, and meet the major share of the outsourced bottle supply to the carbonated soft drink industry.',
+        ur: 'ہمارے پاس 250 ملی لیٹر سے 2.25 لیٹر تک بوتلوں اور پریفارمز کی مکمل رینج ہے، اور کاربونیٹڈ سافٹ ڈرنک کی صنعت کو بیرونی ذرائع سے فراہم کی جانے والی بوتلوں کا بڑا حصہ ہم فراہم کرتے ہیں۔',
       },
     ],
     image: csd,
@@ -49,8 +49,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
     title: { en: 'Syrup, Squashes and Other Bottles', ur: 'سیرپ، اسکواشز اور دیگر بوتلیں' },
     body: [
       {
-        en: 'EcoPack offers a wide range of bottles and Preforms from 240 ml to 2.0 L for Red Syrup, squashes, vinegar & various other products.',
-        ur: 'ایکوپیک ریڈ سیرپ، اسکواشز، سرکہ اور دیگر مصنوعات کے لیے 240 ملی لیٹر سے 2.0 لیٹر تک بوتلوں اور پریفارمز کی وسیع رینج پیش کرتا ہے۔',
+        en: 'We offer a wide range of bottles and Preforms from 240 ml to 2.0 L for Red Syrup, squashes, vinegar & various other products.',
+        ur: 'ریڈ سیرپ، اسکواشز، سرکہ اور دیگر مصنوعات کے لیے ہم 240 ملی لیٹر سے 2.0 لیٹر تک بوتلوں اور پریفارمز کی وسیع رینج پیش کرتے ہیں۔',
       },
     ],
     image: syrup,
@@ -62,8 +62,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
     title: { en: 'Mineral Water Bottles', ur: 'منرل واٹر بوتلیں' },
     body: [
       {
-        en: 'EcoPack supplies light weight PET water bottles to reputed mineral water companies like Murree Sparkles, Qarshi, Springley and many others. The size of bottles ranges from 0.5 L to 12 L.',
-        ur: 'ایکوپیک مری اسپارکلز، قرشی، اسپرنگلی اور دیگر کئی معروف کمپنیوں کو ہلکی پھلکی منرل واٹر بوتلیں فراہم کرتا ہے۔ بوتلوں کا سائز 0.5 لیٹر سے 12 لیٹر تک ہے۔',
+        en: 'Our light weight PET water bottles are supplied to reputed mineral water companies like Murree Sparkles, Qarshi, Springley and many others. The size of bottles ranges from 0.5 L to 12 L.',
+        ur: 'مری اسپارکلز، قرشی، اسپرنگلی اور دیگر کئی معروف کمپنیوں کو ہم ہلکی پھلکی منرل واٹر بوتلیں فراہم کرتے ہیں۔ بوتلوں کا سائز 0.5 لیٹر سے 12 لیٹر تک ہے۔',
       },
     ],
     image: water,
@@ -75,8 +75,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
     title: { en: 'Large PET Bottles', ur: 'بڑی پیٹ بوتلیں' },
     body: [
       {
-        en: 'EcoPack has invested in state of the art plant to manufacture high quality large pack bottles to meet the requirement of customers for Edible Oil, drinking water, syrups, Juices and other food & sanitizing / cleaning liquid. We supply these bottles to various renowned brands of Pakistan.',
-        ur: 'ایکوپیک نے خوردنی تیل، پینے کے پانی، سیرپ، جوس اور دیگر غذائی اور صفائی کے مائعات کے لیے اعلیٰ معیار کی بڑی بوتلیں بنانے کے لیے جدید پلانٹ میں سرمایہ کاری کی ہے۔ ہم یہ بوتلیں پاکستان کے مختلف معروف برانڈز کو فراہم کرتے ہیں۔',
+        en: 'The company has invested in a state of the art plant to manufacture high quality large pack bottles to meet the requirement of customers for Edible Oil, drinking water, syrups, Juices and other food & sanitizing / cleaning liquid. We supply these bottles to various renowned brands of Pakistan.',
+        ur: 'خوردنی تیل، پینے کے پانی، سیرپ، جوس اور دیگر غذائی اور صفائی کے مائعات کے لیے اعلیٰ معیار کی بڑی بوتلیں بنانے کے لیے ہم نے جدید پلانٹ میں سرمایہ کاری کی ہے۔ ہم یہ بوتلیں پاکستان کے مختلف معروف برانڈز کو فراہم کرتے ہیں۔',
       },
     ],
     image: large,
@@ -87,8 +87,8 @@ export const BOTTLE_SECTIONS: ProductSection[] = [
     title: { en: 'Pharma Bottles', ur: 'فارما بوتلیں' },
     body: [
       {
-        en: 'EcoPack also supplies bottles for various pharmaceutical applications tailored to meet the specific needs of our customers.',
-        ur: 'ایکوپیک ادویات کی مختلف ضروریات کے لیے بھی بوتلیں فراہم کرتا ہے، جو ہمارے کسٹمرز کی مخصوص ضروریات کے مطابق تیار کی جاتی ہیں۔',
+        en: 'We also supply bottles for various pharmaceutical applications, tailored to meet the specific needs of our customers.',
+        ur: 'ادویات کی مختلف ضروریات کے لیے بھی ہم بوتلیں فراہم کرتے ہیں، جو ہمارے کسٹمرز کی مخصوص ضروریات کے مطابق تیار کی جاتی ہیں۔',
       },
     ],
     image: pharma,
@@ -107,8 +107,8 @@ export const PREFORMS_COPY = {
     ur: 'ایکوپیک سی ایس ڈی، وارم فِل جوس، منرل واٹر، فارما، سیرپ، اسکواشز، خوردنی تیل اور دیگر استعمالات کے لیے پریفارمز کی مکمل رینج فراہم کرتا ہے، جن کی تفصیل نیچے دی گئی ہے۔',
   },
   lead: {
-    en: 'As one of the leading PET bottle preform manufacturers in Pakistan, EcoPack produces preforms on high-speed Husky systems — the first stage of the two-stage PET bottle manufacturing process, where each preform is later blown into a finished bottle.',
-    ur: 'پاکستان میں پیٹ بوتل پریفارمز بنانے والے نمایاں اداروں میں سے ایک کے طور پر ایکوپیک تیز رفتار ہسکی سسٹمز پر پریفارمز تیار کرتا ہے۔ یہ بوتل سازی کے دو مرحلہ جاتی عمل کا پہلا مرحلہ ہے، جس کے بعد ہر پریفارم کو بلو کر کے مکمل بوتل بنایا جاتا ہے۔',
+    en: 'As one of the leading PET bottle preform manufacturers in Pakistan, we produce preforms on high-speed Husky systems — the first stage of the two-stage PET bottle manufacturing process, where each preform is later blown into a finished bottle.',
+    ur: 'پاکستان میں پیٹ بوتل پریفارمز بنانے والے نمایاں اداروں میں سے ایک کے طور پر ہم تیز رفتار ہسکی سسٹمز پر پریفارمز تیار کرتے ہیں۔ یہ بوتل سازی کے دو مرحلہ جاتی عمل کا پہلا مرحلہ ہے، جس کے بعد ہر پریفارم کو بلو کر کے مکمل بوتل بنایا جاتا ہے۔',
   },
   weight: { en: 'Preform Weight', ur: 'پریفارم کا وزن' },
   neck: { en: 'Neck Size', ur: 'گردن کا سائز' },

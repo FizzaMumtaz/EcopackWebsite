@@ -61,40 +61,40 @@ export const SLIDES: Slide[] = [
     image: bottles2,
     alt: { en: 'PET bottles produced by EcoPack', ur: 'ایکوپیک کی تیار کردہ پیٹ بوتلیں' },
     text: {
-      en: 'EcoPack is consistently serving the customers since 1993 with modular increase in capacity aligning with the rapid growth of the market and establishing its position as one of the market leaders in the Industry',
-      ur: 'ایکوپیک 1993 سے مسلسل اپنے کسٹمرز کی خدمت کر رہا ہے۔ بڑھتی ہوئی مارکیٹ کے ساتھ اپنی پیداواری صلاحیت بڑھاتے ہوئے ایکوپیک نے صنعت میں ایک نمایاں مقام بنایا ہے۔',
+      en: 'Since 1993, we have consistently served our customers, increasing capacity in step with the rapid growth of the market and establishing our position as one of the market leaders in the Industry',
+      ur: '1993 سے ہم مسلسل اپنے کسٹمرز کی خدمت کر رہے ہیں۔ بڑھتی ہوئی مارکیٹ کے ساتھ اپنی پیداواری صلاحیت بڑھاتے ہوئے ہم نے صنعت میں ایک نمایاں مقام بنایا ہے۔',
     },
   },
   {
     image: factory2,
     alt: { en: 'EcoPack factory building and gardens at Hattar Industrial Estate', ur: 'حطار انڈسٹریل اسٹیٹ میں ایکوپیک کی فیکٹری' },
     text: {
-      en: 'EcoPack is strategically located in Hattar Industrial Estate, Khyber Pakhtunkhwa with offices in Islamabad, Lahore and Karachi effectively covering the whole of Pakistan market',
-      ur: 'جغرافیائی اعتبار سے ایکوپیک حطار انڈسٹریل اسٹیٹ، خیبر پختونخوا میں واقع ہے۔ دیگر دفاتر اسلام آباد، لاہور اور کراچی میں ہیں جہاں سے پورے پاکستان تک رسائی ممکن ہوتی ہے۔',
+      en: 'Our plant is strategically located in Hattar Industrial Estate, Khyber Pakhtunkhwa, with offices in Islamabad, Lahore and Karachi effectively covering the whole Pakistan market',
+      ur: 'جغرافیائی اعتبار سے ہمارا پلانٹ حطار انڈسٹریل اسٹیٹ، خیبر پختونخوا میں واقع ہے۔ دیگر دفاتر اسلام آباد، لاہور اور کراچی میں ہیں جہاں سے پورے پاکستان تک رسائی ممکن ہوتی ہے۔',
     },
   },
   {
     image: preforms6,
     alt: { en: 'PET preforms on the production line', ur: 'پروڈکشن لائن پر پیٹ پریفارمز' },
     text: {
-      en: 'EcoPack has the state of the art high speed European and Canadian Machinery for Preforms and Bottles manufacturing producing high quality products',
-      ur: 'ایکوپیک کے پاس یورپ اور کینیڈا کی جدید تیز رفتار مشینری ہے جس پر اعلیٰ معیار کی PET Preforms اور PET Bottles تیار ہوتی ہیں۔',
+      en: 'The company operates state of the art high speed European and Canadian Machinery for Preforms and Bottles manufacturing, producing high quality products',
+      ur: 'ہمارے پاس یورپ اور کینیڈا کی جدید تیز رفتار مشینری ہے جس پر اعلیٰ معیار کی PET Preforms اور PET Bottles تیار ہوتی ہیں۔',
     },
   },
   {
     image: teamPhoto,
     alt: { en: 'The EcoPack team at the Hattar plant', ur: 'حطار پلانٹ میں ایکوپیک کی ٹیم' },
     text: {
-      en: 'EcoPack firmly believes that “You can have the best strategy and the best building in the world, but if you don’t have the hearts and minds of the people who work with you, none of it comes to life” (Renee West — Motivational Speaker).',
-      ur: 'ایکوپیک اس فلسفے پر یقین رکھتا ہے کہ بہترین حکمتِ عملی اور بہترین عمارت کے باوجود کوئی سنگِ میل اس وقت تک عبور نہیں ہو سکتا جب تک ساتھ کام کرنے والوں کے دل اور ذہن ساتھ نہ ہوں۔',
+      en: 'We firmly believe that “You can have the best strategy and the best building in the world, but if you don’t have the hearts and minds of the people who work with you, none of it comes to life” (Renee West — Motivational Speaker).',
+      ur: 'ہم اس فلسفے پر یقین رکھتے ہیں کہ بہترین حکمتِ عملی اور بہترین عمارت کے باوجود کوئی سنگِ میل اس وقت تک عبور نہیں ہو سکتا جب تک ساتھ کام کرنے والوں کے دل اور ذہن ساتھ نہ ہوں۔',
     },
   },
   {
     image: slider5,
     alt: { en: 'EcoPack PET products', ur: 'ایکوپیک کی پیٹ مصنوعات' },
     text: {
-      en: 'EcoPack is known for its quality standards and has obtained ISO certifications and approvals from the Multinational companies to supply PET Preforms to many countries across the globe',
-      ur: 'ایکوپیک اپنے معیار کے لیے جانا جاتا ہے۔ ایکوپیک کے پاس دنیا بھر میں PET Preforms فراہم کرنے کے لیے ISO سرٹیفیکیشن اور بین الاقوامی کمپنیوں کی منظوریاں ہیں۔',
+      en: 'Known for our quality standards, we have obtained ISO certifications and approvals from the Multinational companies to supply PET Preforms to many countries across the globe',
+      ur: 'ہم اپنے معیار کے لیے جانے جاتے ہیں۔ ہمارے پاس دنیا بھر میں PET Preforms فراہم کرنے کے لیے ISO سرٹیفیکیشن اور بین الاقوامی کمپنیوں کی منظوریاں ہیں۔',
     },
   },
 ];
@@ -106,7 +106,7 @@ export const ABOUT = {
   title: { en: 'Company Profile', ur: 'کمپنی پروفائل' },
   summary: {
     en: 'EcoPack Limited is one of the leading PET bottle manufacturers in Pakistan, producing high quality PET bottles and preforms. It is the premier vendor for beverage and edible oil packaging for internationally renowned companies such as Coca Cola and Pepsi Cola as well as leading national companies like Qarshi Industries, Murree Brewery, Gourmet Cola and Punjab Oil Mills amongst numerous others.',
-    ur: 'ایکوپیک لمیٹڈ اعلیٰ معیار کی PET بوتلیں اور پریفارمز بنانے والا ایک معروف پاکستانی ادارہ ہے۔ ایکوپیک دنیا کے نامور مشروبات ساز اداروں جن میں کوکا کولا اور پیپسی کولا شامل ہیں، اور نامور قومی اداروں جیسے قرشی انڈسٹریز، مری بریوری، گورمے کولا اور پنجاب آئل ملز کو اپنی اعلیٰ معیاری مصنوعات فراہم کرتا ہے۔',
+    ur: 'ایکوپیک لمیٹڈ اعلیٰ معیار کی PET بوتلیں اور پریفارمز بنانے والا ایک معروف پاکستانی ادارہ ہے۔ یہ ادارہ دنیا کے نامور مشروبات ساز اداروں جن میں کوکا کولا اور پیپسی کولا شامل ہیں، اور نامور قومی اداروں جیسے قرشی انڈسٹریز، مری بریوری، گورمے کولا اور پنجاب آئل ملز کو اپنی اعلیٰ معیاری مصنوعات فراہم کرتا ہے۔',
   },
 } satisfies Record<string, L>;
 
@@ -127,8 +127,8 @@ export const PRODUCTS = [
     key: 'bottles',
     title: { en: 'PET Bottles', ur: 'PET Bottles' },
     body: {
-      en: 'EcoPack has a complete range of PET plastic bottles and preforms, from 240 ml to 12 L bottles.',
-      ur: 'ایکوپیک کے پاس 240ml سے 12L تک بوتلیں بنانے کی مکمل رینج ہے۔',
+      en: 'We have a complete range of PET plastic bottles and preforms, from 240 ml to 12 L bottles.',
+      ur: 'ہمارے پاس 240ml سے 12L تک بوتلیں بنانے کی مکمل رینج ہے۔',
     },
     href: ROUTES.petBottles,
     image: bottles2,
@@ -137,8 +137,8 @@ export const PRODUCTS = [
     key: 'preforms',
     title: { en: 'PET Preforms', ur: 'PET Preforms' },
     body: {
-      en: 'EcoPack offers a wide range of PET bottle preforms for CSD, warm fill juices, water, Pharma, syrup, squashes, edible oil and various other applications.',
-      ur: 'ایکوپیک کے پاس سی ایس ڈی، وارم فِل جوس، پانی، فارما، سیرپ، اسکواشز اور خوردنی تیل کی بوتلوں کے لیے PET Preforms کی وسیع رینج ہے۔',
+      en: 'We offer a wide range of PET bottle preforms for CSD, warm fill juices, water, Pharma, syrup, squashes, edible oil and various other applications.',
+      ur: 'سی ایس ڈی، وارم فِل جوس، پانی، فارما، سیرپ، اسکواشز اور خوردنی تیل کی بوتلوں کے لیے ہمارے پاس PET Preforms کی وسیع رینج ہے۔',
     },
     href: ROUTES.petPreforms,
     image: preforms6,
