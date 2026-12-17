@@ -94,7 +94,8 @@ export function InnerPage({ lang, path, title, description, banner, trail, sideb
           }),
           breadcrumbNode(
             localize(path, lang),
-            crumbs.map((c) => ({ name: c.name[lang], path: localize(c.path, lang) })),
+            // Category labels without a page of their own are not schema list items (each item needs a URL).
+            crumbs.flatMap((c) => (c.path ? [{ name: c.name[lang], path: localize(c.path, lang) }] : [])),
           ),
         )}
       />

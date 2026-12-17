@@ -16,7 +16,7 @@ export function QualityView({ lang }: { lang: Lang }) {
       description={META.quality.description}
       banner={qualityBanner}
       trail={[
-        { name: N.awards, path },
+        { name: N.awards },
         { name: N.quality, path },
       ]}
       sidebar="awards"
@@ -39,7 +39,7 @@ export function MembershipsView({ lang }: { lang: Lang }) {
       description={META.memberships.description}
       banner={qualityBanner}
       trail={[
-        { name: N.awards, path: ROUTES.qualityAssurance },
+        { name: N.awards },
         { name: N.memberships, path },
       ]}
       sidebar="awards"

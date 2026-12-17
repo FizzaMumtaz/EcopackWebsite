@@ -318,7 +318,7 @@ export function FinancialReportsView({ lang }: { lang: Lang }) {
       description={META.financialReports.description}
       banner={financialBanner}
       trail={[
-        { name: N.financials, path },
+        { name: N.financials },
         { name: N.reports, path },
       ]}
       sidebar="financial"
@@ -341,7 +341,7 @@ export function CreditRatingView({ lang }: { lang: Lang }) {
       description={META.credit.description}
       banner={qualityBanner}
       trail={[
-        { name: N.awards, path: ROUTES.qualityAssurance },
+        { name: N.awards },
         { name: N.credit, path },
       ]}
       sidebar="awards"

@@ -2,7 +2,8 @@ import { Icon } from '@/components/Icon';
 import { UI, type L, type Lang } from '@/content/i18n';
 import { NavLink } from './NavLink';
 
-export type Crumb = { name: L; path: string };
+/** `path` is left out for menu categories that have no page of their own: they show as plain text, not a link. */
+export type Crumb = { name: L; path?: string };
 
 /**
  * Visible breadcrumb. The same trail feeds breadcrumbNode() for BreadcrumbList JSON-LD.
@@ -24,23 +25,27 @@ export function Breadcrumb({ trail, lang, tone = 'light' }: { trail: Crumb[]; la
         {trail.map((c, i) => {
           const last = i === trail.length - 1;
           return (
-            <li key={`${i}-${c.path}`} className="flex items-center gap-2">
+            <li key={`${i}-${c.path ?? ''}`} className="flex items-center gap-2">
               {last ? (
                 <span aria-current="page" className={`font-semibold ${dark ? 'text-lime-300' : 'text-brand-700'}`}>
                   {c.name[lang]}
                 </span>
               ) : (
                 <>
-                  <NavLink
-                    href={c.path}
-                    lang={lang}
-                    className={`inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:underline ${
-                      dark ? 'hover:text-lime-300' : 'hover:text-brand-700'
-                    }`}
-                  >
-                    {i === 0 && <Icon name="home" className="size-4 shrink-0" />}
-                    {c.name[lang]}
-                  </NavLink>
+                  {c.path ? (
+                    <NavLink
+                      href={c.path}
+                      lang={lang}
+                      className={`inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:underline ${
+                        dark ? 'hover:text-lime-300' : 'hover:text-brand-700'
+                      }`}
+                    >
+                      {i === 0 && <Icon name="home" className="size-4 shrink-0" />}
+                      {c.name[lang]}
+                    </NavLink>
+                  ) : (
+                    <span className={dark ? 'text-white/65' : 'text-muted'}>{c.name[lang]}</span>
+                  )}
                   <Icon
                     name="chevron-down"
                     className={`size-4 -rotate-90 rtl:rotate-90 ${dark ? 'text-lime-300/80' : 'text-brand-500'}`}
