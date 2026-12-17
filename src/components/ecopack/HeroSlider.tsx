@@ -100,7 +100,8 @@ export function HeroSlider({ slides, lang, title, primary, secondary }: HeroSlid
 
         {/* Framed photo panel: the slides cross-fade with a slow, gentle zoom. */}
         <div className="hero-in relative mt-10 me-6 [animation-delay:.15s] lg:me-12 lg:mt-8">
-          <div className="relative aspect-[16/10]">
+          {/* Phones/tablets: the frame matches the wide slide photos so nothing is cut off. */}
+          <div className="relative aspect-[1170/466] lg:aspect-[16/10]">
             {slides.map((s, i) => {
               const off = (i - index + count) % count;
               const pos = off === 0 ? 'front' : off === count - 1 ? 'out' : off === 1 ? 'next' : off === 2 ? 'later' : 'hidden';

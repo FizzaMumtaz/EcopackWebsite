@@ -4,7 +4,7 @@ import type { ClientLogo } from '@/content/ecopack';
 function Card({ c, copy }: { c: ClientLogo; copy?: boolean }) {
   return (
     <li className={`shrink-0 ${copy ? 'motion-reduce:hidden' : ''}`} aria-hidden={copy || undefined}>
-      <div className="logo-card group/logo relative grid h-28 w-44 place-items-center overflow-hidden rounded-2xl border border-line bg-white px-5 py-4 shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_24px_40px_-22px_rgb(0_136_58/0.4)] sm:h-32 sm:w-52">
+      <div className="logo-card group/logo relative grid h-28 w-40 place-items-center overflow-hidden rounded-2xl border border-line bg-white px-5 py-4 shadow-[0_1px_2px_rgb(10_28_20/0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_24px_40px_-22px_rgb(0_136_58/0.4)] sm:h-32 sm:w-52">
         <Image
           src={c.logo}
           alt={copy ? '' : c.name}
@@ -23,7 +23,7 @@ function Row({ items, reverse, duration }: { items: ClientLogo[]; reverse?: bool
   return (
     <div className="marquee marquee-mask overflow-hidden py-3 motion-reduce:overflow-visible">
       <ul
-        className={`marquee-track flex w-max gap-6 px-3 motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:justify-center ${reverse ? 'marquee-reverse' : ''}`}
+        className={`marquee-track flex w-max gap-6 px-3 motion-reduce:w-auto motion-reduce:flex-wrap motion-reduce:gap-3 sm:motion-reduce:gap-6 motion-reduce:justify-center ${reverse ? 'marquee-reverse' : ''}`}
         style={{ animationDuration: `${duration}s` }}
       >
         {items.map((c) => (

@@ -159,7 +159,7 @@ export function FinancialReports({ years, lang }: { years: Year[]; lang: Lang })
         {/* Totals, counting up as the panel comes into view. */}
         <dl className="mt-8 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-6 rtl:divide-x-reverse">
           {stats.map((s, i) => (
-            <div key={s.icon} className="fin-rise px-2 text-center sm:px-4" style={{ '--d': `${0.45 + i * 0.1}s` } as React.CSSProperties}>
+            <div key={s.icon} className="fin-rise flex flex-col justify-between px-2 text-center sm:px-4" style={{ '--d': `${0.45 + i * 0.1}s` } as React.CSSProperties}>
               <dt className="flex flex-col items-center gap-1.5 text-xs text-white/65 sm:flex-row sm:justify-center sm:text-sm">
                 <Icon name={s.icon} className="size-4 text-lime-400" />
                 {s.label}
@@ -185,14 +185,14 @@ export function FinancialReports({ years, lang }: { years: Year[]; lang: Lang })
             <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-brand-500 to-lime-400" aria-hidden="true" />
             {T.archive[lang]}
           </h2>
-          <div role="group" aria-label={T.filterLabel[lang]} className="flex flex-wrap gap-1 rounded-full bg-surface p-1 ring-1 ring-line">
+          <div role="group" aria-label={T.filterLabel[lang]} className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1 ring-1 ring-line [scrollbar-width:none]">
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id)}
-                className="rounded-full px-4 py-1.5 text-sm font-semibold text-body transition duration-300 hover:text-brand-700 aria-pressed:bg-navy-900 aria-pressed:text-lime-400 aria-pressed:shadow-[0_8px_18px_-8px_rgb(10_28_20/0.6)]"
+                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold text-body transition sm:px-4 duration-300 hover:text-brand-700 aria-pressed:bg-navy-900 aria-pressed:text-lime-400 aria-pressed:shadow-[0_8px_18px_-8px_rgb(10_28_20/0.6)]"
               >
                 {f.label[lang]}
               </button>
@@ -243,21 +243,24 @@ export function FinancialReports({ years, lang }: { years: Year[]; lang: Lang })
                           href={d.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-line shadow-[0_10px_30px_-22px_rgb(10_28_20/0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-22px_rgb(10_28_20/0.45)] hover:ring-brand-300"
+                          className="group relative flex h-full items-center gap-3 overflow-hidden rounded-2xl bg-white p-3 ring-1 ring-line shadow-[0_10px_30px_-22px_rgb(10_28_20/0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-22px_rgb(10_28_20/0.45)] hover:ring-brand-300 sm:flex-col sm:items-stretch sm:gap-0 sm:p-4"
                         >
                           <span className="flex items-start justify-between gap-2">
-                            <span className={`inline-flex size-11 items-center justify-center rounded-xl font-display text-sm font-bold transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${BADGE[kind]}`} dir="ltr">
+                            <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-11 font-display text-sm font-bold transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${BADGE[kind]}`} dir="ltr">
                               {CODE[kind]}
                             </span>
-                            <span className="rounded-md bg-surface px-1.5 py-0.5 text-[0.6rem] font-bold tracking-wider text-muted" dir="ltr">
+                            <span className="hidden rounded-md bg-surface px-1.5 py-0.5 text-[0.6rem] font-bold tracking-wider text-muted sm:inline" dir="ltr">
                               PDF
                             </span>
                           </span>
-                          <span className="mt-4 font-semibold leading-snug text-ink group-hover:text-brand-800">{NAME[kind][lang]}</span>
-                          <span className="mt-0.5 text-sm text-muted">{dateOf(d, lang)}</span>
-                          <span className="mt-auto flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-700">
+                          <span className="flex min-w-0 flex-1 flex-col sm:mt-4 sm:flex-none">
+                            <span className="font-semibold leading-snug text-ink group-hover:text-brand-800">{NAME[kind][lang]}</span>
+                            <span className="mt-0.5 text-sm text-muted">{dateOf(d, lang)}</span>
+                          </span>
+                          {/* Phones: a round download button; larger screens: icon + label at the card foot. */}
+                          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700 sm:mt-auto sm:flex sm:size-auto sm:items-center sm:gap-1.5 sm:rounded-none sm:bg-transparent sm:pt-4">
                             <Icon name="download" className="size-4 transition group-hover:translate-y-0.5" />
-                            {T.download[lang]}
+                            <span className="max-sm:sr-only">{T.download[lang]}</span>
                           </span>
                           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right" />
                           <span className="sr-only">{UI.opensNewTab[lang]}</span>

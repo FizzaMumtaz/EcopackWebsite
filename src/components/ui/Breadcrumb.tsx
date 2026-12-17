@@ -14,7 +14,7 @@ export function Breadcrumb({ trail, lang, tone = 'light' }: { trail: Crumb[]; la
   return (
     <nav aria-label={UI.breadcrumb[lang]}>
       <ol
-        className={`inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-4 py-2 font-medium ${
+        className={`inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl px-4 py-2 sm:rounded-full font-medium ${
           lang === 'ur' ? 'text-base' : 'text-sm sm:text-[0.95rem]'
         } ${
           dark
